@@ -38,12 +38,6 @@ vi.mock('../../../scripts/libs/constants.js', () => ({
   },
 }));
 
-vi.mock('../../../scripts/libs/store/index.js', () => ({
-  StoreResolver: {
-    resolve: vi.fn(),
-  },
-}));
-
 const { createOfferParameters, createOfferProfileParameters } = await import('../../../blocks/mbox-canvas/mbox-canvas.js');
 
 describe('mbox-canvas offer parameters', () => {
