@@ -32,6 +32,13 @@ var updateMegaMenu = (username, email, newMegaMenuLoginTab) => {
 	loginPopupLinksThatNeedToChange.forEach(async (loginPopupLink) => {
 		loginPopupLink.href = await target.appendVisitorIDsTo(loginPopupLink.dataset.loggedInLink);
 	});
+	newMegaMenuLoginTab.classList.add("mega-menu__login-container--logged-in");
+	const logoutButton = loginPopup.querySelector("[data-logout]");
+	logoutButton?.addEventListener("click", async () => {
+		logoutButton.disabled = true;
+		if (await user_default.logout()) window.location.reload();
+		else logoutButton.disabled = false;
+	});
 };
 /**
 * @param {Element} root

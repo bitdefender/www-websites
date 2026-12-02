@@ -54,6 +54,20 @@ const updateMegaMenu = (username, email, newMegaMenuLoginTab) => {
   loginPopupLinksThatNeedToChange.forEach(async (loginPopupLink) => {
     loginPopupLink.href = await target.appendVisitorIDsTo(loginPopupLink.dataset.loggedInLink);
   });
+
+  // show the account menu from the AEM fragment instead of the authored links
+  newMegaMenuLoginTab.classList.add('mega-menu__login-container--logged-in');
+
+  // log out at the login service, then reload the page signed out
+  const logoutButton = loginPopup.querySelector('[data-logout]');
+  logoutButton?.addEventListener('click', async () => {
+    logoutButton.disabled = true;
+    if (await user.logout()) {
+      window.location.reload();
+    } else {
+      logoutButton.disabled = false;
+    }
+  });
 };
 
 /**
