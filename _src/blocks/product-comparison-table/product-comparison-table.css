@@ -603,3 +603,16 @@ div[role="row"].expandable-row div[role="cell"] p:first-of-type {
         font-size: var(--body-font-size-xs);
     }
 }
+
+@media (width <= 768px) {
+    .product-comparison-table .product-comparison-header :is(
+        .store-context,
+        .store-product,
+        .store-option
+    ) {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: 1 / -1;
+        min-width: 0;
+    }
+}
