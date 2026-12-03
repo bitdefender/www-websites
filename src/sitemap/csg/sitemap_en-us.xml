@@ -1488,7 +1488,7 @@
     </url>
     <url>
         <loc>https://www.bitdefender.com/en-us/partners/subscriber-protection-platform/resources/</loc>
-        <lastmod>2026-11-02T09:59:24.000Z</lastmod>
+        <lastmod>2026-12-02T15:03:31.000Z</lastmod>
         <xhtml:link rel="alternate" hreflang="en-us" href="https://www.bitdefender.com/en-us/partners/subscriber-protection-platform/resources/"/>
         <xhtml:link rel="alternate" hreflang="nl-nl" href="https://www.bitdefender.com/nl-nl/partners/subscriber-protection-platform/resources/"/>
         <xhtml:link rel="alternate" hreflang="es-mx" href="https://www.bitdefender.com/es-mx/partners/subscriber-protection-platform/resources/"/>
@@ -2150,5 +2150,20 @@
         <loc>https://www.bitdefender.com/en-us/consumer/vpn-ai-agents</loc>
         <lastmod>2026-11-25T13:37:35.000Z</lastmod>
         <xhtml:link rel="alternate" hreflang="en-us" href="https://www.bitdefender.com/en-us/consumer/vpn-ai-agents"/>
+    </url>
+    <url>
+        <loc>https://www.bitdefender.com/en-us/partners/subscriber-protection-platform/resources/beyond-broadband-cybersecurity-opportunity-europes-connected-homes</loc>
+        <lastmod>2026-12-02T14:43:43.000Z</lastmod>
+        <xhtml:link rel="alternate" hreflang="en-us" href="https://www.bitdefender.com/en-us/partners/subscriber-protection-platform/resources/beyond-broadband-cybersecurity-opportunity-europes-connected-homes"/>
+    </url>
+    <url>
+        <loc>https://www.bitdefender.com/en-us/partners/subscriber-protection-platform/resources/home-network-security-takes-center-stage-prpl-summit-2026-vienna</loc>
+        <lastmod>2026-12-02T13:56:53.000Z</lastmod>
+        <xhtml:link rel="alternate" hreflang="en-us" href="https://www.bitdefender.com/en-us/partners/subscriber-protection-platform/resources/home-network-security-takes-center-stage-prpl-summit-2026-vienna"/>
+    </url>
+    <url>
+        <loc>https://www.bitdefender.com/en-us/partners/subscriber-protection-platform/resources/connecting-service-providers-around-cybersecurity-network-x-2026</loc>
+        <lastmod>2026-12-02T13:54:45.000Z</lastmod>
+        <xhtml:link rel="alternate" hreflang="en-us" href="https://www.bitdefender.com/en-us/partners/subscriber-protection-platform/resources/connecting-service-providers-around-cybersecurity-network-x-2026"/>
     </url>
 </urlset>
