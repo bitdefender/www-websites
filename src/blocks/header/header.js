@@ -46,9 +46,13 @@ const updateMegaMenu = (username, email, newMegaMenuLoginTab) => {
   const loginPopupLinksThatNeedToChange = loginPopup.querySelectorAll('[data-logged-in-link]');
 
   if (loginPopupHeaderLink) {
-    loginPopupHeaderLink.textContent = username
-      ? `${avatar.dataset.loginText}, ${username}`
-      : `${avatar.dataset.loginText}, ${email}`;
+    // the AEM greeting marks where the name goes with {NAME} ("Hello, {NAME}"), as each
+    // language needs; a greeting without it is followed by the name
+    const greeting = avatar.dataset.loginText;
+    const name = username || email;
+    loginPopupHeaderLink.textContent = greeting.includes('{NAME}')
+      ? greeting.replaceAll('{NAME}', () => name)
+      : `${greeting}, ${name}`;
   }
 
   loginPopupLinksThatNeedToChange.forEach(async (loginPopupLink) => {

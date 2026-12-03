@@ -28,7 +28,11 @@ var updateMegaMenu = (username, email, newMegaMenuLoginTab) => {
 	const loginPopup = newMegaMenuLoginTab.querySelector(".mega-menu__second-level-container");
 	const loginPopupHeaderLink = loginPopup.querySelector(".mega-menu__column .navigation__header-link");
 	const loginPopupLinksThatNeedToChange = loginPopup.querySelectorAll("[data-logged-in-link]");
-	if (loginPopupHeaderLink) loginPopupHeaderLink.textContent = username ? `${avatar.dataset.loginText}, ${username}` : `${avatar.dataset.loginText}, ${email}`;
+	if (loginPopupHeaderLink) {
+		const greeting = avatar.dataset.loginText;
+		const name = username || email;
+		loginPopupHeaderLink.textContent = greeting.includes("{NAME}") ? greeting.replaceAll("{NAME}", () => name) : `${greeting}, ${name}`;
+	}
 	loginPopupLinksThatNeedToChange.forEach(async (loginPopupLink) => {
 		loginPopupLink.href = await target.appendVisitorIDsTo(loginPopupLink.dataset.loggedInLink);
 	});
