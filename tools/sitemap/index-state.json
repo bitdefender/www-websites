@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T11:35:07.349Z",
+  "generatedAt": "2026-12-04T16:37:00.462Z",
   "redirects": {
     "sha": "7d0bb45978188e1a321998fb64df18d4e2bd5df26dd1daac9729654590d7048d",
     "entries": 1
@@ -115,7 +115,7 @@
       "rows": 39
     },
     "en-us": {
-      "sha": "ad343ef2a0c294b10be44a8a1de975c8c4d17976a9e5ddc4271248b7269087d5",
+      "sha": "d9b4e30749340824318ba9e02b541ec62f7e590046df45d6c0b46b148ce88b32",
       "rows": 122
     },
     "en-za": {
@@ -159,7 +159,7 @@
       "rows": 41
     },
     "ja-jp": {
-      "sha": "d10b4095c91d87a96652bd54902c504456df6b069062146f6383149deefa07fb",
+      "sha": "be48c9dc09b496b29b27b53f17a6cc9eef0688a11330cb0d2999ad3507adb035",
       "rows": 79
     },
     "nl-be": {
@@ -183,7 +183,7 @@
       "rows": 46
     },
     "sv-se": {
-      "sha": "7e30ca11fefc6fd9978d366b9bd7a73049eff400c078c696e8c3c903bb66f40e",
+      "sha": "113cad5455ac4d6e72395321fdbbd5368527e35a0ce464831db8a0ee1538bed5",
       "rows": 33
     },
     "zh-hk": {
