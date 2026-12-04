@@ -1,6 +1,6 @@
 import page_default from "../page.js";
-import user_default from "../user.js";
 import { generatePageLoadStartedName, getExperimentDetails, getProductFinding } from "../utils/utils.js";
+import user_default from "../user.js";
 import { getTargetExperimentDetails } from "../target.js";
 import "../../vendor/repobit/dex-utils.js";
 import { AdobeDataLayerService, ButtonClickEvent, PageErrorEvent, PageLoadStartedEvent, ProductLoadedEvent, UserDetectedEvent } from "../../vendor/repobit/dex-data-layer.js";
