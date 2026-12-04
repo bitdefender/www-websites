@@ -628,6 +628,32 @@ div[role="row"].expandable-row div[role="cell"] p:first-of-type {
         white-space: normal;
         overflow-wrap: anywhere;
     }
+
+    .product-comparison-table .product-comparison-header div[role="columnheader"] p.button-container {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+    }
+
+    .product-comparison-table .product-comparison-header div[role="columnheader"] p.button-container a.button {
+        width: calc(100% - 0.75rem);
+        min-height: 3.5rem;
+        height: auto;
+        padding: 0.5rem 0.25rem;
+        font-size: var(--body-font-size-xs);
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    .product-comparison-table .product-comparison-header .button-container a.button::after {
+        display: none;
+    }
+
+    .product-comparison-table .product-comparison-header .button-container a.button .button-text {
+        transform: none;
+    }
 }
 
 @media (width <= 500px) {
