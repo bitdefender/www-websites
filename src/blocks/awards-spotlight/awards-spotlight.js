@@ -10,6 +10,10 @@ import {
  * cell order; each is a bd-award. The section's button links (Consumer /
  * Enterprise Recognition), which liftSectionHeader leaves under the header,
  * become primary bd-buttons.
+ *
+ * An award without a heading is a quote: its first paragraph the quote and
+ * the ones after it the source and date, one a line, as the award's caption
+ * (the Solutions Refresh "Trusted by Experts" card).
  */
 
 // The award marks are exported at 1.5x the size the design draws them (160 wide).
@@ -25,7 +29,7 @@ const text = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
 const buildAward = (row) => {
   const title = row.querySelector('h1, h2, h3, h4, h5, h6');
   const img = row.querySelector('picture img, img');
-  const body = [...row.querySelectorAll('p')].find((p) => text(p) && !p.querySelector('picture, img'));
+  const [body, ...rest] = [...row.querySelectorAll('p')].filter((p) => text(p) && !p.querySelector('picture, img'));
   if (!title && !img) return null;
 
   const award = document.createElement('bd-award');
@@ -54,6 +58,16 @@ const buildAward = (row) => {
   }
   // the paragraph is the award's default slot
   if (text(body)) award.append(text(body));
+  // the paragraphs after it are the source and its date, one a line: "PCMag", "April 22, 2026"
+  if (rest.length) {
+    const caption = document.createElement('span');
+    caption.slot = 'caption';
+    rest.forEach((p, i) => {
+      if (i) caption.append(document.createElement('br'));
+      caption.append(text(p));
+    });
+    award.append(caption);
+  }
   return award;
 };
 

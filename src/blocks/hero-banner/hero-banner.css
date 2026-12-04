@@ -380,3 +380,32 @@
     background: linear-gradient(to left, transparent 40%, var(--color-surface-container, #fafafa));
   }
 }
+
+/* the badge over the title hugs its words */
+.hero-banner .hero-banner__tag {
+  align-self: flex-start;
+}
+
+/*
+ * The blue card: the card on the brand fill, every word in the brand's own ink
+ * (--color-brand-on-fill, white under Bitdefender, dark under a light partner),
+ * the image fading into the fill, and the signature closing the copy.
+ */
+.hero-banner.hero-banner--blue .hero-banner__panel {
+  background: var(--color-surface-brand);
+  color: var(--color-brand-on-fill);
+}
+
+.hero-banner.hero-banner--blue .hero-banner__media::after {
+  background: linear-gradient(to bottom, transparent 55%, var(--color-surface-brand));
+}
+
+.hero-banner.hero-banner--blue .hero-banner__eyebrow {
+  color: var(--color-brand-on-fill);
+}
+
+@media (width >= 992px) {
+  .hero-banner.hero-banner--blue .hero-banner__media::after {
+    background: linear-gradient(to right, var(--color-surface-brand), transparent 35%);
+  }
+}

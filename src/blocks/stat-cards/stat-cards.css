@@ -1,0 +1,16 @@
+/* the start column: the section header and the copy after it, 24 apart;
+   bd-p's own bottom margin is the gap's job here */
+.stat-cards .stat-cards-copy,
+.stat-cards .stat-cards-figures {
+  --bd-paragraph-margin-bottom: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+/* the section header sits in the column, which already has the page's edges */
+.stat-cards .stat-cards-copy bd-section-header {
+  --bd-ensemble-max-width: none;
+  --bd-ensemble-inline-padding: 0;
+}

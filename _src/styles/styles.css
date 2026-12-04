@@ -537,6 +537,30 @@ main .section {
   overflow: hidden;
 }
 
+/* Two dark sections in a row (Section Metadata `Theme: dark`) are one band, but
+   a section can end on a fraction of a pixel, and the page's ground then shows
+   through as a 1px line where the two grounds meet. The second paints its
+   ground over that seam. */
+main .section[data-theme="dark"] + .section[data-theme="dark"] {
+  box-shadow: 0 -1px 0 var(--color-surface-default);
+}
+
+/* Where the ground changes from one section to the next (a dark section
+   beside one that is not), that edge pads twice the inset on both sides of
+   it, as bd-section does between grounds of its own: the eye measures to the
+   band's edge there, not to the content beyond it. The ground here is the
+   section's (Section Metadata `Theme`), which bd-section cannot see. An edge
+   turned off stays off. */
+main .section:not([data-theme="dark"]) + .section[data-theme="dark"] > bd-section:defined:not([without-padding-top]),
+main .section[data-theme="dark"] + .section:not([data-theme="dark"]) > bd-section:defined:not([without-padding-top]) {
+  padding-block-start: calc(var(--bd-section-padding) * 2);
+}
+
+main .section:not([data-theme="dark"]):has(+ .section[data-theme="dark"]) > bd-section:defined:not([without-padding-bottom]),
+main .section[data-theme="dark"]:has(+ .section:not([data-theme="dark"])) > bd-section:defined:not([without-padding-bottom]) {
+  padding-block-end: calc(var(--bd-section-padding) * 2);
+}
+
 /* a .wide section's parts are the pieces of one card (rounded top and bottom), so they join.
    Exception pages (the trusted-new template) keep their own spacing: :where() leaves them out
    of this rule and the rhythm rules below without changing the rules' specificity. */

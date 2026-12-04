@@ -19,7 +19,10 @@ import { openModal } from '../../scripts/scripts.js';
  * Authored content, one cell:
  *   picture                  the media panel
  *   heading before the h1    the product name (e.g. "Bitdefender Ultimate Security")
- *   h1                       the value prop
+ *   paragraph before the h1  a badge over the title ("Introducing a new approach to
+ *                            security"); in the blue look, the eyebrow's words instead
+ *   h1                       the value prop. A hero further down the page, which may not
+ *                            take the page's one h1, has an h2 instead, drawn the same
  *   anything until {Dropdown} the description
  *   {Dropdown}               where the price and the CTAs go
  *   anything after it         the disclaimer
@@ -36,7 +39,8 @@ import { openModal } from '../../scripts/scripts.js';
  *
  * The look follows the content: a product name or a single product gives the product look
  * (white, the signature over the image), otherwise it is the card look (grey card, signature
- * as the eyebrow). The block classes `product` and `card` force one.
+ * as the eyebrow). The block classes `product` and `card` force one. `blue` is the card on
+ * the brand fill, its words in the brand's ink and the signature under the buttons.
  *
  * Text, controls and the badge are dex-system-design atoms (bd-h, bd-p, bd-select,
  * bd-button, bd-badge), each drawn by its own attributes; the layout around them is this
@@ -238,13 +242,16 @@ function buildSelector(products, names, accessibleName, boxes) {
 // The authored cell, split into the parts the design places
 function readContent(cell) {
   const nodes = [...cell.children];
-  const h1 = cell.querySelector('h1');
+  // the title: the page's h1, or an h2 in a hero lower down the page
+  const h1 = cell.querySelector('h1') || cell.querySelector(':scope > h2');
   const picture = cell.querySelector('picture');
   const h1Index = nodes.indexOf(h1);
 
-  const productName = h1Index > 0
-    ? nodes.slice(0, h1Index).reverse().find((el) => /^H[2-6]$/.test(el.tagName))
-    : null;
+  const before = h1Index > 0 ? nodes.slice(0, h1Index) : [];
+  const productName = before.reverse().find((el) => /^H[2-6]$/.test(el.tagName)) || null;
+  // a paragraph of words before the title, the badge over it
+  const badge = before.find((el) => el.tagName === 'P' && el.textContent.trim()
+    && !el.querySelector('picture') && !isButtonsOnly(el)) || null;
 
   const after = h1Index >= 0 ? nodes.slice(h1Index + 1) : nodes;
   const markerIndex = after.findIndex((el) => DROPDOWN_MARKER.test(el.textContent.trim()));
@@ -261,6 +268,7 @@ function readContent(cell) {
     h1,
     picture,
     productName,
+    badge,
     description: rest(body),
     disclaimer: rest(tail),
     marks,
@@ -341,8 +349,21 @@ export default function decorate(block) {
 
   const copy = createTag('div', { class: 'hero-banner__content' });
 
-  if (!isProductLook && signature) {
+  const isBlue = !isProductLook && block.classList.contains('blue');
+  if (isBlue) block.classList.add('hero-banner--blue');
+
+  // the card's signature is its eyebrow; on the blue card it closes the copy instead
+  if (!isProductLook && !isBlue && signature) {
     copy.append(createTag('p', { class: 'hero-banner__eyebrow' }, signature));
+  }
+  if (content.badge && isBlue) {
+    copy.append(toAtom('bd-p', content.badge, {
+      class: 'hero-banner__kicker', appearance: 'regular', 'font-weight': 'medium', color: 'on-brand',
+    }));
+  } else if (content.badge) {
+    copy.append(toAtom('bd-badge', content.badge, {
+      class: 'hero-banner__tag', variant: 'brand', appearance: 'fill', size: 'md',
+    }));
   }
   if (content.productName) {
     // the authored level stays: the page owns the outline. The name is drawn at the h4 role
@@ -355,8 +376,14 @@ export default function decorate(block) {
     }));
   }
   if (content.h1) {
-    // the page's one h1, drawn at the h1 role its level gives it
-    copy.append(toAtom('bd-h', content.h1, { class: 'hero-banner__title', as: 'h1' }));
+    // the page's one h1, drawn at the h1 role; an h2 title keeps its level and that look
+    const level = content.h1.tagName.toLowerCase();
+    copy.append(toAtom('bd-h', content.h1, {
+      class: 'hero-banner__title',
+      as: level,
+      ...(level !== 'h1' ? { 'visual-level': 'h1' } : {}),
+      ...(isBlue ? { color: 'on-brand' } : {}),
+    }));
   }
 
   if (content.description.length) {
@@ -365,6 +392,7 @@ export default function decorate(block) {
     description.append(...content.description.map((el) => toAtom(
       'bd-p',
       /^H[1-6]$/.test(el.tagName) ? unbold(el) : el,
+      isBlue ? { color: 'on-brand' } : {},
     )));
     copy.append(description);
   }
@@ -393,13 +421,19 @@ export default function decorate(block) {
     const authored = createTag('div', { class: 'hero-banner__ctas hero-banner__ctas--authored' });
     authored.append(...content.ctas.flatMap((paragraph) => [...paragraph.querySelectorAll('a')])
       .map(authoredCta));
+    // on the brand fill the outline button is the white one
+    if (isBlue) authored.querySelectorAll('.hero-banner__cta--secondary').forEach((cta) => cta.setAttribute('appearance', 'white'));
     copy.append(authored);
   }
 
   if (content.disclaimer.length) {
     const disclaimer = createTag('div', { class: 'hero-banner__disclaimer' });
-    disclaimer.append(...content.disclaimer.map((el) => toAtom('bd-p', el, { appearance: 'xsmall', color: 'muted' })));
+    disclaimer.append(...content.disclaimer.map((el) => toAtom('bd-p', el, { appearance: 'xsmall', color: isBlue ? 'on-brand' : 'muted' })));
     copy.append(disclaimer);
+  }
+
+  if (isBlue && signature) {
+    copy.append(createTag('p', { class: 'hero-banner__eyebrow hero-banner__eyebrow--end' }, signature));
   }
 
   if (content.marks.length) {

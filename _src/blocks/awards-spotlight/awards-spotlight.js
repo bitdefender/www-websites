@@ -9,7 +9,7 @@ var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
 var buildAward = (row) => {
 	const title = row.querySelector("h1, h2, h3, h4, h5, h6");
 	const img = row.querySelector("picture img, img");
-	const body = [...row.querySelectorAll("p")].find((p) => text(p) && !p.querySelector("picture, img"));
+	const [body, ...rest] = [...row.querySelectorAll("p")].filter((p) => text(p) && !p.querySelector("picture, img"));
 	if (!title && !img) return null;
 	const award = document.createElement("bd-award");
 	if (img) {
@@ -34,6 +34,15 @@ var buildAward = (row) => {
 		award.append(heading);
 	}
 	if (text(body)) award.append(text(body));
+	if (rest.length) {
+		const caption = document.createElement("span");
+		caption.slot = "caption";
+		rest.forEach((p, i) => {
+			if (i) caption.append(document.createElement("br"));
+			caption.append(text(p));
+		});
+		award.append(caption);
+	}
 	return award;
 };
 /**

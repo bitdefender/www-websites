@@ -138,10 +138,12 @@ function buildSelector(products, names, accessibleName, boxes) {
 }
 function readContent(cell) {
 	const nodes = [...cell.children];
-	const h1 = cell.querySelector("h1");
+	const h1 = cell.querySelector("h1") || cell.querySelector(":scope > h2");
 	const picture = cell.querySelector("picture");
 	const h1Index = nodes.indexOf(h1);
-	const productName = h1Index > 0 ? nodes.slice(0, h1Index).reverse().find((el) => /^H[2-6]$/.test(el.tagName)) : null;
+	const before = h1Index > 0 ? nodes.slice(0, h1Index) : [];
+	const productName = before.reverse().find((el) => /^H[2-6]$/.test(el.tagName)) || null;
+	const badge = before.find((el) => el.tagName === "P" && el.textContent.trim() && !el.querySelector("picture") && !isButtonsOnly(el)) || null;
 	const after = h1Index >= 0 ? nodes.slice(h1Index + 1) : nodes;
 	const markerIndex = after.findIndex((el) => DROPDOWN_MARKER.test(el.textContent.trim()));
 	const body = markerIndex >= 0 ? after.slice(0, markerIndex) : after;
@@ -154,6 +156,7 @@ function readContent(cell) {
 		h1,
 		picture,
 		productName,
+		badge,
 		description: rest(body),
 		disclaimer: rest(tail),
 		marks,
@@ -206,20 +209,39 @@ function decorate(block) {
 	block.classList.add(isProductLook ? "hero-banner--product" : "hero-banner--card");
 	if (!content.picture) block.classList.add("hero-banner--no-media");
 	const copy = createTag("div", { class: "hero-banner__content" });
-	if (!isProductLook && signature) copy.append(createTag("p", { class: "hero-banner__eyebrow" }, signature));
+	const isBlue = !isProductLook && block.classList.contains("blue");
+	if (isBlue) block.classList.add("hero-banner--blue");
+	if (!isProductLook && !isBlue && signature) copy.append(createTag("p", { class: "hero-banner__eyebrow" }, signature));
+	if (content.badge && isBlue) copy.append(toAtom("bd-p", content.badge, {
+		class: "hero-banner__kicker",
+		appearance: "regular",
+		"font-weight": "medium",
+		color: "on-brand"
+	}));
+	else if (content.badge) copy.append(toAtom("bd-badge", content.badge, {
+		class: "hero-banner__tag",
+		variant: "brand",
+		appearance: "fill",
+		size: "md"
+	}));
 	if (content.productName) copy.append(toAtom("bd-h", content.productName, {
 		class: "hero-banner__product",
 		as: content.productName.tagName.toLowerCase(),
 		"visual-level": "h4",
 		color: "primary"
 	}));
-	if (content.h1) copy.append(toAtom("bd-h", content.h1, {
-		class: "hero-banner__title",
-		as: "h1"
-	}));
+	if (content.h1) {
+		const level = content.h1.tagName.toLowerCase();
+		copy.append(toAtom("bd-h", content.h1, {
+			class: "hero-banner__title",
+			as: level,
+			...level !== "h1" ? { "visual-level": "h1" } : {},
+			...isBlue ? { color: "on-brand" } : {}
+		}));
+	}
 	if (content.description.length) {
 		const description = createTag("div", { class: "hero-banner__description" });
-		description.append(...content.description.map((el) => toAtom("bd-p", /^H[1-6]$/.test(el.tagName) ? unbold(el) : el)));
+		description.append(...content.description.map((el) => toAtom("bd-p", /^H[1-6]$/.test(el.tagName) ? unbold(el) : el, isBlue ? { color: "on-brand" } : {})));
 		copy.append(description);
 	}
 	if (products.length) {
@@ -243,16 +265,18 @@ function decorate(block) {
 	if (content.ctas.length) {
 		const authored = createTag("div", { class: "hero-banner__ctas hero-banner__ctas--authored" });
 		authored.append(...content.ctas.flatMap((paragraph) => [...paragraph.querySelectorAll("a")]).map(authoredCta));
+		if (isBlue) authored.querySelectorAll(".hero-banner__cta--secondary").forEach((cta) => cta.setAttribute("appearance", "white"));
 		copy.append(authored);
 	}
 	if (content.disclaimer.length) {
 		const disclaimer = createTag("div", { class: "hero-banner__disclaimer" });
 		disclaimer.append(...content.disclaimer.map((el) => toAtom("bd-p", el, {
 			appearance: "xsmall",
-			color: "muted"
+			color: isBlue ? "on-brand" : "muted"
 		})));
 		copy.append(disclaimer);
 	}
+	if (isBlue && signature) copy.append(createTag("p", { class: "hero-banner__eyebrow hero-banner__eyebrow--end" }, signature));
 	if (content.marks.length) {
 		const marks = createTag("div", { class: "hero-banner__marks" });
 		content.marks.forEach((paragraph) => marks.append(...paragraph.querySelectorAll("picture")));

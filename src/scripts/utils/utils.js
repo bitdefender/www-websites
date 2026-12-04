@@ -1589,7 +1589,11 @@ export const liftSectionHeader = async (block, { layout, defaultLayout } = {}) =
     const title = document.createElement('bd-h');
     title.slot = 'title';
     title.setAttribute('as', heading.tagName.toLowerCase());
-    title.textContent = heading.textContent.trim();
+    // the words, and the line breaks the author put between them
+    heading.childNodes.forEach((node) => title.append(node.nodeName === 'BR'
+      ? document.createElement('br')
+      : document.createTextNode(node.textContent)));
+    title.normalize();
     header.append(title);
     // the heading's anchor still lands on the section
     if (heading.id) header.id = heading.id;

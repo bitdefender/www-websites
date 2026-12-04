@@ -1452,7 +1452,8 @@ var liftSectionHeader = async (block, { layout, defaultLayout } = {}) => {
 		const title = document.createElement("bd-h");
 		title.slot = "title";
 		title.setAttribute("as", heading.tagName.toLowerCase());
-		title.textContent = heading.textContent.trim();
+		heading.childNodes.forEach((node) => title.append(node.nodeName === "BR" ? document.createElement("br") : document.createTextNode(node.textContent)));
+		title.normalize();
 		header.append(title);
 		if (heading.id) header.id = heading.id;
 	}
