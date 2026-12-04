@@ -581,6 +581,8 @@ div[role="row"].expandable-row div[role="cell"] p:first-of-type {
 
     .product-comparison-table-wrapper .product-comparison-table.block .product-comparison-price {
         display: grid;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
         grid-auto-flow: dense;
         gap: 0;
         grid-template-rows: repeat(1, minmax(0, auto));
@@ -611,8 +613,29 @@ div[role="row"].expandable-row div[role="cell"] p:first-of-type {
         .store-option
     ) {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: subgrid;
         grid-row: 1 / -1;
         min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .product-comparison-table .product-comparison-header .tag-light-blue-round {
+        box-sizing: border-box;
+        max-inline-size: 100%;
+        margin-inline: 0;
+        padding-inline: 6px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (width <= 500px) {
+    .product-comparison-table .product-comparison-header .product-comparison-price {
+        margin-inline: 0.125rem;
+    }
+
+    .product-comparison-table-wrapper .product-comparison-table.block .product-comparison-price .new-price-box .total-text {
+        font-size: clamp(0.875rem, 4vw, 1.25rem);
     }
 }
