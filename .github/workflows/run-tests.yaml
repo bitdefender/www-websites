@@ -18,7 +18,7 @@ jobs:
       with:
         node-version: '24'
         check-latest: true
-    - run: npm install
+    - run: npm ci
     # _src/ is generated from src/ and package-lock.json: it must match a rebuild
     - name: Check the generated _src
       run: |
@@ -37,7 +37,7 @@ jobs:
       with:
         node-version: '24'
         check-latest: true
-    - run: npm install
+    - run: npm ci
     - run: npm run test
       env:
         CI: true
