@@ -9,6 +9,21 @@ const slottedCopy = (tag, slot, source) => {
   return element;
 };
 
+const copyLinkEmphasis = (button, anchor, paragraph) => {
+  let ancestor = anchor.parentElement;
+  let strong = anchor.classList.contains('primary');
+  while (ancestor && ancestor !== paragraph) {
+    if (['B', 'STRONG', 'I', 'EM'].includes(ancestor.tagName)) {
+      const wrapper = document.createElement(ancestor.tagName.toLowerCase());
+      wrapper.append(...button.childNodes);
+      button.replaceChildren(wrapper);
+      if (['B', 'STRONG'].includes(ancestor.tagName)) strong = true;
+    }
+    ancestor = ancestor.parentElement;
+  }
+  return strong;
+};
+
 export default async function decorate(block) {
   wrapSectionInDsSection(block);
   const metadata = block.closest('.section')?.dataset;
@@ -50,6 +65,8 @@ export default async function decorate(block) {
     const anchor = paragraph.querySelector('a[href]');
     if (anchor && paragraph.textContent.trim() === anchor.textContent.trim()) {
       const button = slottedCopy('bd-button', 'actions', anchor);
+      button.strong = copyLinkEmphasis(button, anchor, paragraph);
+      if (button.strong) button.fontWeight = 'bold';
       button.setAttribute('href', anchor.getAttribute('href'));
       const secondary = anchor.classList.contains('secondary') || !!paragraph.querySelector('em, i');
       button.setAttribute('appearance', secondary ? 'secondary' : 'accent');
