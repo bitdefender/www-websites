@@ -1,4 +1,5 @@
-import { wrapSectionInDsSection } from "../../scripts/utils/utils.js";
+import { decorateIcons } from "../../scripts/lib-franklin.js";
+import { slotIcon, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/spotlight-section/spotlight-section.js
 var toImg = (src, alt) => {
@@ -45,8 +46,7 @@ var appendButtons = (banner, cell, slot) => {
 		banner.append(button);
 	});
 };
-async function decorate(block) {
-	wrapSectionInDsSection(block);
+var buildSpotlight = (block) => {
 	const heading = block.querySelector("h1, h2, h3, h4, h5, h6");
 	const { headingCell, descriptionCell } = getContentCells(block, heading);
 	const description = getDescription(block, heading, descriptionCell);
@@ -72,11 +72,296 @@ async function decorate(block) {
 	}
 	appendButtons(spotlightSection, headingCell, "actions");
 	appendButtons(spotlightSection, descriptionCell, "description-actions");
-	try {
-		await load(spotlightSection);
-	} catch (err) {
-		console.warn("spotlight-section: DSN import failed, continuing with native rendering", err);
+	return spotlightSection;
+};
+var headingSelector = "h1, h2, h3, h4, h5, h6";
+var buildTitle = (source) => {
+	const title = document.createElement("bd-h");
+	title.slot = "title";
+	title.setAttribute("as", source.tagName.toLowerCase());
+	title.innerHTML = source.innerHTML;
+	return title;
+};
+var mediaFrom = (cell, slot) => {
+	const icon = cell.querySelector("span.icon");
+	const name = icon && [...icon.classList].find((value) => value.startsWith("icon-"))?.slice(5);
+	const image = cell.querySelector("img");
+	const src = name ? `/common/icons/${name}.svg` : image?.getAttribute("src");
+	if (!src) return null;
+	const media = document.createElement("bd-img");
+	media.slot = slot;
+	media.setAttribute("src", src);
+	media.setAttribute("alt", "");
+	media.setAttribute("fit", slot === "icon" ? "contain" : "cover");
+	media.setAttribute("radius", "none");
+	if (slot === "icon") {
+		media.setAttribute("width", "56");
+		media.setAttribute("height", "56");
 	}
-	block.replaceChildren(spotlightSection);
+	return media;
+};
+var buildIconCorners = (block) => {
+	const banner = document.createElement("bd-icon-columns-banner");
+	const [header, ...rows] = block.children;
+	if (!header) return banner;
+	const heading = [...header.querySelectorAll(headingSelector)].find((element) => element.textContent.trim() && !element.querySelector("span.icon"));
+	if (heading) banner.append(buildTitle(heading));
+	const cells = [...header.children];
+	const headingIndex = cells.findIndex((cell) => cell.contains(heading));
+	cells.forEach((cell, index) => {
+		if (heading && cell.contains(heading)) return;
+		const media = mediaFrom(cell, !!cell.querySelector(".icon-corner-right") || headingIndex !== -1 && index > headingIndex ? "corner-end" : "corner-start");
+		if (media) banner.append(media);
+	});
+	rows.forEach((row) => {
+		[...row.children].forEach((cell) => {
+			if (!cell.querySelector("span.icon, img") && !cell.textContent.trim()) return;
+			const item = document.createElement("bd-icon-columns-banner-item");
+			const media = mediaFrom(cell, "icon");
+			if (media) item.append(media);
+			const title = [...cell.querySelectorAll(headingSelector)].find((element) => element.textContent.trim() && !element.querySelector("span.icon"));
+			if (title) item.append(buildTitle(title));
+			cell.querySelectorAll("p").forEach((paragraph) => {
+				if (paragraph.querySelector("span.icon, picture") || !paragraph.textContent.trim()) return;
+				const description = document.createElement("bd-p");
+				description.slot = "description";
+				description.innerHTML = paragraph.innerHTML;
+				item.append(description);
+			});
+			banner.append(item);
+		});
+	});
+	return banner;
+};
+var VIDEO_EXTS = /\.(mp4|webm|ogg)(\?.*)?$/i;
+var YOUTUBE_RE = /(?:youtube\.com|youtu\.be)/i;
+var IFRAME_SRC_RE = /<iframe[^>]+\bsrc=["']([^"']+)["']/i;
+var isMediaCell = (cell) => !!(cell.querySelector("picture, video, iframe") || VIDEO_EXTS.test(cell.textContent.trim()) || YOUTUBE_RE.test(cell.textContent.trim()));
+var buildMediaSlot = (cell) => {
+	const picture = cell.querySelector("picture");
+	const iframe = cell.querySelector("iframe");
+	const video = cell.querySelector("video");
+	let videoSrc = null;
+	if (iframe) videoSrc = iframe.getAttribute("src");
+	else if (video) videoSrc = video.getAttribute("src");
+	else {
+		const urlText = cell.textContent.trim();
+		const iframeMatch = IFRAME_SRC_RE.exec(urlText);
+		if (iframeMatch) [, videoSrc] = iframeMatch;
+		else if (VIDEO_EXTS.test(urlText) || YOUTUBE_RE.test(urlText)) videoSrc = urlText;
+	}
+	if (videoSrc) {
+		const thumbImg = picture?.querySelector("img");
+		if (YOUTUBE_RE.test(videoSrc) || thumbImg) {
+			const player = document.createElement("bd-video-player");
+			player.setAttribute("slot", "media");
+			player.setAttribute("src", videoSrc);
+			if (thumbImg) {
+				player.setAttribute("thumb", thumbImg.src);
+				player.setAttribute("thumb-alt", thumbImg.alt || "Video preview");
+				player.setAttribute("play-label", "Play video");
+				player.setAttribute("close-label", "Close video");
+			}
+			if (YOUTUBE_RE.test(videoSrc)) player.setAttribute("video-title", "Video player");
+			return player;
+		}
+		const vid = document.createElement("video");
+		vid.setAttribute("src", videoSrc);
+		vid.setAttribute("controls", "");
+		vid.setAttribute("playsinline", "");
+		vid.setAttribute("slot", "media");
+		return vid;
+	}
+	if (picture) {
+		const clone = picture.cloneNode(true);
+		clone.setAttribute("slot", "media");
+		return clone;
+	}
+	return null;
+};
+var buildListItem = (li) => {
+	const bdLi = document.createElement("bd-li");
+	bdLi.setAttribute("appearance", "bullet");
+	bdLi.setAttribute("size", "md");
+	const bdP = document.createElement("bd-p");
+	bdP.setAttribute("appearance", "regular");
+	bdP.innerHTML = li.innerHTML;
+	bdLi.appendChild(bdP);
+	return bdLi;
+};
+var buildList = (listEl) => {
+	const bdList = document.createElement("bd-list");
+	bdList.setAttribute("type", listEl.tagName === "OL" ? "ordered" : "unordered");
+	bdList.setAttribute("spacing", "md");
+	bdList.setAttribute("appearance", "default");
+	bdList.setAttribute("orientation", "vertical");
+	Array.from(listEl.querySelectorAll(":scope > li")).forEach((li) => {
+		bdList.appendChild(buildListItem(li));
+	});
+	return bdList;
+};
+var buildContent = (cell, headingEl) => {
+	const atoms = [];
+	Array.from(cell.children).forEach((child) => {
+		if (headingEl && (child === headingEl || child.contains(headingEl))) return;
+		if (child.classList.contains("button-container")) return;
+		if (child.tagName === "UL" || child.tagName === "OL") {
+			atoms.push(buildList(child));
+			return;
+		}
+		if ((child.tagName === "P" || child.tagName === "DIV") && child.textContent.trim()) {
+			const bdP = document.createElement("bd-p");
+			bdP.setAttribute("appearance", "regular");
+			bdP.innerHTML = child.innerHTML;
+			atoms.push(bdP);
+		}
+	});
+	return atoms;
+};
+var buildActions = (cell) => {
+	const anchor = cell.querySelector(".button-container a");
+	if (!anchor) return null;
+	const bdBtn = document.createElement("bd-button");
+	bdBtn.setAttribute("slot", "actions");
+	bdBtn.setAttribute("href", anchor.getAttribute("href") || "#");
+	bdBtn.setAttribute("appearance", anchor.classList.contains("secondary") ? "secondary" : "accent");
+	bdBtn.textContent = anchor.textContent.trim();
+	if (anchor.target === "_blank") {
+		bdBtn.setAttribute("target", "_blank");
+		bdBtn.setAttribute("rel", "noopener noreferrer");
+	}
+	return bdBtn;
+};
+var buildFeaturesTab = (row, shouldReverse) => {
+	const cells = Array.from(row.children);
+	if (cells.length < 2) return null;
+	const mediaIndex = isMediaCell(cells[0]) ? 0 : 1;
+	const contentIndex = mediaIndex === 0 ? 1 : 0;
+	const mediaCell = cells[mediaIndex];
+	const contentCell = cells[contentIndex];
+	const applyReverse = shouldReverse !== null ? shouldReverse : mediaIndex === 0;
+	const bdFT = document.createElement("bd-features-tab");
+	if (applyReverse) bdFT.setAttribute("reverse", "");
+	const headingEl = contentCell.querySelector(headingSelector);
+	if (headingEl) bdFT.appendChild(buildTitle(headingEl));
+	bdFT.append(...buildContent(contentCell, headingEl));
+	const cta = buildActions(contentCell);
+	if (cta) bdFT.appendChild(cta);
+	const mediaSlot = buildMediaSlot(mediaCell);
+	if (mediaSlot) bdFT.appendChild(mediaSlot);
+	return bdFT;
+};
+var buildMediaFeature = (block) => {
+	const appearance = block.closest(".section")?.dataset.appearance;
+	const isAlternating = block.classList.contains("alternating");
+	const forceReverse = block.classList.contains("reverse") ? true : null;
+	const rows = Array.from(block.children);
+	const fragment = document.createDocumentFragment();
+	rows.forEach((row, idx) => {
+		let shouldReverse = forceReverse;
+		if (isAlternating) shouldReverse = idx % 2 !== 0;
+		const tab = buildFeaturesTab(row, shouldReverse);
+		if (tab && appearance) tab.setAttribute("appearance", appearance);
+		if (tab) fragment.appendChild(tab);
+	});
+	return fragment;
+};
+var slottedCopy = (tag, slot, source) => {
+	const element = document.createElement(tag);
+	element.slot = slot;
+	element.innerHTML = source.innerHTML;
+	return element;
+};
+var copyLinkEmphasis = (button, anchor, paragraph) => {
+	let ancestor = anchor.parentElement;
+	let strong = anchor.classList.contains("primary");
+	while (ancestor && ancestor !== paragraph) {
+		if ([
+			"B",
+			"STRONG",
+			"I",
+			"EM"
+		].includes(ancestor.tagName)) {
+			const wrapper = document.createElement(ancestor.tagName.toLowerCase());
+			wrapper.append(...button.childNodes);
+			button.replaceChildren(wrapper);
+			if (["B", "STRONG"].includes(ancestor.tagName)) strong = true;
+		}
+		ancestor = ancestor.parentElement;
+	}
+	return strong;
+};
+var buildCtaBanner = async (block) => {
+	const metadata = block.closest(".section")?.dataset;
+	const banner = document.createElement("bd-cta-banner");
+	["appearance", "width"].forEach((attribute) => {
+		if (metadata?.[attribute]) banner.setAttribute(attribute, metadata[attribute]);
+	});
+	const iconSpan = block.querySelector("span.icon");
+	if (iconSpan) {
+		const mediaSource = document.createElement("div");
+		mediaSource.append(iconSpan.cloneNode(true));
+		await decorateIcons(mediaSource);
+		const icon = slotIcon(mediaSource.firstElementChild, { color: "inherit" });
+		if (!icon) {
+			console.warn("spotlight-section (cta-banner): icon failed to load, keeping the authored content");
+			return null;
+		}
+		icon.slot = "media";
+		banner.append(icon);
+	} else {
+		const picture = block.querySelector("picture");
+		if (picture) {
+			const media = picture.cloneNode(true);
+			media.slot = "media";
+			banner.append(media);
+		}
+	}
+	const heading = block.querySelector(headingSelector);
+	if (heading) banner.append(buildTitle(heading));
+	[...block.querySelectorAll("p")].forEach((paragraph) => {
+		if (paragraph.querySelector("span.icon, picture") || !paragraph.textContent.trim()) return;
+		const anchor = paragraph.querySelector("a[href]");
+		if (anchor && paragraph.textContent.trim() === anchor.textContent.trim()) {
+			const button = slottedCopy("bd-button", "actions", anchor);
+			button.strong = copyLinkEmphasis(button, anchor, paragraph);
+			if (button.strong) button.fontWeight = "bold";
+			button.setAttribute("href", anchor.getAttribute("href"));
+			const secondary = anchor.classList.contains("secondary") || !!paragraph.querySelector("em, i");
+			button.setAttribute("appearance", secondary ? "secondary" : "accent");
+			button.setAttribute("surface", ["brand", "brand-deep"].includes(metadata?.appearance) ? "brand" : "light");
+			if (anchor.hasAttribute("target")) button.setAttribute("target", anchor.getAttribute("target"));
+			if (anchor.hasAttribute("rel")) button.setAttribute("rel", anchor.getAttribute("rel"));
+			if (anchor.target === "_blank") button.setAttribute("rel", `${anchor.getAttribute("rel") || ""} noopener noreferrer`.trim());
+			banner.append(button);
+		} else banner.append(slottedCopy("bd-p", "description", paragraph));
+	});
+	return banner;
+};
+var builders = {
+	default: buildSpotlight,
+	spotlight: buildSpotlight,
+	"icon-corners": buildIconCorners,
+	"media-feature": buildMediaFeature,
+	"cta-banner": buildCtaBanner
+};
+async function decorate(block) {
+	const section = block.closest(".section");
+	const styles = Object.keys(builders).filter((style) => section?.classList.contains(style));
+	if (styles.length > 1) {
+		console.warn("spotlight-section: conflicting styles, keeping the authored content", styles);
+		return;
+	}
+	wrapSectionInDsSection(block);
+	const style = styles[0] || "default";
+	const content = await builders[style](block);
+	if (!content) return;
+	try {
+		await load(content);
+	} catch (err) {
+		console.warn(`spotlight-section (${style}): DSN import failed, keeping the authored content`, err);
+		return;
+	}
+	block.replaceChildren(content);
 }
 export { decorate as default };
