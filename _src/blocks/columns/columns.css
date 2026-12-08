@@ -606,6 +606,120 @@ main .creators-banner .signature {
   display: block;
 }
 
+/* bordered-section: the columns sit in a card with a blue border. The image
+   rides on the card's bottom edge and is cut off by its right edge; stacked,
+   the text comes first so the image still closes the card. Sizes follow the
+   card's width (cqi), so the design's proportions hold at every width. */
+main .section.bordered-section {
+  /* before a section whose image background starts at its top edge, only
+     this padding spaces them: twice the section padding, as a section pads
+     before the footer */
+  &:has(+ .section .scuderia-ferrari-section.quotes-left) {
+    padding-bottom: calc(var(--page-section-padding) * 2);
+  }
+
+  .columns {
+    container-type: inline-size;
+    overflow: hidden;
+    border: 1px solid #006DFF;
+    border-radius: 10px;
+  }
+
+  .columns > div {
+    gap: 0;
+    margin-bottom: 0;
+
+    > .columns-text-col {
+      position: relative; /* over the image's transparent edge */
+      padding: 32px 24px;
+    }
+
+    > .columns-img-col {
+      order: 1;
+      margin-bottom: 0;
+
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    @media (width >= 992px) {
+      align-items: center;
+
+      > .columns-text-col {
+        flex: 0 0 36%;
+        margin-left: 5.3%;
+        padding: 72px 0;
+      }
+
+      > .columns-img-col {
+        flex: 0 0 66.4%;
+        align-self: flex-end;
+        margin: 0 -4.4% 0 -3.4%;
+        padding-top: 48px;
+      }
+    }
+  }
+
+  /* the Ferrari "threat timeline" copy: a big title, a light subtitle and a
+     filled button */
+  .columns.ferrari-text .columns-text-col {
+    font-size: clamp(16px, 1.56cqi, 20px);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.2;
+
+    h3 {
+      margin: 0 0 16px;
+      font-size: clamp(30px, 4.2cqi, 54px);
+      font-weight: var(--font-weight-bolder);
+      line-height: 1.02;
+
+      strong {
+        font-weight: inherit;
+      }
+    }
+
+    h5 {
+      margin: 0 0 clamp(24px, 3cqi, 39px);
+      font-size: clamp(22px, 2.5cqi, 32px);
+      font-weight: var(--font-weight-regular);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    .button-container {
+      margin-top: clamp(32px, 4.1cqi, 53px);
+    }
+
+    a.button {
+      display: inline-block;
+      padding: 17px 24px;
+      border-radius: 10px;
+      background: #006DFF;
+      color: #fff;
+      font-size: inherit;
+      font-weight: var(--font-weight-regular);
+      line-height: 1.2;
+      text-align: left;
+      text-decoration: none;
+
+      &:hover {
+        background: #0A53C5;
+      }
+
+      &::after { /* no arrow on this button */
+        display: none;
+      }
+    }
+  }
+}
+
 /* stylelint-disable-next-line selector-class-pattern */
 .v2_benefits .columns-container .default-content-wrapper {
   margin-bottom: 3em;
@@ -1719,7 +1833,7 @@ main .creators-banner .signature {
 }
 
 .columns-container .columns.benefits-cards.light-sky-blue.scam-protection > div > div {
-  background-color: #edf9ff !important;
+  background-color: var(--color-blue-50) !important;
   border-radius: 1.5rem;
   padding: 27px 25px;
   height: 100%;
@@ -3217,6 +3331,37 @@ main .creators-banner .signature {
 
         p:first-of-type {
           min-height: 76px;
+        }
+      }
+    }
+  }
+
+  /* the even columns list what's missing: an x-circle in the button red */
+  &.checked-unchecked {
+    background-color: var(--gray-color);
+
+    .columns > div {
+      align-items: baseline;
+
+      > div:last-of-type {
+        ul {
+          list-style: none;
+          padding-left: 0;
+        }
+
+        li {
+          position: relative;
+          padding-left: 28px;
+
+          &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 15px;
+            height: 15px;
+            background-color: var(--button-background-color);
+            mask: url("/_src/icons/x-circle.svg") no-repeat center / contain;
+          }
         }
       }
     }

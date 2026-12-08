@@ -46,13 +46,31 @@ const updateMegaMenu = (username, email, newMegaMenuLoginTab) => {
   const loginPopupLinksThatNeedToChange = loginPopup.querySelectorAll('[data-logged-in-link]');
 
   if (loginPopupHeaderLink) {
-    loginPopupHeaderLink.textContent = username
-      ? `${avatar.dataset.loginText}, ${username}`
-      : `${avatar.dataset.loginText}, ${email}`;
+    // the AEM greeting marks where the name goes with {NAME} ("Hello, {NAME}"), as each
+    // language needs; a greeting without it is followed by the name
+    const greeting = avatar.dataset.loginText;
+    const name = username || email;
+    loginPopupHeaderLink.textContent = greeting.includes('{NAME}')
+      ? greeting.replaceAll('{NAME}', () => name)
+      : `${greeting}, ${name}`;
   }
 
   loginPopupLinksThatNeedToChange.forEach(async (loginPopupLink) => {
     loginPopupLink.href = await target.appendVisitorIDsTo(loginPopupLink.dataset.loggedInLink);
+  });
+
+  // show the account menu from the AEM fragment instead of the authored links
+  newMegaMenuLoginTab.classList.add('mega-menu__login-container--logged-in');
+
+  // log out at the login service, then reload the page signed out
+  const logoutButton = loginPopup.querySelector('[data-logout]');
+  logoutButton?.addEventListener('click', async () => {
+    logoutButton.disabled = true;
+    if (await user.logout()) {
+      window.location.reload();
+    } else {
+      logoutButton.disabled = false;
+    }
   });
 };
 
