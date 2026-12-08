@@ -296,11 +296,21 @@
   gap: var(--spacing-4, 4px);
   padding: var(--spacing-8, 8px) var(--spacing-12, 12px);
   border-radius: var(--radius-full, 9999px);
-  background: var(--status-success-fill, #0e8532);
-  color: var(--status-success-on-fill, #fff);
   font-size: var(--typography-control-label-default-fontSize, 0.875rem);
   font-weight: var(--typography-fontWeight-medium, 500);
   line-height: var(--typography-lineHeight-tight, 1.25);
+}
+
+/* each placeholder in its own variant's fill, as the atom will draw it: the product
+   look's discount is success, the framed hero's badge brand */
+.hero-banner bd-badge[variant='success']:not(:defined) {
+  background: var(--status-success-fill, #0e8532);
+  color: var(--status-success-on-fill, #fff);
+}
+
+.hero-banner bd-badge[variant='brand']:not(:defined) {
+  background: var(--status-brand-fill, #006dff);
+  color: var(--status-brand-on-fill, #fff);
 }
 
 /* the dropdown shows its first option: the options are light-DOM data the rendered atom
