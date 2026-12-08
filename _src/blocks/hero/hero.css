@@ -43,6 +43,10 @@ main .hero .hero-content .signature {
   margin-top: 8px;
 }
 
+main .hero.blue-bck .hero-content .signature {
+  color: white;
+}
+
 @media (min-width: 480px) {
   main .hero .hero-content .signature {
     margin-bottom: 12px;
