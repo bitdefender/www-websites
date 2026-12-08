@@ -1,10 +1,2 @@
-/* a line of copy's bold run is the brand's ink: "Prediction is the new detection." */
-.showcase .showcase-line strong {
-  color: var(--color-text-brand);
-}
-
-/* the section's header moves into the copy column, which has the page's edges already */
-.showcase bd-showcase > bd-section-header {
-  --bd-ensemble-max-width: none;
-  --bd-ensemble-inline-padding: 0;
-}
+/* No styles of its own: bd-showcase draws the section, a bold run in its copy in the
+   brand's ink included. */

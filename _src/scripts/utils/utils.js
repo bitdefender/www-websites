@@ -1405,13 +1405,17 @@ var toDescription = (p) => {
 	});
 	return lead;
 };
+/** Section Metadata `Header Width: full`: the section's centred header drops its measure. */
+var hasFullWidthHeader = (section) => (section?.dataset.headerWidth || "").trim().toLowerCase() === "full";
 /**
 * Turns the default content that opens a block's section (an eyebrow p, an
 * h1-h3 and a lead p) into a bd-section-header, in place, so the wrapper keeps
 * its margins. Button links stay under it. One header per section: the first
 * block to call this claims it. Layout comes from the section's Section
 * Metadata: a `section-header-<layout>` Style (Section-header-split) or a
-* `Header` key.
+* `Header` key. A `Header Width: full` key lets a centred header take the
+* column instead of its narrower measure (bd-section-header `full-width`),
+* for a title whose authored line break does not fit that measure.
 *
 * Until sections are re-authored, a `section-header` block table in the same
 * section is read too, its variant class giving the layout.
@@ -1458,6 +1462,7 @@ var liftSectionHeader = async (block, { layout, defaultLayout } = {}) => {
 		if (heading.id) header.id = heading.id;
 	}
 	header.setAttribute("layout", HEADER_LAYOUTS.includes(requested) ? requested : "stacked");
+	if (hasFullWidthHeader(section)) header.setAttribute("full-width", "");
 	if (eyebrow) {
 		const text = document.createElement("span");
 		text.slot = "eyebrow";
@@ -1495,10 +1500,45 @@ var fullWidthOnPhone = (...buttons) => {
 	set();
 	tablet?.addEventListener("change", set);
 };
+/** The widths a re-rendered picture offers, each no wider than the upload. */
+var IMAGE_WIDTHS = [
+	750,
+	1200,
+	1600,
+	2e3,
+	2560
+];
+/**
+* Copies an authored picture onto a DS bd-img as a srcset.
+*
+* A block that hands the authored <img> to a bd-img cannot read currentSrc,
+* because the image is lazy and has not loaded when the block decorates. So
+* it used to get the <img>'s own src: the 750px fallback, which a full-width
+* band then stretched to 1292px (more on a 2x screen). This builds the same
+* media-bus URLs at every width up to the uploaded one, and lets the browser
+* pick. The URLs leave out `optimize=medium`, the extra compression that
+* smears small text and bands dark gradients. An SVG or GIF keeps its src.
+*
+* @param {HTMLImageElement} img the authored image
+* @param {HTMLElement} media the bd-img to set src, srcset and sizes on
+*/
+var setImageSources = (img, media) => {
+	const src = img.getAttribute("src") || img.src;
+	media.setAttribute("src", src);
+	const url = new URL(src, window.location.href);
+	if (!/\.(jpe?g|png|webp)$/i.test(url.pathname)) return;
+	const base = `${url.origin}${url.pathname}`;
+	const uploaded = Number(img.getAttribute("width")) || 0;
+	const widths = IMAGE_WIDTHS.filter((width) => !uploaded || width < uploaded);
+	if (uploaded) widths.push(uploaded);
+	media.setAttribute("src", `${base}?width=${widths.at(-1)}&format=webply`);
+	media.setAttribute("srcset", widths.map((width) => `${base}?width=${width}&format=webply ${width}w`).join(", "));
+	media.setAttribute("sizes", "auto, 100vw");
+};
 function onCookiesAccepted(callback) {
 	if (window.adobeDataLayer.getState("ucCategory.functional")) callback();
 	else window.adobeDataLayer.addEventListener("consent_status", () => {
 		if (window.adobeDataLayer.getState("ucCategory.functional")) callback();
 	});
 }
-export { GLOBAL_EVENTS, GLOBAL_V2_LOCALES, IANA_BY_REGION_MAP, addScript, adjustFontSizeUntilTargetHeight, checkIfNotProductPage, createBdContext, createBdOption, createBdProduct, createNanoBlock, createTag, decorateBlockWithRegionId, decorateIcons, decorateLinkWithLinkTrackingId, embedYoutube, fetchIndex, fixExcelFilterZeroes, formatPrice, fullWidthOnPhone, generateLDJsonSchema, generatePageLoadStartedName, generateProductBuyLink, getAemFragmentLocale, getBrowserName, getBuyLinkCountryPrefix, getBuyLinkRef, getCampaignBasedOnLocale, getDatasetFromSection, getDomain, getExperimentDetails, getMetadata, getPageExperimentKey, getPidFromUrl, getPriceLocalMapByLocale, getProductFinding, getProductLinkCountryPrefix, getSectionContent, getUrlPromotion, isView, liftSectionHeader, makeImagePathsAbsolute, matchHeights, onCookiesAccepted, openUrlForOs, pushTrialDownloadToDataLayer, renderNanoBlocks, renderTurnstile, setDataOnBuyLinks, setUrlParams, shouldABTestsBeDisabled, slotIcon, splitAroundHeading, submitWithTurnstile, trackProduct, wrapChildrenWithStoreContext, wrapSectionInDsSection };
+export { GLOBAL_EVENTS, GLOBAL_V2_LOCALES, IANA_BY_REGION_MAP, IMAGE_WIDTHS, addScript, adjustFontSizeUntilTargetHeight, checkIfNotProductPage, createBdContext, createBdOption, createBdProduct, createNanoBlock, createTag, decorateBlockWithRegionId, decorateIcons, decorateLinkWithLinkTrackingId, embedYoutube, fetchIndex, fixExcelFilterZeroes, formatPrice, fullWidthOnPhone, generateLDJsonSchema, generatePageLoadStartedName, generateProductBuyLink, getAemFragmentLocale, getBrowserName, getBuyLinkCountryPrefix, getBuyLinkRef, getCampaignBasedOnLocale, getDatasetFromSection, getDomain, getExperimentDetails, getMetadata, getPageExperimentKey, getPidFromUrl, getPriceLocalMapByLocale, getProductFinding, getProductLinkCountryPrefix, getSectionContent, getUrlPromotion, hasFullWidthHeader, isView, liftSectionHeader, makeImagePathsAbsolute, matchHeights, onCookiesAccepted, openUrlForOs, pushTrialDownloadToDataLayer, renderNanoBlocks, renderTurnstile, setDataOnBuyLinks, setImageSources, setUrlParams, shouldABTestsBeDisabled, slotIcon, splitAroundHeading, submitWithTurnstile, trackProduct, wrapChildrenWithStoreContext, wrapSectionInDsSection };

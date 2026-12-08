@@ -198,6 +198,32 @@
   width: 100%;
 }
 
+/* a disclaimer that opens on an icon is the Solutions hero's footnote (Figma 704:1534),
+   24 under the CTAs rather than the product hero's 8 */
+.hero-banner .hero-banner__disclaimer:has(> .hero-banner__note:first-child) {
+  margin-top: calc(var(--spacing-24, 24px) - var(--spacing-16, 16px));
+}
+
+/* a disclaimer line that opens on an icon, as Figma draws it: the icon 20 square, 8 before
+   the words, the words centred on it -- not the 50 by 56 the page's .icon rule gives a
+   block icon */
+.hero-banner .hero-banner__note {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8, 8px);
+}
+
+.hero-banner .hero-banner__note .icon {
+  flex: none;
+  width: var(--icon-md-size, 20px);
+  height: var(--icon-md-size, 20px);
+  margin: 0;
+}
+
+.hero-banner .hero-banner__note .icon svg {
+  display: block;
+}
+
 .hero-banner .hero-banner__marks {
   display: flex;
   flex-wrap: wrap;
@@ -250,6 +276,11 @@
 .hero-banner bd-p[appearance='xsmall']:not(:defined) {
   font-size: var(--typography-body-xsmall-fontSize, 0.75rem);
   line-height: var(--typography-body-small-lineHeight, 1.45);
+}
+
+.hero-banner bd-p[appearance='large']:not(:defined) {
+  font-size: var(--typography-body-large-fontSize, 1.125rem);
+  line-height: var(--typography-body-large-lineHeight, 1.45);
 }
 
 .hero-banner bd-p[color='muted']:not(:defined) {
@@ -387,25 +418,23 @@
 }
 
 /*
- * The blue card: the card on the brand fill, every word in the brand's own ink
- * (--color-brand-on-fill, white under Bitdefender, dark under a light partner),
- * the image fading into the fill, and the signature closing the copy.
+ * The blue and framed cards are the design system's bd-hero-card, which draws the card,
+ * the image and every part's type through the type hooks. Until bd-h upgrades, its title
+ * is drawn here from the hooks the card has already set on it.
  */
-.hero-banner.hero-banner--blue .hero-banner__panel {
-  background: var(--color-surface-brand);
-  color: var(--color-brand-on-fill);
+.hero-banner.hero-banner--framed bd-h.hero-banner__title:not(:defined),
+.hero-banner.hero-banner--blue bd-h.hero-banner__title:not(:defined) {
+  font-size: var(--bd-heading-font-size);
+  font-weight: var(--bd-heading-font-weight);
+  line-height: var(--bd-heading-line-height);
+  letter-spacing: var(--bd-heading-letter-spacing);
 }
 
-.hero-banner.hero-banner--blue .hero-banner__media::after {
-  background: linear-gradient(to bottom, transparent 55%, var(--color-surface-brand));
-}
-
-.hero-banner.hero-banner--blue .hero-banner__eyebrow {
-  color: var(--color-brand-on-fill);
-}
-
-@media (width >= 992px) {
-  .hero-banner.hero-banner--blue .hero-banner__media::after {
-    background: linear-gradient(to right, var(--color-surface-brand), transparent 35%);
-  }
+/* and a paragraph in it, from the hooks the card sets on it */
+.hero-banner.hero-banner--framed bd-p:not(:defined),
+.hero-banner.hero-banner--blue bd-p:not(:defined) {
+  font-size: var(--bd-paragraph-font-size, var(--typography-body-regular-fontSize, 1rem));
+  font-weight: var(--bd-paragraph-font-weight, inherit);
+  line-height: var(--bd-paragraph-line-height, var(--typography-body-regular-lineHeight, 1.5));
+  letter-spacing: var(--bd-paragraph-letter-spacing, normal);
 }

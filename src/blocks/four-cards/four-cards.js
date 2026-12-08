@@ -9,7 +9,9 @@ import {
  * then paragraphs, pictures and a link, which is the card's CTA. A first row
  * holding only a heading is the grid's own title. The copy that opens the
  * section is its bd-section-header, and the section's link-only paragraphs
- * are CTAs under the cards.
+ * are CTAs under the cards. A paragraph that opens on a bold label and a line
+ * break (**Guards**, then the line under it) is the card's caption, the
+ * design system's caption paragraph (its label Medium).
  *
  * Section styles: `centered` centres each card's parts, `blue` puts the cards
  * on the brand wash. Section Metadata `shape` (rounded) rounds every CTA.
@@ -66,6 +68,13 @@ const toMedia = (picture) => {
   return link;
 };
 
+/** A paragraph opening on a bold label, then a line break: a caption. */
+const isCaption = (p) => {
+  const [label, next] = [...p.childNodes].filter((node) => node.nodeType !== Node.TEXT_NODE
+    || node.textContent.trim());
+  return ['STRONG', 'B'].includes(label?.nodeName) && next?.nodeName === 'BR';
+};
+
 const buildCta = (link, shape) => {
   const button = document.createElement('bd-button');
   button.setAttribute('appearance', 'accent');
@@ -114,6 +123,7 @@ const buildCard = (row, shape) => {
       return;
     }
     const copy = document.createElement('bd-p');
+    if (isCaption(p)) copy.setAttribute('appearance', 'caption');
     copy.innerHTML = p.innerHTML;
     card.append(copy);
   });

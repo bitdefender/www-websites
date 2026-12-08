@@ -5,7 +5,7 @@ import { getSectionContent, wrapSectionInDsSection } from '../../scripts/utils/u
  * Bitdefender Omni's sensor layer, on the design system's bd-sensor-layer:
  * the Solutions Refresh "A new way to protect you" band -- the Omni Sensor
  * Layer picture (one attack meeting four protections round you), the
- * section's header under it, and the three chapter cards. The section's
+ * section's header above it, and the three chapter cards. The section's
  * default content is the header: the paragraph above the heading is the
  * badge, the heading the title, the paragraphs after it the description (a
  * paragraph that is all bold is set in the brand's ink). Authored one row
@@ -18,21 +18,24 @@ import { getSectionContent, wrapSectionInDsSection } from '../../scripts/utils/u
  *   [threat]    [what reaches it] [its words once blocked]   four, in the sensors' order
  *   [notice]    [app name] [time] [headline] [description]   the rest state, then the alert
  *   [item]      [:icon:] [heading, paragraph, footer paragraph]
- * An :icon: names a design system drawing (bd-icon), e.g. :globe:.
+ * An :icon: names one of the site's icons, /common/icons/<name>.svg, as
+ * four-cards' icons do.
  * The picture plays without a pause button, as the site's marquees do. The
  * band's dark ground is the section's: Section Metadata `Theme: dark`.
  */
 
 const text = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
 
-/** The design system drawing an authored :icon: names, in the given slot. */
+/** The site icon an authored :icon: names, in the given slot. */
 const toIcon = (cell, slot = 'icon') => {
   const span = cell?.querySelector('span.icon');
   const name = span && [...span.classList].find((c) => c.startsWith('icon-'))?.slice(5);
   if (!name) return null;
-  const icon = document.createElement('bd-icon');
+  const icon = document.createElement('bd-img');
   icon.slot = slot;
-  icon.setAttribute('name', name);
+  icon.setAttribute('src', `/common/icons/${name}.svg`);
+  // the title beside it says what the card is about
+  icon.setAttribute('alt', '');
   return icon;
 };
 

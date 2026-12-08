@@ -14,6 +14,14 @@ var fanStages = (cell) => {
 	const match = text(cell).match(/^fan\s*:\s*(.+)$/i);
 	return match ? match[1] : "";
 };
+var originIcon = (cell) => {
+	const authored = [...cell.querySelector(".icon")?.classList || []].find((name) => name.startsWith("icon-"))?.slice(5);
+	const icon = document.createElement("bd-icon");
+	icon.slot = "icon";
+	icon.setAttribute("name", authored || "attacker");
+	icon.setAttribute("size", "sm");
+	return icon;
+};
 var buildStat = (row) => {
 	const [valueCell, captionCell, chartCell] = row.children;
 	const stat = document.createElement("bd-stat");
@@ -27,6 +35,7 @@ var buildStat = (row) => {
 		const chart = document.createElement("bd-fan-chart");
 		chart.slot = "media";
 		chart.setAttribute("stages", stages);
+		chart.append(originIcon(chartCell));
 		stat.append(chart);
 	}
 	if (captionCell && text(captionCell)) stat.append(slotted("caption", captionCell));

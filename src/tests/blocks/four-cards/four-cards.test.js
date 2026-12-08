@@ -163,4 +163,15 @@ describe('four-cards block with a title row and section styles', () => {
     const header = block.closest('bd-section').querySelector('bd-section-header');
     expect(header.getAttribute('layout')).toBe('stacked');
   });
+  it('sets a bold label and the line under it as the card\'s caption', async () => {
+    const block = await renderFixture((html) => html.replace(
+      '<p>Our AI-powered solution identifies threats before they become problems.</p>',
+      '$&\n        <p><strong>Guards</strong><br>Your money and logins.</p>',
+    ));
+    const card = block.querySelectorAll('bd-card')[1];
+    const [copy, caption] = card.querySelectorAll(':scope > bd-p');
+    expect(copy.getAttribute('appearance')).toBeNull();
+    expect(caption.getAttribute('appearance')).toBe('caption');
+    expect(caption.innerHTML).toBe('<strong>Guards</strong><br>Your money and logins.');
+  });
 });

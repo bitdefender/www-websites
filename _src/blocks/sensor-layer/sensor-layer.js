@@ -2,14 +2,15 @@ import { getSectionContent, wrapSectionInDsSection } from "../../scripts/utils/u
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/sensor-layer/sensor-layer.js
 var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
-/** The design system drawing an authored :icon: names, in the given slot. */
+/** The site icon an authored :icon: names, in the given slot. */
 var toIcon = (cell, slot = "icon") => {
 	const span = cell?.querySelector("span.icon");
 	const name = span && [...span.classList].find((c) => c.startsWith("icon-"))?.slice(5);
 	if (!name) return null;
-	const icon = document.createElement("bd-icon");
+	const icon = document.createElement("bd-img");
 	icon.slot = slot;
-	icon.setAttribute("name", name);
+	icon.setAttribute("src", `/common/icons/${name}.svg`);
+	icon.setAttribute("alt", "");
 	return icon;
 };
 var span = (slot, value) => {

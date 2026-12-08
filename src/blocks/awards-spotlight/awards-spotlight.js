@@ -72,35 +72,39 @@ const buildAward = (row) => {
 };
 
 /**
- * The section's authored button links, as a row of primary DS buttons under
- * the header. The links stay as they are if the buttons fail to load.
+ * The section's authored button links, as primary DS buttons in the section
+ * header's actions: 24 under its words, centred, in a row from md and across
+ * the column on a phone (fullWidthOnPhone). Without a header of its own the
+ * section gets one holding only the buttons. The links stay as they are if
+ * the buttons fail to load.
  */
-const liftActions = async (block) => {
+const liftActions = async (block, lifted) => {
   const section = block.closest('.section');
   const wrapper = section && getSectionContent(section).querySelector(':scope > .default-content-wrapper');
   const containers = [...(wrapper?.querySelectorAll(':scope > .button-container') || [])];
   if (!containers.length) return;
 
-  const actions = document.createElement('div');
-  actions.className = 'awards-spotlight-actions ds-page-column';
+  const header = lifted || document.createElement('bd-section-header');
+  if (!lifted) header.setAttribute('layout', 'centered');
   const buttons = containers.map((container) => {
     const link = container.querySelector('a');
     const button = document.createElement('bd-button');
+    button.slot = 'actions';
     button.setAttribute('appearance', 'primary');
     button.setAttribute('href', link?.getAttribute('href') || '');
     button.textContent = text(link);
     return button;
   });
-  actions.append(...buttons);
   fullWidthOnPhone(...buttons);
   try {
-    await load(actions);
+    await load(['bd-button', 'bd-section-header']);
   } catch (err) {
     // eslint-disable-next-line no-console
     console.warn('awards-spotlight: DSN import failed, keeping the authored links', err);
     return;
   }
-  containers[0].before(actions);
+  header.append(...buttons);
+  if (!lifted) containers[0].before(header);
   containers.forEach((container) => container.remove());
 };
 
@@ -128,6 +132,5 @@ export default async function decorate(block) {
   }
   block.replaceChildren(spotlight);
 
-  await header;
-  await liftActions(block);
+  await liftActions(block, await header);
 }

@@ -397,6 +397,11 @@ a.video-placeholder {
   max-width: 900px;
 }
 
+/* the standard radius: the design system's shape step, 16px where it is not on the page */
+.modal-container.video-modal .modal-content :is(iframe, video) {
+  border-radius: var(--shape-radius-2xl, 1rem);
+}
+
 .modal-container.video-modal .modal-content .section:first-child {
   border-bottom: none;
 }
@@ -406,12 +411,7 @@ a.video-placeholder {
   top: 0;
   width: 32px;
   height: 32px;
-  opacity: 0.3;
   background-color: unset;
-}
-
-.modal-container.video-modal .modal-content .modal-close:hover {
-  opacity: 1;
 }
 
 .modal-container.video-modal .modal-content .modal-close::after, .modal-container.video-modal .modal-content .modal-close::before {
@@ -419,7 +419,7 @@ a.video-placeholder {
   content: ' ';
   height: 33px;
   width: 2px;
-  background-color: #040dfd;
+  background-color: #fff;
 }
 
 .modal-container.video-modal .modal-content .modal-close::after {

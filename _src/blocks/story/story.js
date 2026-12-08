@@ -1,14 +1,25 @@
-import { liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
+import { liftSectionHeader, setImageSources, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
+import { openModal, openVideoModal } from "../../scripts/scripts.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/story/story.js
+var YOUTUBE = /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i;
 var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
 var toButton = (a, dark) => {
 	const button = document.createElement("bd-button");
 	button.slot = "actions";
 	const strong = a.closest("strong, b");
 	button.setAttribute("appearance", strong ? "accent" : dark ? "outline-white" : "tertiary");
-	button.setAttribute("href", a.getAttribute("href") || "");
-	if (a.target) button.setAttribute("target", a.target);
+	const href = a.getAttribute("href") || a.getAttribute("location") || "";
+	const open = (opener) => button.addEventListener("click", (e) => {
+		e.preventDefault();
+		opener();
+	});
+	if (YOUTUBE.test(href)) open(() => openVideoModal(href));
+	else if (href.includes("/fragments/")) open(() => openModal(href));
+	else {
+		button.setAttribute("href", href);
+		if (a.target) button.setAttribute("target", a.target);
+	}
 	button.textContent = text(a);
 	return button;
 };
@@ -21,7 +32,7 @@ async function decorate(block) {
 	if (img) {
 		const media = document.createElement("bd-img");
 		media.slot = "media";
-		media.setAttribute("src", img.currentSrc || img.src);
+		setImageSources(img, media);
 		media.setAttribute("alt", img.alt || "");
 		["width", "height"].forEach((name) => img.getAttribute(name) && media.setAttribute(name, img.getAttribute(name)));
 		media.setAttribute("loading", "lazy");

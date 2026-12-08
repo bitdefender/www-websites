@@ -1,5 +1,5 @@
 import { load } from '@repobit/dex-system-design/loader';
-import { wrapSectionInDsSection } from '../../scripts/utils/utils.js';
+import { hasFullWidthHeader, wrapSectionInDsSection, setImageSources } from '../../scripts/utils/utils.js';
 
 /*
  * Tabs, each showing a picture beside its copy, on the design system's
@@ -9,7 +9,11 @@ import { wrapSectionInDsSection } from '../../scripts/utils/utils.js';
  *   [tab] [tab] ...    one cell per tab: its label, words or a logo picture
  *   [picture] [copy]   one row per tab, in the tabs' order: the panel's
  *                      picture, and its heading, paragraphs and links
- * The title and subtitle become a centred bd-section-header over the group.
+ * The title and subtitle become a centred bd-section-header over the group;
+ * Section Metadata `Header Width: full` lets it take the column's width.
+ * The picture sits right of the copy; the `image-left` variant puts it left,
+ * in the panel's `compact` look (the design system's: a 1024 measure, the
+ * picture 40 away at 16:9).
  * A link is a button: bold the accent (red) one, plain the outline one; each
  * keeps the `button` class other blocks find the tabs' buttons by.
  *
@@ -19,7 +23,7 @@ import { wrapSectionInDsSection } from '../../scripts/utils/utils.js';
 
 const text = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
 
-const buildHeader = (titleRow, subtitleRow) => {
+const buildHeader = (titleRow, subtitleRow, section) => {
   const heading = titleRow?.querySelector('h1, h2, h3, h4, h5, h6');
   const eyebrow = [...(titleRow?.querySelectorAll('p') || [])].find((p) => text(p) && !p.querySelector('picture'));
   const lead = text(subtitleRow) ? subtitleRow : null;
@@ -27,6 +31,7 @@ const buildHeader = (titleRow, subtitleRow) => {
 
   const header = document.createElement('bd-section-header');
   header.setAttribute('layout', 'centered');
+  if (hasFullWidthHeader(section)) header.setAttribute('full-width', '');
   if (eyebrow) {
     const span = document.createElement('span');
     span.slot = 'eyebrow';
@@ -68,7 +73,7 @@ const buildTab = (cell, index) => {
 const toImg = (img) => {
   const media = document.createElement('bd-img');
   media.slot = 'media';
-  media.setAttribute('src', img.currentSrc || img.src);
+  setImageSources(img, media);
   media.setAttribute('alt', img.getAttribute('alt') || '');
   ['width', 'height'].forEach((name) => img.getAttribute(name) && media.setAttribute(name, img.getAttribute(name)));
   media.setAttribute('loading', 'lazy');
@@ -80,17 +85,23 @@ const toButton = (a) => {
   const button = document.createElement('bd-button');
   button.slot = 'actions';
   button.className = 'button';
-  button.setAttribute('appearance', a.closest('strong, b') ? 'accent' : 'tertiary');
+  // a bold link: decorateButtons has already traded its <strong> for `primary`
+  const bold = a.closest('strong, b') || a.classList.contains('primary');
+  button.setAttribute('appearance', bold ? 'accent' : 'tertiary');
   button.setAttribute('href', a.getAttribute('href') || '');
   if (a.target) button.setAttribute('target', a.target);
   button.textContent = text(a);
   return button;
 };
 
-const buildPanel = (row, index) => {
+const buildPanel = (row, index, imageLeft) => {
   const panel = document.createElement('bd-tab-panel');
   panel.setAttribute('name', `tab-${index + 1}`);
   const feature = document.createElement('bd-features-tab');
+  if (imageLeft) {
+    feature.setAttribute('reverse', '');
+    feature.setAttribute('appearance', 'compact');
+  }
 
   const img = row.querySelector('picture img');
   if (img) feature.append(toImg(img));
@@ -128,10 +139,11 @@ export default async function decorate(block, options) {
   }
 
   const [titleRow, subtitleRow, tabsRow, ...panelRows] = block.children;
-  const header = buildHeader(titleRow, subtitleRow);
+  const header = buildHeader(titleRow, subtitleRow, block.closest('.section'));
   const group = document.createElement('bd-tab-group');
   const tabs = [...(tabsRow?.children || [])].map(buildTab);
-  group.append(...tabs, ...panelRows.slice(0, tabs.length).map(buildPanel));
+  group.append(...tabs, ...panelRows.slice(0, tabs.length)
+    .map((row, index) => buildPanel(row, index, block.classList.contains('image-left'))));
   // a group without a visible title is named by its header's heading, or by nothing
   if (header?.querySelector('bd-h')) group.setAttribute('label', text(header.querySelector('bd-h')));
 

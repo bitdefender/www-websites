@@ -1,14 +1,15 @@
-import { wrapSectionInDsSection } from "../../scripts/utils/utils.js";
+import { hasFullWidthHeader, setImageSources, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/tabs-component/tabs-component.js
 var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
-var buildHeader = (titleRow, subtitleRow) => {
+var buildHeader = (titleRow, subtitleRow, section) => {
 	const heading = titleRow?.querySelector("h1, h2, h3, h4, h5, h6");
 	const eyebrow = [...titleRow?.querySelectorAll("p") || []].find((p) => text(p) && !p.querySelector("picture"));
 	const lead = text(subtitleRow) ? subtitleRow : null;
 	if (!heading && !eyebrow && !lead) return null;
 	const header = document.createElement("bd-section-header");
 	header.setAttribute("layout", "centered");
+	if (hasFullWidthHeader(section)) header.setAttribute("full-width", "");
 	if (eyebrow) {
 		const span = document.createElement("span");
 		span.slot = "eyebrow";
@@ -45,7 +46,7 @@ var buildTab = (cell, index) => {
 var toImg = (img) => {
 	const media = document.createElement("bd-img");
 	media.slot = "media";
-	media.setAttribute("src", img.currentSrc || img.src);
+	setImageSources(img, media);
 	media.setAttribute("alt", img.getAttribute("alt") || "");
 	["width", "height"].forEach((name) => img.getAttribute(name) && media.setAttribute(name, img.getAttribute(name)));
 	media.setAttribute("loading", "lazy");
@@ -56,16 +57,21 @@ var toButton = (a) => {
 	const button = document.createElement("bd-button");
 	button.slot = "actions";
 	button.className = "button";
-	button.setAttribute("appearance", a.closest("strong, b") ? "accent" : "tertiary");
+	const bold = a.closest("strong, b") || a.classList.contains("primary");
+	button.setAttribute("appearance", bold ? "accent" : "tertiary");
 	button.setAttribute("href", a.getAttribute("href") || "");
 	if (a.target) button.setAttribute("target", a.target);
 	button.textContent = text(a);
 	return button;
 };
-var buildPanel = (row, index) => {
+var buildPanel = (row, index, imageLeft) => {
 	const panel = document.createElement("bd-tab-panel");
 	panel.setAttribute("name", `tab-${index + 1}`);
 	const feature = document.createElement("bd-features-tab");
+	if (imageLeft) {
+		feature.setAttribute("reverse", "");
+		feature.setAttribute("appearance", "compact");
+	}
 	const img = row.querySelector("picture img");
 	if (img) feature.append(toImg(img));
 	const copy = row.children[1] || row.children[0];
@@ -93,10 +99,10 @@ async function decorate(block, options) {
 		block.closest(".section").classList.add("we-container");
 	} else wrapSectionInDsSection(block);
 	const [titleRow, subtitleRow, tabsRow, ...panelRows] = block.children;
-	const header = buildHeader(titleRow, subtitleRow);
+	const header = buildHeader(titleRow, subtitleRow, block.closest(".section"));
 	const group = document.createElement("bd-tab-group");
 	const tabs = [...tabsRow?.children || []].map(buildTab);
-	group.append(...tabs, ...panelRows.slice(0, tabs.length).map(buildPanel));
+	group.append(...tabs, ...panelRows.slice(0, tabs.length).map((row, index) => buildPanel(row, index, block.classList.contains("image-left"))));
 	if (header?.querySelector("bd-h")) group.setAttribute("label", text(header.querySelector("bd-h")));
 	const content = document.createDocumentFragment();
 	if (header) content.append(header);

@@ -198,31 +198,92 @@ function unbold(el) {
 	el.querySelectorAll("strong, b").forEach((bold) => bold.replaceWith(...bold.childNodes));
 	return el;
 }
-function decorate(block) {
-	wrapSectionInDsSection(block);
-	const settings = { ...block.closest(".section")?.dataset || {} };
-	const { signature, hardcodedLink, linksOpenInNewTab } = settings;
-	const content = readContent(block.querySelector(":scope > div > div") || block);
-	const products = parseProducts(settings.dropdown);
-	const names = parseProductNames(settings.productnames);
-	const isProductLook = block.classList.contains("product") || !block.classList.contains("card") && (!!content.productName || products.length === 1);
-	block.classList.add(isProductLook ? "hero-banner--product" : "hero-banner--card");
-	if (!content.picture) block.classList.add("hero-banner--no-media");
-	const copy = createTag("div", { class: "hero-banner__content" });
-	const isBlue = !isProductLook && block.classList.contains("blue");
-	if (isBlue) block.classList.add("hero-banner--blue");
-	if (!isProductLook && !isBlue && signature) copy.append(createTag("p", { class: "hero-banner__eyebrow" }, signature));
-	if (content.badge && isBlue) copy.append(toAtom("bd-p", content.badge, {
-		class: "hero-banner__kicker",
-		appearance: "regular",
-		"font-weight": "medium",
-		color: "on-brand"
-	}));
-	else if (content.badge) copy.append(toAtom("bd-badge", content.badge, {
+function buildHeroCard(block, content, products, names, settings, { isBlue }) {
+	const { signature } = settings;
+	const card = createTag("bd-hero-card", isBlue ? { background: "brand" } : { appearance: "framed" });
+	if (!isBlue && signature) card.append(createTag("span", { slot: "eyebrow" }, signature));
+	if (content.badge) card.append(isBlue ? toAtom("bd-p", content.badge, {
+		slot: "badge",
+		class: "hero-banner__kicker"
+	}) : toAtom("bd-badge", content.badge, {
+		slot: "badge",
 		class: "hero-banner__tag",
 		variant: "brand",
 		appearance: "fill",
-		size: "md"
+		size: "lg"
+	}));
+	if (content.productName) card.append(toAtom("bd-h", content.productName, {
+		slot: "badge",
+		class: "hero-banner__product",
+		as: content.productName.tagName.toLowerCase(),
+		"visual-level": "h4",
+		color: "primary"
+	}));
+	if (content.h1) card.append(toAtom("bd-h", content.h1, {
+		slot: "title",
+		class: "hero-banner__title",
+		as: content.h1.tagName.toLowerCase()
+	}));
+	content.description.forEach((el, index) => card.append(toAtom("bd-p", /^H[1-6]$/.test(el.tagName) ? unbold(el) : el, { slot: isBlue && index > 0 ? "facts" : "description" })));
+	if (products.length) {
+		const boxes = products.map((product, index) => {
+			const box = buildPriceBox(product, names[index]?.details, settings);
+			box.hidden = index > 0;
+			return box;
+		});
+		if (products.length > 1) {
+			const accessibleName = (content.description[0] || content.h1)?.textContent.trim();
+			card.append(buildSelector(products, names, accessibleName, boxes));
+		}
+		card.append(...boxes);
+	} else card.append(...[...buildCtas({
+		...settings,
+		hasProduct: false
+	}).children]);
+	content.ctas.flatMap((paragraph) => [...paragraph.querySelectorAll("a")]).map(authoredCta).forEach((cta) => {
+		if (isBlue && cta.classList.contains("hero-banner__cta--secondary")) cta.setAttribute("appearance", "white");
+		card.append(cta);
+	});
+	card.querySelectorAll(":scope > bd-button").forEach((cta) => {
+		cta.slot = "actions";
+	});
+	content.disclaimer.forEach((el) => {
+		const line = toAtom("bd-p", el);
+		const icon = line.firstElementChild;
+		if (!(icon?.matches("span.icon") && ![...line.childNodes].slice(0, [...line.childNodes].indexOf(icon)).some((node) => node.textContent.trim()))) {
+			line.slot = "caption";
+			card.append(line);
+			return;
+		}
+		const row = createTag("div", { slot: "caption" });
+		row.append(icon, line);
+		card.append(row);
+	});
+	if (isBlue && signature) card.append(createTag("span", { slot: "footer" }, signature));
+	content.marks.forEach((paragraph) => paragraph.querySelectorAll("picture").forEach((picture) => {
+		picture.slot = "marks";
+		card.append(picture);
+	}));
+	if (content.picture) {
+		const img = content.picture.querySelector("img");
+		if (img) {
+			img.loading = "eager";
+			img.setAttribute("fetchpriority", "high");
+		}
+		content.picture.slot = "media";
+		card.append(content.picture);
+	}
+	block.replaceChildren(card);
+}
+function buildPanel(block, content, products, names, settings, isProductLook) {
+	const { signature } = settings;
+	const copy = createTag("div", { class: "hero-banner__content" });
+	if (!isProductLook && signature) copy.append(createTag("p", { class: "hero-banner__eyebrow" }, signature));
+	if (content.badge) copy.append(toAtom("bd-badge", content.badge, {
+		class: "hero-banner__tag",
+		variant: "brand",
+		appearance: "fill",
+		size: "lg"
 	}));
 	if (content.productName) copy.append(toAtom("bd-h", content.productName, {
 		class: "hero-banner__product",
@@ -235,13 +296,12 @@ function decorate(block) {
 		copy.append(toAtom("bd-h", content.h1, {
 			class: "hero-banner__title",
 			as: level,
-			...level !== "h1" ? { "visual-level": "h1" } : {},
-			...isBlue ? { color: "on-brand" } : {}
+			...level !== "h1" ? { "visual-level": "h1" } : {}
 		}));
 	}
 	if (content.description.length) {
 		const description = createTag("div", { class: "hero-banner__description" });
-		description.append(...content.description.map((el) => toAtom("bd-p", /^H[1-6]$/.test(el.tagName) ? unbold(el) : el, isBlue ? { color: "on-brand" } : {})));
+		description.append(...content.description.map((el) => toAtom("bd-p", /^H[1-6]$/.test(el.tagName) ? unbold(el) : el)));
 		copy.append(description);
 	}
 	if (products.length) {
@@ -265,18 +325,23 @@ function decorate(block) {
 	if (content.ctas.length) {
 		const authored = createTag("div", { class: "hero-banner__ctas hero-banner__ctas--authored" });
 		authored.append(...content.ctas.flatMap((paragraph) => [...paragraph.querySelectorAll("a")]).map(authoredCta));
-		if (isBlue) authored.querySelectorAll(".hero-banner__cta--secondary").forEach((cta) => cta.setAttribute("appearance", "white"));
 		copy.append(authored);
 	}
 	if (content.disclaimer.length) {
 		const disclaimer = createTag("div", { class: "hero-banner__disclaimer" });
-		disclaimer.append(...content.disclaimer.map((el) => toAtom("bd-p", el, {
-			appearance: "xsmall",
-			color: isBlue ? "on-brand" : "muted"
-		})));
+		disclaimer.append(...content.disclaimer.map((el) => {
+			const line = toAtom("bd-p", el, {
+				appearance: "xsmall",
+				color: "muted"
+			});
+			const icon = line.firstElementChild;
+			if (!(icon?.matches("span.icon") && ![...line.childNodes].slice(0, [...line.childNodes].indexOf(icon)).some((node) => node.textContent.trim()))) return line;
+			const row = createTag("div", { class: "hero-banner__note" });
+			row.append(icon, line);
+			return row;
+		}));
 		copy.append(disclaimer);
 	}
-	if (isBlue && signature) copy.append(createTag("p", { class: "hero-banner__eyebrow hero-banner__eyebrow--end" }, signature));
 	if (content.marks.length) {
 		const marks = createTag("div", { class: "hero-banner__marks" });
 		content.marks.forEach((paragraph) => marks.append(...paragraph.querySelectorAll("picture")));
@@ -286,7 +351,26 @@ function decorate(block) {
 	const panel = createTag("div", { class: "hero-banner__panel" });
 	panel.append(copy, buildMedia(content.picture, signature, isProductLook));
 	block.replaceChildren(panel);
-	const img = block.querySelector(".hero-banner__media img");
+}
+async function decorate(block) {
+	wrapSectionInDsSection(block);
+	const settings = { ...block.closest(".section")?.dataset || {} };
+	const { hardcodedLink, linksOpenInNewTab } = settings;
+	const content = readContent(block.querySelector(":scope > div > div") || block);
+	const products = parseProducts(settings.dropdown);
+	const names = parseProductNames(settings.productnames);
+	const isProductLook = block.classList.contains("product") || !block.classList.contains("card") && (!!content.productName || products.length === 1);
+	block.classList.add(isProductLook ? "hero-banner--product" : "hero-banner--card");
+	if (!content.picture) block.classList.add("hero-banner--no-media");
+	const isBlue = !isProductLook && block.classList.contains("blue");
+	if (isBlue) block.classList.add("hero-banner--blue");
+	const isFramed = !isProductLook && !isBlue && block.classList.contains("framed");
+	if (isFramed) block.classList.add("hero-banner--framed");
+	if (isBlue || isFramed) {
+		await import("../../vendor/repobit/dex-system-design/hero-card.js");
+		buildHeroCard(block, content, products, names, settings, { isBlue });
+	} else buildPanel(block, content, products, names, settings, isProductLook);
+	const img = block.querySelector("img[fetchpriority=\"high\"]");
 	if (img && !img.complete) {
 		img.addEventListener("load", () => loadAtoms(block), { once: true });
 		img.addEventListener("error", () => loadAtoms(block), { once: true });

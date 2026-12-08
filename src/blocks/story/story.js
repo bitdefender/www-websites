@@ -1,5 +1,6 @@
 import { load } from '@repobit/dex-system-design/loader';
-import { liftSectionHeader, wrapSectionInDsSection } from '../../scripts/utils/utils.js';
+import { liftSectionHeader, wrapSectionInDsSection, setImageSources } from '../../scripts/utils/utils.js';
+import { openModal, openVideoModal } from '../../scripts/scripts.js';
 
 /*
  * A picture that tells a story and the line it adds up to, on the design
@@ -7,11 +8,15 @@ import { liftSectionHeader, wrapSectionInDsSection } from '../../scripts/utils/u
  * attack." band. Authored as rows:
  *   [picture]
  *   [heading, optional paragraph, link]
- * The heading is the headline over the photo's faded foot; a link is its
+ * The heading is the headline under the photo, never over it; a link is its
  * action (bold: the primary button, plain: the white outline the dark band
- * takes). The section's default content opens it as a centred header. The
+ * takes). A YouTube link plays in the video modal, a /fragments/ link opens
+ * that fragment as a modal; the author swaps the film by changing the link.
+ * The section's default content opens it as a centred header. The
  * band's dark ground is the section's: Section Metadata `Theme: dark`.
  */
+
+const YOUTUBE = /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i;
 
 const text = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
 
@@ -21,8 +26,18 @@ const toButton = (a, dark) => {
   const strong = a.closest('strong, b');
   // eslint-disable-next-line no-nested-ternary
   button.setAttribute('appearance', strong ? 'accent' : (dark ? 'outline-white' : 'tertiary'));
-  button.setAttribute('href', a.getAttribute('href') || '');
-  if (a.target) button.setAttribute('target', a.target);
+  // detectModalButtons has already moved a fragment link's href to `location`
+  const href = a.getAttribute('href') || a.getAttribute('location') || '';
+  const open = (opener) => button.addEventListener('click', (e) => {
+    e.preventDefault();
+    opener();
+  });
+  if (YOUTUBE.test(href)) open(() => openVideoModal(href));
+  else if (href.includes('/fragments/')) open(() => openModal(href));
+  else {
+    button.setAttribute('href', href);
+    if (a.target) button.setAttribute('target', a.target);
+  }
   button.textContent = text(a);
   return button;
 };
@@ -38,7 +53,7 @@ export default async function decorate(block) {
   if (img) {
     const media = document.createElement('bd-img');
     media.slot = 'media';
-    media.setAttribute('src', img.currentSrc || img.src);
+    setImageSources(img, media);
     media.setAttribute('alt', img.alt || '');
     ['width', 'height'].forEach((name) => img.getAttribute(name) && media.setAttribute(name, img.getAttribute(name)));
     media.setAttribute('loading', 'lazy');

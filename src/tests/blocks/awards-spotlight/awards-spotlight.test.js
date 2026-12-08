@@ -114,10 +114,10 @@ describe('awards-spotlight block', () => {
     expect(description.textContent).toMatch(/^Independent analysts/);
   });
 
-  it('turns the section button links into primary DS buttons under the header', () => {
+  it('turns the section button links into primary DS buttons in the header\'s actions', () => {
     const wrapper = section.querySelector(':scope > bd-section > .default-content-wrapper');
-    const actions = wrapper.querySelector(':scope > bd-section-header + .awards-spotlight-actions');
-    const buttons = [...actions.querySelectorAll('bd-button')];
+    const header = wrapper.querySelector(':scope > bd-section-header');
+    const buttons = [...header.querySelectorAll(':scope > bd-button[slot="actions"]')];
     expect(buttons.map((button) => [button.textContent, button.getAttribute('appearance')])).toEqual([
       ['Consumer Recognition', 'primary'],
       ['Enterprise Recognition', 'primary'],

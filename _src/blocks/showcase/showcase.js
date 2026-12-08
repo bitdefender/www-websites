@@ -1,11 +1,11 @@
-import { liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
+import { liftSectionHeader, setImageSources, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/showcase/showcase.js
 var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
 var toImg = (img, slot) => {
 	const media = document.createElement("bd-img");
 	if (slot) media.slot = slot;
-	media.setAttribute("src", img.currentSrc || img.src);
+	setImageSources(img, media);
 	media.setAttribute("alt", img.alt || "");
 	["width", "height"].forEach((name) => img.getAttribute(name) && media.setAttribute(name, img.getAttribute(name)));
 	media.setAttribute("loading", "lazy");

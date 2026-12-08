@@ -1,5 +1,5 @@
 import { load } from '@repobit/dex-system-design/loader';
-import { liftSectionHeader, wrapSectionInDsSection } from '../../scripts/utils/utils.js';
+import { liftSectionHeader, wrapSectionInDsSection, setImageSources } from '../../scripts/utils/utils.js';
 
 /*
  * The section's copy beside a picture of what it talks about, on the design
@@ -22,7 +22,7 @@ const text = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
 const toImg = (img, slot) => {
   const media = document.createElement('bd-img');
   if (slot) media.slot = slot;
-  media.setAttribute('src', img.currentSrc || img.src);
+  setImageSources(img, media);
   media.setAttribute('alt', img.alt || '');
   ['width', 'height'].forEach((name) => img.getAttribute(name) && media.setAttribute(name, img.getAttribute(name)));
   media.setAttribute('loading', 'lazy');

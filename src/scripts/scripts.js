@@ -47,6 +47,7 @@ import {
   pushTrialDownloadToDataLayer,
   generateLDJsonSchema,
   getPageExperimentKey,
+  embedYoutube,
 } from './utils/utils.js';
 import probeBlocker from './utils/blocker-probe.js';
 import { Constants } from './libs/constants.js';
@@ -302,6 +303,62 @@ export async function openModal(href, stopAutomaticModalRefresh = false) {
     element.classList.remove('await-loader');
   });
   adobeMcAppendVisitorId('.modal-container');
+}
+
+/**
+ * Opens a YouTube video in the site's video modal, playing, as the button's click asks.
+ * The link is the author's, so the film can change with the content.
+ * Closing (the X, a click on the scrim or Esc) removes the modal, and the video with it.
+ * The video is tracked like every other YouTube video on the site: play, pause, the
+ * 25/50/75 milestones and completion go to the Adobe Data Layer (YouTubeTracker).
+ * @param {string} href The YouTube URL (youtube.com/watch?v=…, youtu.be/…)
+ */
+export function openVideoModal(href) {
+  const modalContainer = document.createElement('div');
+  modalContainer.classList.add('modal-container', 'video-modal');
+  const modalContent = document.createElement('div');
+  modalContent.classList.add('modal-content');
+  modalContent.setAttribute('role', 'dialog');
+  modalContent.setAttribute('aria-modal', 'true');
+  const frame = document.createElement('div');
+  frame.classList.add('video-modal-frame');
+  const url = new URL(href);
+  frame.innerHTML = embedYoutube(url, true);
+  const iframeId = frame.querySelector('iframe').id;
+  let tracker;
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.classList.add('modal-close');
+  close.setAttribute('aria-label', 'Close');
+  modalContent.append(frame, close);
+  modalContainer.append(modalContent);
+
+  const opener = document.activeElement;
+  const onKey = (e) => {
+    // eslint-disable-next-line no-use-before-define
+    if (e.key === 'Escape') closeModal();
+  };
+  const closeModal = () => {
+    // the player goes with the modal, so its milestone polling stops with it
+    clearInterval(tracker?.trackingState.progressInterval);
+    modalContainer.remove();
+    document.removeEventListener('keydown', onKey);
+    opener?.focus?.();
+  };
+  close.addEventListener('click', closeModal);
+  modalContainer.addEventListener('click', (e) => {
+    if (e.target === modalContainer) closeModal();
+  });
+  document.addEventListener('keydown', onKey);
+
+  appendModal(modalContainer);
+  close.focus();
+
+  import('./utils/youtube-tracker.js').then(({ default: YouTubeTracker }) => {
+    if (!modalContainer.isConnected) return;
+    tracker = new YouTubeTracker(modalContainer, href, url, iframeId);
+    tracker.initialize();
+  });
 }
 
 export async function detectModalButtons(main) {

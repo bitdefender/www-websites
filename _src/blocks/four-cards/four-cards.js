@@ -46,6 +46,11 @@ var toMedia = (picture) => {
 	link.append(image);
 	return link;
 };
+/** A paragraph opening on a bold label, then a line break: a caption. */
+var isCaption = (p) => {
+	const [label, next] = [...p.childNodes].filter((node) => node.nodeType !== Node.TEXT_NODE || node.textContent.trim());
+	return ["STRONG", "B"].includes(label?.nodeName) && next?.nodeName === "BR";
+};
 var buildCta = (link, shape) => {
 	const button = document.createElement("bd-button");
 	button.setAttribute("appearance", "accent");
@@ -83,6 +88,7 @@ var buildCard = (row, shape) => {
 			return;
 		}
 		const copy = document.createElement("bd-p");
+		if (isCaption(p)) copy.setAttribute("appearance", "caption");
 		copy.innerHTML = p.innerHTML;
 		card.append(copy);
 	});
