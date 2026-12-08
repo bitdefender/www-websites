@@ -1405,12 +1405,79 @@ var toDescription = (p) => {
 	});
 	return lead;
 };
+/** An authored bold-italic run: <em><strong>…</strong></em>, or the two the other way round. */
+var isHighlightRun = (node) => {
+	if (!["EM", "STRONG"].includes(node?.nodeName)) return false;
+	const inner = [...node.childNodes].filter((n) => n.nodeType !== Node.TEXT_NODE || n.textContent.trim());
+	return inner.length === 1 && inner[0].nodeName === (node.nodeName === "EM" ? "STRONG" : "EM");
+};
+/**
+* A heading's words for a bd-h: its text and the line breaks the author put
+* between them, each bold-italic run (the AI pages' highlight) a
+* bd-highlight appearance="ink", the words set in the brand's ink.
+* @param {HTMLElement} heading
+* @returns {Node[]}
+*/
+var headingWords = (heading) => [...heading.childNodes].map((node) => {
+	if (node.nodeName === "BR") return document.createElement("br");
+	if (isHighlightRun(node)) {
+		const highlight = document.createElement("bd-highlight");
+		highlight.setAttribute("appearance", "ink");
+		highlight.textContent = node.textContent;
+		return highlight;
+	}
+	return document.createTextNode(node.textContent);
+});
+/**
+* A paragraph's bold-italic runs as bd-highlight appearance="ink", in place:
+* the AI pages' highlight, in a lead or a statement.
+* @param {HTMLElement} root
+*/
+var highlightRuns = (root) => {
+	root.querySelectorAll("em, strong").forEach((node) => {
+		if (!root.contains(node) || !isHighlightRun(node)) return;
+		const highlight = document.createElement("bd-highlight");
+		highlight.setAttribute("appearance", "ink");
+		highlight.textContent = node.textContent;
+		node.replaceWith(highlight);
+	});
+};
+/**
+* Section Metadata `Style: statement`: a section that says one thing, in
+* large type -- the Omni page's "Each protection sees its piece and stops it.
+* An attack that moves between them belongs to none of them." Its copy
+* paragraphs become bd-p, sized as the section titles are (styles.css), on
+* the design system's rhythm one inset under the section above (it closes
+* that section's thought), each bold-italic run the highlight in the brand's
+* ink.
+* @param {HTMLElement} main
+*/
+var decorateStatementSections = (main) => {
+	main.querySelectorAll(".section.statement").forEach((section) => {
+		const paragraphs = [...section.querySelectorAll(":scope > .default-content-wrapper > p")].filter((p) => !p.matches(".button-container") && p.textContent.trim());
+		if (!paragraphs.length) return;
+		paragraphs.forEach((p) => {
+			const statement = document.createElement("bd-p");
+			statement.className = "statement-copy";
+			statement.setAttribute("appearance", "large");
+			statement.append(...p.childNodes);
+			highlightRuns(statement);
+			p.replaceWith(statement);
+		});
+		wrapSectionInDsSection(section.querySelector("bd-p.statement-copy"))?.setAttribute("without-padding-top", "");
+		import("../../vendor/repobit/dex-system-design/loader.js").then(({ load }) => load(section)).catch((err) => {
+			console.warn("statement: DSN import failed, the statement keeps its authored type", err);
+		});
+	});
+};
 /** Section Metadata `Header Width: full`: the section's centred header drops its measure. */
 var hasFullWidthHeader = (section) => (section?.dataset.headerWidth || "").trim().toLowerCase() === "full";
 /**
 * Turns the default content that opens a block's section (an eyebrow p, an
 * h1-h3 and a lead p) into a bd-section-header, in place, so the wrapper keeps
-* its margins. Button links stay under it. One header per section: the first
+* its margins. A bold-italic run in the heading or the lead is the highlight,
+* set in the brand's ink (bd-highlight appearance="ink"); a split header's
+* lead is every copy paragraph straight after the heading. Button links stay under it. One header per section: the first
 * block to call this claims it. Layout comes from the section's Section
 * Metadata: a `section-header-<layout>` Style (Section-header-split) or a
 * `Header` key. A `Header Width: full` key lets a centred header take the
@@ -1451,12 +1518,14 @@ var liftSectionHeader = async (block, { layout, defaultLayout } = {}) => {
 	const styleLayout = HEADER_LAYOUTS.find((name) => section.classList.contains(`section-header-${name}`));
 	const legacyLayout = legacy && HEADER_LAYOUTS.find((name) => legacy.classList.contains(name));
 	const requested = (layout || styleLayout || section.dataset.header || legacyLayout || defaultLayout || "").trim().toLowerCase();
+	const leads = lead ? [lead] : [];
+	if (requested === "split") for (let p = lead?.nextElementSibling; isCopy(p); p = p.nextElementSibling) leads.push(p);
 	const header = document.createElement("bd-section-header");
 	if (heading) {
 		const title = document.createElement("bd-h");
 		title.slot = "title";
 		title.setAttribute("as", heading.tagName.toLowerCase());
-		heading.childNodes.forEach((node) => title.append(node.nodeName === "BR" ? document.createElement("br") : document.createTextNode(node.textContent)));
+		title.append(...headingWords(heading));
 		title.normalize();
 		header.append(title);
 		if (heading.id) header.id = heading.id;
@@ -1469,7 +1538,10 @@ var liftSectionHeader = async (block, { layout, defaultLayout } = {}) => {
 		text.textContent = eyebrow.textContent.trim();
 		header.append(text);
 	}
-	if (lead) header.append(toDescription(lead));
+	leads.forEach((p) => {
+		highlightRuns(p);
+		header.append(toDescription(p));
+	});
 	try {
 		const { load } = await import("../../vendor/repobit/dex-system-design/loader.js");
 		await load(header);
@@ -1478,7 +1550,7 @@ var liftSectionHeader = async (block, { layout, defaultLayout } = {}) => {
 	}
 	(heading || eyebrow || lead).replaceWith(header);
 	eyebrow?.remove();
-	lead?.remove();
+	leads.forEach((p) => p.remove());
 	if (source === legacy) {
 		const legacyWrapper = legacy.parentElement;
 		legacyWrapper.classList.replace("section-header-wrapper", "default-content-wrapper");
@@ -1541,4 +1613,4 @@ function onCookiesAccepted(callback) {
 		if (window.adobeDataLayer.getState("ucCategory.functional")) callback();
 	});
 }
-export { GLOBAL_EVENTS, GLOBAL_V2_LOCALES, IANA_BY_REGION_MAP, IMAGE_WIDTHS, addScript, adjustFontSizeUntilTargetHeight, checkIfNotProductPage, createBdContext, createBdOption, createBdProduct, createNanoBlock, createTag, decorateBlockWithRegionId, decorateIcons, decorateLinkWithLinkTrackingId, embedYoutube, fetchIndex, fixExcelFilterZeroes, formatPrice, fullWidthOnPhone, generateLDJsonSchema, generatePageLoadStartedName, generateProductBuyLink, getAemFragmentLocale, getBrowserName, getBuyLinkCountryPrefix, getBuyLinkRef, getCampaignBasedOnLocale, getDatasetFromSection, getDomain, getExperimentDetails, getMetadata, getPageExperimentKey, getPidFromUrl, getPriceLocalMapByLocale, getProductFinding, getProductLinkCountryPrefix, getSectionContent, getUrlPromotion, hasFullWidthHeader, isView, liftSectionHeader, makeImagePathsAbsolute, matchHeights, onCookiesAccepted, openUrlForOs, pushTrialDownloadToDataLayer, renderNanoBlocks, renderTurnstile, setDataOnBuyLinks, setImageSources, setUrlParams, shouldABTestsBeDisabled, slotIcon, splitAroundHeading, submitWithTurnstile, trackProduct, wrapChildrenWithStoreContext, wrapSectionInDsSection };
+export { GLOBAL_EVENTS, GLOBAL_V2_LOCALES, IANA_BY_REGION_MAP, IMAGE_WIDTHS, addScript, adjustFontSizeUntilTargetHeight, checkIfNotProductPage, createBdContext, createBdOption, createBdProduct, createNanoBlock, createTag, decorateBlockWithRegionId, decorateIcons, decorateLinkWithLinkTrackingId, decorateStatementSections, embedYoutube, fetchIndex, fixExcelFilterZeroes, formatPrice, fullWidthOnPhone, generateLDJsonSchema, generatePageLoadStartedName, generateProductBuyLink, getAemFragmentLocale, getBrowserName, getBuyLinkCountryPrefix, getBuyLinkRef, getCampaignBasedOnLocale, getDatasetFromSection, getDomain, getExperimentDetails, getMetadata, getPageExperimentKey, getPidFromUrl, getPriceLocalMapByLocale, getProductFinding, getProductLinkCountryPrefix, getSectionContent, getUrlPromotion, hasFullWidthHeader, headingWords, highlightRuns, isView, liftSectionHeader, makeImagePathsAbsolute, matchHeights, onCookiesAccepted, openUrlForOs, pushTrialDownloadToDataLayer, renderNanoBlocks, renderTurnstile, setDataOnBuyLinks, setImageSources, setUrlParams, shouldABTestsBeDisabled, slotIcon, splitAroundHeading, submitWithTurnstile, trackProduct, wrapChildrenWithStoreContext, wrapSectionInDsSection };

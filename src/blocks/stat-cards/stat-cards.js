@@ -13,6 +13,11 @@ import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from '..
  *
  * The section's default content -- its eyebrow, heading, lead and any copy
  * after them -- becomes the start column; the figures the end column from lg.
+ *
+ * Variant `info` (Stat Cards (info)) is the figures on their own: bd-stat
+ * variant="info", the value in the brand's ink on the brand wash, three
+ * across the column from md with the footnote under them. A row whose only
+ * filled cell is the first is a footnote, whatever cells it has.
  */
 
 const text = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
@@ -42,10 +47,13 @@ const originIcon = (cell) => {
   return icon;
 };
 
-const buildStat = (row) => {
+/** A row with copy in its first cell only: the footnote under the figures. */
+const isFootnote = (row) => [...row.children].slice(1).every((cell) => !text(cell));
+
+const buildStat = (row, variant) => {
   const [valueCell, captionCell, chartCell] = row.children;
   const stat = document.createElement('bd-stat');
-  stat.setAttribute('variant', 'warning');
+  stat.setAttribute('variant', variant);
   const value = document.createElement('span');
   value.slot = 'value';
   value.textContent = text(valueCell);
@@ -71,11 +79,41 @@ const buildFootnote = (row) => {
   return note;
 };
 
+/** The info figures: three across the column from md, the footnote under them. */
+const buildInfo = (block) => {
+  const layout = document.createElement('div');
+  // the design system's page column (styles.css)
+  layout.className = 'stat-cards-info ds-page-column';
+  const figures = document.createElement('bd-grid');
+  ['cols', 'cols-sm', 'cols-md', 'cols-lg'].forEach((name, i) => figures.setAttribute(name, ['1', '1', '3', '3'][i]));
+  figures.setAttribute('gap', 'lg');
+  const notes = [];
+  [...block.children].forEach((row) => {
+    if (isFootnote(row)) notes.push(buildFootnote(row));
+    else figures.append(buildStat(row, 'info'));
+  });
+  layout.append(figures, ...notes);
+  return layout;
+};
+
 export default async function decorate(block) {
   wrapSectionInDsSection(block);
   const header = await liftSectionHeader(block);
   const section = block.closest('.section');
   const copy = getSectionContent(section)?.querySelector(':scope > .default-content-wrapper');
+
+  if (block.classList.contains('info')) {
+    const layout = buildInfo(block);
+    try {
+      await load([layout, header].filter(Boolean));
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.warn('stat-cards: DSN import failed, keeping the authored content', err);
+      return;
+    }
+    block.replaceChildren(layout);
+    return;
+  }
 
   const layout = document.createElement('bd-grid');
   ['cols', 'cols-sm', 'cols-md', 'cols-lg'].forEach((name, i) => layout.setAttribute(name, ['1', '1', '1', '2'][i]));
@@ -101,7 +139,7 @@ export default async function decorate(block) {
   const end = document.createElement('div');
   end.className = 'stat-cards-figures';
   [...block.children].forEach((row) => {
-    end.append(row.children.length > 1 ? buildStat(row) : buildFootnote(row));
+    end.append(isFootnote(row) ? buildFootnote(row) : buildStat(row, 'warning'));
   });
 
   if (start.childNodes.length) layout.append(start);

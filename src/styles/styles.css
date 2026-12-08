@@ -701,6 +701,12 @@ main .default-content-wrapper > h2 ~ p:where(:not(.button-container)) {
   padding: 0;
 }
 
+/* a lead of several paragraphs (a split header's): one blank line between them,
+   the lead's own line height (body-large, 1.45) */
+bd-section-header > bd-p[slot="description"] + bd-p[slot="description"] {
+  margin-block-start: var(--spacing-24);
+}
+
 .img-container img {
   height: 100%;
   width: 100%;
@@ -2354,4 +2360,24 @@ body > div.header-with-language-banner {
   max-width: var(--bd-ensemble-max-width, var(--page-column-max));
   margin-inline: auto;
   padding-inline: var(--bd-ensemble-inline-padding, var(--page-column-gutter));
+}
+
+/* Section Metadata `Style: statement`: the statement at the section titles' size
+   (heading h2), in the body's weight, on the page column; its highlight is the
+   brand's ink (bd-highlight appearance="ink") */
+main .section.statement .default-content-wrapper:has(> bd-p.statement-copy) {
+  max-width: none;
+  padding: 0;
+}
+
+main .section.statement bd-p.statement-copy {
+  --bd-paragraph-font-size: var(--typography-heading-h2-fontSize);
+  --bd-paragraph-line-height: var(--typography-heading-h2-lineHeight);
+  --bd-paragraph-font-weight: var(--typography-fontWeight-normal);
+  --bd-paragraph-margin-bottom: 0;
+
+  box-sizing: border-box;
+  max-width: var(--page-column-max);
+  margin-inline: auto;
+  padding-inline: var(--page-column-gutter);
 }

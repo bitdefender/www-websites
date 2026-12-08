@@ -2,7 +2,7 @@ import page_default from "./page.js";
 import user_default from "./user.js";
 import { decorateBlocks, decorateButtons, decorateIcons, decorateSections, decorateTags, decorateTemplateAndTheme, getMetadata, loadBlocks, loadCSS, loadFooter, loadHeader, sampleRUM, waitForLCP } from "./lib-franklin.js";
 import { Constants } from "./libs/constants.js";
-import { GLOBAL_EVENTS, createTag, embedYoutube, generateLDJsonSchema, getPageExperimentKey, pushTrialDownloadToDataLayer } from "./utils/utils.js";
+import { GLOBAL_EVENTS, createTag, decorateStatementSections, embedYoutube, generateLDJsonSchema, getPageExperimentKey, pushTrialDownloadToDataLayer } from "./utils/utils.js";
 import { adobeMcAppendVisitorId, target } from "./target.js";
 import { StoreProductLoadedEvent, handleFileDownloadedEvents, resolveNonProductsDataLayer } from "./libs/data-layer.js";
 import store_default from "./store.js";
@@ -120,6 +120,7 @@ function decorateMain(main) {
 	decorateTags(main);
 	decorateLinkedPictures(main);
 	decorateSections(main);
+	decorateStatementSections(main);
 	decorateBlocks(main);
 }
 var modalsRoot;

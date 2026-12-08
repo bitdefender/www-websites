@@ -53,6 +53,24 @@
       font-family: var(--font);
     }
 
+    /* the title's description, under the drawing and on its left edge; its
+       margin-top is set by the script, from the drawn title's last baseline */
+    .interactive-banner-description {
+        max-width: 620px;
+
+        p {
+            margin: 0;
+            color: #006DFF;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        p + p {
+            margin-top: 8px;
+        }
+    }
+
     /* the page column (at :root in styles.css) */
     .interactive-banner-wrapper {
         box-sizing: border-box;
@@ -173,6 +191,10 @@
                         bottom: -64px;
                     }
                 }
+            }
+
+            .interactive-banner-description p {
+                font-size: 20px;
             }
         }
 

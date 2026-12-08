@@ -1,4 +1,4 @@
-import { getSectionContent, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
+import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/accordion/accordion.js
 /**
@@ -8,6 +8,7 @@ import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 * @returns {HTMLElement|null}
 */
 var getSectionHeading = (block) => {
+	if (block.closest(".section")?.dataset.headerLifted !== void 0) return null;
 	const content = getSectionContent(block.closest(".section"));
 	const accordionWrapper = block.closest(".accordion-wrapper");
 	if (!content || !accordionWrapper || accordionWrapper.parentElement !== content) return null;
@@ -62,7 +63,50 @@ var buildList = (list) => {
 	});
 	return bdList;
 };
-var buildAccordion = (block) => {
+/**
+* An answer of several h3, each followed by its paragraphs, as columns from
+* md: one group per h3, its heading a level under the question's.
+* @param {Element[]} children the answer's elements
+* @param {number} level the questions' heading level
+*/
+var buildColumns = (children, level) => {
+	const grid = document.createElement("bd-grid");
+	[
+		"cols",
+		"cols-sm",
+		"cols-md",
+		"cols-lg"
+	].forEach((name, i) => grid.setAttribute(name, [
+		"1",
+		"1",
+		"2",
+		"2"
+	][i]));
+	grid.setAttribute("gap", "xl");
+	let group = null;
+	children.forEach((el) => {
+		if (/^H[1-6]$/.test(el.tagName) || !group) {
+			group = document.createElement("div");
+			group.className = "accordion-column";
+			grid.append(group);
+		}
+		if (/^H[1-6]$/.test(el.tagName)) {
+			const heading = document.createElement("bd-h");
+			heading.setAttribute("as", `h${Math.min(level + 1, 6)}`);
+			heading.setAttribute("visual-level", "h5");
+			heading.setAttribute("font-weight", "semibold");
+			heading.textContent = el.textContent.trim();
+			group.append(heading);
+		} else if (el.tagName === "UL" || el.tagName === "OL") group.append(buildList(el));
+		else if (el.tagName === "P") {
+			const bdP = document.createElement("bd-p");
+			bdP.innerHTML = el.innerHTML;
+			group.append(bdP);
+		} else group.append(el.cloneNode(true));
+	});
+	return grid;
+};
+var buildAccordion = (block, { lifted, titleLevel: liftedLevel } = {}) => {
 	const content = getSectionContent(block.closest(".section"));
 	const defaultWrapper = content?.querySelector(":scope > .default-content-wrapper");
 	const sectionHeading = getSectionHeading(block);
@@ -71,10 +115,11 @@ var buildAccordion = (block) => {
 	const accordion = document.createElement("bd-accordion");
 	accordion.setAttribute("appearance", appearance);
 	if (appearance === "faq") accordion.setAttribute("background", "none");
-	const titleLevel = sectionHeading ? Number(sectionHeading.tagName[1]) : null;
+	const titleLevel = sectionHeading ? Number(sectionHeading.tagName[1]) : liftedLevel || null;
 	const itemLevel = titleLevel ? Math.min(titleLevel + 1, 6) : 3;
 	if (sectionHeading) accordion.appendChild(buildTitle(sectionHeading.textContent.trim(), titleLevel));
 	const isFirstOpen = block.classList.contains("first-open");
+	const columns = block.classList.contains("columns");
 	Array.from(block.querySelectorAll(":scope > div")).forEach((row, index) => {
 		const [headerCell, contentCell] = row.children;
 		if (!headerCell) return;
@@ -87,7 +132,9 @@ var buildAccordion = (block) => {
 		if (contentCell) {
 			const children = Array.from(contentCell.children);
 			const hasDirectText = Array.from(contentCell.childNodes).some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
-			if (children.length && !hasDirectText) {
+			const headings = children.filter((el) => /^H[1-6]$/.test(el.tagName));
+			if (columns && headings.length > 1 && !hasDirectText) item.replaceChildren(itemTitle, buildColumns(children, itemLevel));
+			else if (children.length && !hasDirectText) {
 				const mapped = children.map((el) => {
 					if (el.tagName === "P") {
 						const bdP = document.createElement("bd-p");
@@ -108,6 +155,7 @@ var buildAccordion = (block) => {
 	});
 	const accordionWrapper = block.closest(".accordion-wrapper");
 	if (accordionWrapper && content && accordionWrapper.parentElement === content) content.querySelectorAll(":scope > .default-content-wrapper").forEach((wrapper) => {
+		if (lifted && wrapper.querySelector("bd-section-header")) return;
 		Array.from(wrapper.querySelectorAll(":scope > p")).forEach((p) => {
 			const bdP = document.createElement("bd-p");
 			bdP.setAttribute("appearance", "small");
@@ -121,7 +169,15 @@ var buildAccordion = (block) => {
 };
 async function decorate(block) {
 	const bdSection = wrapSectionInDsSection(block);
-	const accordion = buildAccordion(block);
+	const heading = getSectionHeading(block);
+	const eyebrow = heading?.previousElementSibling;
+	const hasEyebrow = eyebrow?.matches("p:not(.button-container)") && !!eyebrow.textContent.trim();
+	let lifted = null;
+	if (hasEyebrow) lifted = await liftSectionHeader(block, { defaultLayout: "centered" });
+	const accordion = buildAccordion(block, {
+		lifted: !!lifted,
+		titleLevel: lifted ? Number(heading.tagName[1]) : null
+	});
 	const wrapper = block.closest(".accordion-wrapper");
 	const holdsOnlyTheBand = bdSection && wrapper?.parentElement === bdSection && [...bdSection.children].every((child) => child === wrapper);
 	if (accordion.getAttribute("appearance") === "terms" && holdsOnlyTheBand) {

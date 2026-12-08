@@ -13,6 +13,11 @@ import {
  * break (**Guards**, then the line under it) is the card's caption, the
  * design system's caption paragraph (its label Medium).
  *
+ * A short plain paragraph above the card's heading (Money) is its tag, a
+ * bd-tag in the card's badge slot. A list is a bd-list, in its place in the
+ * copy. In a card that holds a list, a link is the card's read-more link (a
+ * bold bd-link with an arrow, "Responsible AI principles") and not a button.
+ *
  * Section styles: `centered` centres each card's parts, `blue` puts the cards
  * on the brand wash. Section Metadata `shape` (rounded) rounds every CTA.
  */
@@ -84,11 +89,59 @@ const buildCta = (link, shape) => {
   return button;
 };
 
+/** A link in a card that holds a list: the card's read-more link, bold with an arrow. */
+const buildReadMore = (link) => {
+  const more = document.createElement('bd-link');
+  more.setAttribute('href', link.getAttribute('href') || '');
+  if (link.target) more.setAttribute('target', link.target);
+  more.setAttribute('appearance', 'bold');
+  more.setAttribute('arrow', '');
+  more.textContent = link.textContent.trim();
+  return more;
+};
+
+const buildListItem = (li) => {
+  const item = document.createElement('bd-li');
+  const copy = document.createElement('bd-p');
+  copy.setAttribute('appearance', 'small');
+  copy.innerHTML = li.innerHTML;
+  item.append(copy);
+  return item;
+};
+
+const buildList = (list) => {
+  const bdList = document.createElement('bd-list');
+  bdList.setAttribute('type', list.tagName === 'OL' ? 'ordered' : 'unordered');
+  bdList.setAttribute('spacing', 'sm');
+  [...list.querySelectorAll(':scope > li')].forEach((li) => bdList.append(buildListItem(li)));
+  return bdList;
+};
+
+/** A short plain paragraph above the card's heading: the card's tag. */
+const getTag = (row) => {
+  const heading = row.querySelector(HEADINGS);
+  const p = heading?.previousElementSibling;
+  if (!p?.matches('p') || p.querySelector('a, picture, [class*="icon-"]')) return null;
+  const words = p.textContent.trim();
+  if (!words || words.split(/\s+/).length > 4) return null;
+  return p;
+};
+
 const buildCard = (row, shape) => {
   const card = document.createElement('bd-card');
+  const hasList = !!row.querySelector('ul, ol');
 
   const { icon, picture: iconPicture } = getIcon(row);
   if (icon) card.append(icon);
+
+  const tagSource = getTag(row);
+  if (tagSource) {
+    const tag = document.createElement('bd-tag');
+    tag.slot = 'badge';
+    tag.setAttribute('variant', 'brand');
+    tag.textContent = tagSource.textContent.trim();
+    card.append(tag);
+  }
 
   // one authored heading per line: the lines stay apart
   const titleHtml = [...row.querySelectorAll(HEADINGS)]
@@ -104,7 +157,12 @@ const buildCard = (row, shape) => {
     card.append(title);
   }
 
-  [...row.querySelectorAll('p')].forEach((p) => {
+  [...row.querySelectorAll('p, ul, ol')].forEach((p) => {
+    if (p === tagSource || p.closest('li')) return;
+    if (p.matches('ul, ol')) {
+      if (!p.parentElement.closest('ul, ol')) card.append(buildList(p));
+      return;
+    }
     const picture = p.querySelector('picture');
     if (picture) {
       // without an icon span, the first picture is the icon
@@ -116,6 +174,12 @@ const buildCard = (row, shape) => {
     if (p.querySelector('[class*="icon-"]') || !p.textContent.trim()) return;
 
     const link = p.querySelector('a');
+    if (link && hasList) {
+      const more = buildReadMore(link);
+      more.slot = 'actions';
+      card.append(more);
+      return;
+    }
     if (link) {
       const cta = buildCta(link, shape);
       cta.slot = 'actions';
@@ -136,6 +200,7 @@ const hasMedia = (row) => !!row?.querySelector('picture, img, [class*="icon-"]')
 /** A row holding a heading and nothing else: the grid's title. */
 const isTitleRow = (row) => !!row?.querySelector(HEADINGS)
   && !hasMedia(row)
+  && !row.querySelector('ul, ol')
   && ![...row.querySelectorAll('p')].some((p) => p.textContent.trim());
 
 export default async function decorate(block) {

@@ -48,6 +48,7 @@ import {
   generateLDJsonSchema,
   getPageExperimentKey,
   embedYoutube,
+  decorateStatementSections,
 } from './utils/utils.js';
 import probeBlocker from './utils/blocker-probe.js';
 import { Constants } from './libs/constants.js';
@@ -192,6 +193,7 @@ export function decorateMain(main) {
   decorateTags(main);
   decorateLinkedPictures(main);
   decorateSections(main);
+  decorateStatementSections(main);
   decorateBlocks(main);
 }
 

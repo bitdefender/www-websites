@@ -22,10 +22,12 @@ var originIcon = (cell) => {
 	icon.setAttribute("size", "sm");
 	return icon;
 };
-var buildStat = (row) => {
+/** A row with copy in its first cell only: the footnote under the figures. */
+var isFootnote = (row) => [...row.children].slice(1).every((cell) => !text(cell));
+var buildStat = (row, variant) => {
 	const [valueCell, captionCell, chartCell] = row.children;
 	const stat = document.createElement("bd-stat");
-	stat.setAttribute("variant", "warning");
+	stat.setAttribute("variant", variant);
 	const value = document.createElement("span");
 	value.slot = "value";
 	value.textContent = text(valueCell);
@@ -48,11 +50,47 @@ var buildFootnote = (row) => {
 	note.append(...(row.querySelector("p") || row.firstElementChild).childNodes);
 	return note;
 };
+/** The info figures: three across the column from md, the footnote under them. */
+var buildInfo = (block) => {
+	const layout = document.createElement("div");
+	layout.className = "stat-cards-info ds-page-column";
+	const figures = document.createElement("bd-grid");
+	[
+		"cols",
+		"cols-sm",
+		"cols-md",
+		"cols-lg"
+	].forEach((name, i) => figures.setAttribute(name, [
+		"1",
+		"1",
+		"3",
+		"3"
+	][i]));
+	figures.setAttribute("gap", "lg");
+	const notes = [];
+	[...block.children].forEach((row) => {
+		if (isFootnote(row)) notes.push(buildFootnote(row));
+		else figures.append(buildStat(row, "info"));
+	});
+	layout.append(figures, ...notes);
+	return layout;
+};
 async function decorate(block) {
 	wrapSectionInDsSection(block);
 	const header = await liftSectionHeader(block);
 	const section = block.closest(".section");
 	const copy = getSectionContent(section)?.querySelector(":scope > .default-content-wrapper");
+	if (block.classList.contains("info")) {
+		const layout = buildInfo(block);
+		try {
+			await load([layout, header].filter(Boolean));
+		} catch (err) {
+			console.warn("stat-cards: DSN import failed, keeping the authored content", err);
+			return;
+		}
+		block.replaceChildren(layout);
+		return;
+	}
 	const layout = document.createElement("bd-grid");
 	[
 		"cols",
@@ -83,7 +121,7 @@ async function decorate(block) {
 	const end = document.createElement("div");
 	end.className = "stat-cards-figures";
 	[...block.children].forEach((row) => {
-		end.append(row.children.length > 1 ? buildStat(row) : buildFootnote(row));
+		end.append(isFootnote(row) ? buildFootnote(row) : buildStat(row, "warning"));
 	});
 	if (start.childNodes.length) layout.append(start);
 	layout.append(end);

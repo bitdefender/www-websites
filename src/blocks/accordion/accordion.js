@@ -1,11 +1,17 @@
 import { load } from '@repobit/dex-system-design/loader';
-import { getSectionContent, wrapSectionInDsSection } from '../../scripts/utils/utils.js';
+import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from '../../scripts/utils/utils.js';
 
 /*
  * A bd-accordion. Authored one item a row: [question] [answer]. The heading
  * in the section's default content is the group's title, and the paragraphs
  * in the section's other default content its footer notes; neither is read
  * when the block sits in something other than its own section (a tab panel).
+ * A heading with an eyebrow above it (FAQ, then Frequently Asked Questions)
+ * is the section's header instead, bd-section-header centred over the items,
+ * its bold-italic run the highlight.
+ *
+ * Variant `columns`: an answer of several h3, each with its paragraphs, lays
+ * the groups out side by side from md (the Omni page's "Go deeper").
  */
 
 /**
@@ -15,6 +21,7 @@ import { getSectionContent, wrapSectionInDsSection } from '../../scripts/utils/u
  * @returns {HTMLElement|null}
  */
 const getSectionHeading = (block) => {
+  if (block.closest('.section')?.dataset.headerLifted !== undefined) return null;
   const content = getSectionContent(block.closest('.section'));
   const accordionWrapper = block.closest('.accordion-wrapper');
   if (!content || !accordionWrapper || accordionWrapper.parentElement !== content) return null;
@@ -75,7 +82,46 @@ const buildList = (list) => {
   return bdList;
 };
 
-const buildAccordion = (block) => {
+/**
+ * An answer of several h3, each followed by its paragraphs, as columns from
+ * md: one group per h3, its heading a level under the question's.
+ * @param {Element[]} children the answer's elements
+ * @param {number} level the questions' heading level
+ */
+const buildColumns = (children, level) => {
+  const grid = document.createElement('bd-grid');
+  // every step named: a step left out is not the one below it
+  ['cols', 'cols-sm', 'cols-md', 'cols-lg'].forEach((name, i) => grid.setAttribute(name, ['1', '1', '2', '2'][i]));
+  grid.setAttribute('gap', 'xl');
+  let group = null;
+  children.forEach((el) => {
+    if (/^H[1-6]$/.test(el.tagName) || !group) {
+      group = document.createElement('div');
+      group.className = 'accordion-column';
+      grid.append(group);
+    }
+    if (/^H[1-6]$/.test(el.tagName)) {
+      const heading = document.createElement('bd-h');
+      heading.setAttribute('as', `h${Math.min(level + 1, 6)}`);
+      // Figma: the column's title at 20, semibold
+      heading.setAttribute('visual-level', 'h5');
+      heading.setAttribute('font-weight', 'semibold');
+      heading.textContent = el.textContent.trim();
+      group.append(heading);
+    } else if (el.tagName === 'UL' || el.tagName === 'OL') {
+      group.append(buildList(el));
+    } else if (el.tagName === 'P') {
+      const bdP = document.createElement('bd-p');
+      bdP.innerHTML = el.innerHTML;
+      group.append(bdP);
+    } else {
+      group.append(el.cloneNode(true));
+    }
+  });
+  return grid;
+};
+
+const buildAccordion = (block, { lifted, titleLevel: liftedLevel } = {}) => {
   const content = getSectionContent(block.closest('.section'));
   const defaultWrapper = content?.querySelector(':scope > .default-content-wrapper');
   const sectionHeading = getSectionHeading(block);
@@ -91,13 +137,14 @@ const buildAccordion = (block) => {
   if (appearance === 'faq') accordion.setAttribute('background', 'none');
 
   // the title at the level the page wrote it, the questions a level under it
-  const titleLevel = sectionHeading ? Number(sectionHeading.tagName[1]) : null;
+  const titleLevel = sectionHeading ? Number(sectionHeading.tagName[1]) : liftedLevel || null;
   const itemLevel = titleLevel ? Math.min(titleLevel + 1, 6) : 3;
   if (sectionHeading) {
     accordion.appendChild(buildTitle(sectionHeading.textContent.trim(), titleLevel));
   }
 
   const isFirstOpen = block.classList.contains('first-open');
+  const columns = block.classList.contains('columns');
   const rows = Array.from(block.querySelectorAll(':scope > div'));
 
   rows.forEach((row, index) => {
@@ -121,7 +168,10 @@ const buildAccordion = (block) => {
       const hasDirectText = Array.from(contentCell.childNodes).some(
         (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim(),
       );
-      if (children.length && !hasDirectText) {
+      const headings = children.filter((el) => /^H[1-6]$/.test(el.tagName));
+      if (columns && headings.length > 1 && !hasDirectText) {
+        item.replaceChildren(itemTitle, buildColumns(children, itemLevel));
+      } else if (children.length && !hasDirectText) {
         const mapped = children.map((el) => {
           if (el.tagName === 'P') {
             const bdP = document.createElement('bd-p');
@@ -149,6 +199,8 @@ const buildAccordion = (block) => {
 
   if (isDirectChild) {
     content.querySelectorAll(':scope > .default-content-wrapper').forEach((wrapper) => {
+      // the lifted header stays the section's, over the items
+      if (lifted && wrapper.querySelector('bd-section-header')) return;
       Array.from(wrapper.querySelectorAll(':scope > p')).forEach((p) => {
         const bdP = document.createElement('bd-p');
         bdP.setAttribute('appearance', 'small');
@@ -167,7 +219,16 @@ export default async function decorate(block) {
   // the section on the design system's rhythm; in a tab panel the section is
   // the tab group's, which already is
   const bdSection = wrapSectionInDsSection(block);
-  const accordion = buildAccordion(block);
+  // a heading with an eyebrow above it is the section's header, centred over the items
+  const heading = getSectionHeading(block);
+  const eyebrow = heading?.previousElementSibling;
+  const hasEyebrow = eyebrow?.matches('p:not(.button-container)') && !!eyebrow.textContent.trim();
+  let lifted = null;
+  if (hasEyebrow) lifted = await liftSectionHeader(block, { defaultLayout: 'centered' });
+  const accordion = buildAccordion(block, {
+    lifted: !!lifted,
+    titleLevel: lifted ? Number(heading.tagName[1]) : null,
+  });
 
   // A terms band paints its own ground and pads inside it, so when it is all
   // its section holds, the section adds no edge: the band meets what is above

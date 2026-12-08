@@ -4,3 +4,9 @@
   flex-direction: column;
   gap: var(--spacing-24);
 }
+
+/* a card's list: its items 8 apart (bd-list spacing sm), the paragraph in each
+   adding no margin of its own */
+.four-cards bd-list bd-p {
+  --bd-paragraph-margin-bottom: 0;
+}

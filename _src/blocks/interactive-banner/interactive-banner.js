@@ -193,6 +193,11 @@ async function initDotCloud(block, canvasId, isMobile, mobileBreakpoints, deskto
 			const y = startY + i * lineHeight;
 			octx.fillText(lines[i], x, y);
 		}
+		const description = block.nextElementSibling;
+		if (description?.matches(".interactive-banner-description")) {
+			const below = (targetH - (startY + (lineCount - 1) * lineHeight)) / DPR;
+			description.style.marginTop = `${Math.round(40 - below)}px`;
+		}
 	}
 	/**
 	* Rasterize content (SVG or text) to offscreen canvas
@@ -468,12 +473,32 @@ async function initDotCloud(block, canvasId, isMobile, mobileBreakpoints, deskto
 	});
 }
 /**
+* The paragraphs after the title are its description: they leave the block,
+* where every paragraph is the label pinned to the top, and follow it, under
+* the drawn title (the Omni hero's "The new Bitdefender intelligence…").
+* @param {HTMLElement} block
+*/
+function liftDescription(block) {
+	const title = block.querySelector("h1");
+	const paragraphs = [];
+	for (let el = title?.nextElementSibling; el; el = el.nextElementSibling) if (el.matches("p") && el.textContent.trim()) paragraphs.push(el);
+	if (!paragraphs.length) return;
+	const description = document.createElement("div");
+	description.className = "interactive-banner-description";
+	description.append(...paragraphs);
+	block.after(description);
+}
+/**
 * Decorate interactive banner block with dot cloud animation
-* Creates canvas, initializes animation with optional SVG mode, and handles responsive resizing
+* Creates canvas, initializes animation with optional SVG mode, and handles responsive resizing.
+* Authored as one cell: the label (a paragraph, pinned to the top), the title
+* (h1, drawn as the dot cloud) and, optionally, the description (the
+* paragraphs after the title, set under the drawing).
 * @param {HTMLElement} block - The banner block element to decorate
 * @returns {Promise<void>}
 */
 async function decorate(block) {
+	liftDescription(block);
 	const { mobileBreakpoints, desktopBreakpoints, svgMode } = block.closest(".section").dataset;
 	const isSvgMode = svgMode === "true" || svgMode === true;
 	if (isSvgMode) block.classList.add("svg-mode");
