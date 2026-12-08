@@ -82,6 +82,16 @@ var buildTitle = (source) => {
 	title.innerHTML = source.innerHTML;
 	return title;
 };
+var setCornerFallbackDimensions = (media, svg) => {
+	if (!svg || svg.hasAttribute("width") || svg.hasAttribute("height")) return;
+	const viewBox = (svg.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+	if (viewBox.length !== 4 || !viewBox.every(Number.isFinite) || viewBox[2] <= 0 || viewBox[3] <= 0) {
+		console.warn("spotlight-section: corner SVG has no dimensions or valid viewBox", media.getAttribute("src"));
+		return;
+	}
+	media.setAttribute("width", String(viewBox[2]));
+	media.setAttribute("height", String(viewBox[3]));
+};
 var mediaFrom = (cell, slot) => {
 	const icon = cell.querySelector("span.icon");
 	const name = icon && [...icon.classList].find((value) => value.startsWith("icon-"))?.slice(5);
@@ -97,13 +107,14 @@ var mediaFrom = (cell, slot) => {
 	if (slot === "icon") {
 		media.setAttribute("width", "56");
 		media.setAttribute("height", "56");
-	}
+	} else setCornerFallbackDimensions(media, icon?.querySelector("svg"));
 	return media;
 };
-var buildIconCorners = (block) => {
+var buildIconCorners = async (block) => {
 	const banner = document.createElement("bd-icon-columns-banner");
 	const [header, ...rows] = block.children;
 	if (!header) return banner;
+	if ([...header.querySelectorAll("span.icon")].some((icon) => !icon.querySelector("svg"))) await decorateIcons(header);
 	const heading = [...header.querySelectorAll(headingSelector)].find((element) => element.textContent.trim() && !element.querySelector("span.icon"));
 	if (heading) banner.append(buildTitle(heading));
 	const cells = [...header.children];

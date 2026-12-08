@@ -11,6 +11,7 @@ import {
 import * as loader from '@repobit/dex-system-design/loader';
 
 import decorate from '../../../blocks/spotlight-section/spotlight-section.js';
+import * as franklin from '../../../scripts/lib-franklin.js';
 import { decorateBlocks, decorateButtons, decorateSections } from '../../../scripts/lib-franklin.js';
 
 const AUTHORED = `
@@ -141,9 +142,9 @@ describe('spotlight-section', () => {
   it('selects icon columns from Section Metadata Style, including corner art and items', async () => {
     const block = setupMetadata(`
       <div>
-        <div><h3><span class="icon icon-corner-left"></span></h3></div>
+        <div><h3><span class="icon icon-corner-left"><svg width="400" height="300" viewBox="0 0 400 300"></svg></span></h3></div>
         <div><h2>Why trust us?</h2></div>
-        <div><span class="icon icon-corner-right"></span></div>
+        <div><span class="icon icon-corner-right"><svg width="400" height="300" viewBox="0 0 400 300"></svg></span></div>
       </div>
       <div>
         <div><p><span class="icon icon-powered"></span></p><h4>Expertise</h4><p>Trusted protection.</p></div>
@@ -163,6 +164,71 @@ describe('spotlight-section', () => {
     expect(items).toHaveLength(2);
     expect(items[0].querySelector('[slot="icon"]').getAttribute('src')).toBe('/common/icons/powered.svg');
     expect(items[1].querySelector('[slot="description"]').textContent).toBe('Real-time protection.');
+  });
+
+  it('uses the viewBox only for corner SVGs without intrinsic dimensions', async () => {
+    const block = setupMetadata(`
+      <div>
+        <div><span class="icon icon-powered"><svg viewBox="0, 0, 36, 40"></svg></span></div>
+        <div><h2>Protection</h2></div>
+        <div><span class="icon icon-realprotection"><svg width="33.868" height="39.174" viewBox="0 0 33.868 39.174"></svg></span></div>
+      </div>
+      <div><div><span class="icon icon-powered"><svg viewBox="0 0 36 40"></svg></span><h4>Expertise</h4></div></div>
+    `, { Style: 'icon-corners' });
+
+    await decorate(block);
+
+    const start = block.querySelector('[slot="corner-start"]');
+    expect(start.getAttribute('width')).toBe('36');
+    expect(start.getAttribute('height')).toBe('40');
+    const end = block.querySelector('[slot="corner-end"]');
+    expect(end.hasAttribute('width')).toBe(false);
+    expect(end.hasAttribute('height')).toBe(false);
+    const columnIcon = block.querySelector('[slot="icon"]');
+    expect(columnIcon.getAttribute('width')).toBe('56');
+    expect(columnIcon.getAttribute('height')).toBe('56');
+  });
+
+  it('waits for corner icons to be decorated before reading their SVG dimensions', async () => {
+    const block = setupMetadata(`
+      <div>
+        <div><span class="icon icon-powered"></span></div>
+        <div><h2>Protection</h2></div>
+      </div>`, { Style: 'icon-corners' });
+    const decorateIcons = vi.spyOn(franklin, 'decorateIcons').mockImplementation(async (header) => {
+      await Promise.resolve();
+      header.querySelector('span.icon').innerHTML = '<svg viewBox="0 0 36 40"></svg>';
+    });
+
+    try {
+      await decorate(block);
+      expect(block.querySelector('[slot="corner-start"]').getAttribute('width')).toBe('36');
+      expect(decorateIcons).toHaveBeenCalledOnce();
+    } finally {
+      decorateIcons.mockRestore();
+    }
+  });
+
+  it.each(['0 0 -36 40', '0 0 invalid 40'])('warns without applying invalid viewBox dimensions: %s', async (viewBox) => {
+    const block = setupMetadata(`
+      <div>
+        <div><span class="icon icon-powered"><svg viewBox="${viewBox}"></svg></span></div>
+        <div><h2>Protection</h2></div>
+      </div>`, { Style: 'icon-corners' });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    try {
+      await decorate(block);
+      const corner = block.querySelector('[slot="corner-start"]');
+      expect(corner.hasAttribute('width')).toBe(false);
+      expect(corner.hasAttribute('height')).toBe(false);
+      expect(warn).toHaveBeenCalledWith(
+        'spotlight-section: corner SVG has no dimensions or valid viewBox',
+        '/common/icons/powered.svg',
+      );
+    } finally {
+      warn.mockRestore();
+    }
   });
 
   it('selects media-feature independently from appearance and keeps alternating media', async () => {
