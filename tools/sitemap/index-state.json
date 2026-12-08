@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T11:35:10.447Z",
+  "generatedAt": "2026-12-07T14:36:55.184Z",
   "redirects": {
     "sha": "7d0bb45978188e1a321998fb64df18d4e2bd5df26dd1daac9729654590d7048d",
     "entries": 1
@@ -159,7 +159,7 @@
       "rows": 41
     },
     "ja-jp": {
-      "sha": "be48c9dc09b496b29b27b53f17a6cc9eef0688a11330cb0d2999ad3507adb035",
+      "sha": "20070077bd25d6d885909a98eec180e79a981b95613f0725f8177b6c78642c8e",
       "rows": 79
     },
     "nl-be": {
