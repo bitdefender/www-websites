@@ -99,9 +99,11 @@ var buildCard = (row, shape) => {
 	if (icon) card.append(icon);
 	const tagSource = getTag(row);
 	if (tagSource) {
-		const tag = document.createElement("bd-tag");
+		const tag = document.createElement("bd-badge");
 		tag.slot = "badge";
+		tag.setAttribute("appearance", "fill");
 		tag.setAttribute("variant", "brand");
+		tag.setAttribute("size", "md");
 		tag.textContent = tagSource.textContent.trim();
 		card.append(tag);
 	}
@@ -160,6 +162,7 @@ async function decorate(block) {
 	const rows = [...block.children].filter((row) => row.textContent.trim() || hasMedia(row));
 	const titleRow = isTitleRow(rows[0]) ? rows.shift() : null;
 	const grid = document.createElement("bd-card-grid");
+	if (rows.some((row) => getTag(row))) grid.setAttribute("appearance", "tagged");
 	if (titleRow) {
 		const title = document.createElement("bd-h");
 		title.slot = "title";

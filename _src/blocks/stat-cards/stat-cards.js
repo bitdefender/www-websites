@@ -28,6 +28,7 @@ var buildStat = (row, variant) => {
 	const [valueCell, captionCell, chartCell] = row.children;
 	const stat = document.createElement("bd-stat");
 	stat.setAttribute("variant", variant);
+	if (variant === "info") stat.setAttribute("appearance", "card");
 	const value = document.createElement("span");
 	value.slot = "value";
 	value.textContent = text(valueCell);

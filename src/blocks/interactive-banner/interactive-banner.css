@@ -135,6 +135,94 @@
         background: var(--reverse-bg);
     }
 
+    /* fit-text (the Omni hero, Solutions-Refresh 1191:230): the banner is as
+       tall as its title, set at its own type size and drawn in dots over
+       it; the label at the title's top on the column's end, the description
+       22 under the title */
+    .interactive-banner-wrapper:has(.interactive-banner.fit-text) {
+        padding-block: var(--spacing-48);
+    }
+
+    .interactive-banner-wrapper .interactive-banner.fit-text {
+        /* the title is sized against the banner's own width */
+        container-type: inline-size;
+        aspect-ratio: auto;
+        padding: 0;
+        margin: 0;
+
+        h1 {
+            /* 126px, as the design draws it, in rem so it follows the
+               reader's text size; never more than the column holds: the
+               longest line, "Bitdefender", is 5.6 times the type size, so
+               17% of the column keeps it inside (126px from a 741px column) */
+            font-size: min(7.875rem, 17cqi);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0;
+        }
+
+        canvas {
+            inset: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            max-height: none;
+        }
+
+        /* the label: over the title on a phone */
+        p {
+            position: static;
+            margin-bottom: var(--spacing-16);
+            font-size: 18px;
+            line-height: 1.3;
+            letter-spacing: 0.006em;
+        }
+    }
+
+    .interactive-banner-wrapper:has(.fit-text) .interactive-banner-description {
+        max-width: 640px;
+        margin-top: 22px;
+
+        p {
+            line-height: 1.3;
+            letter-spacing: 0.006em;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .interactive-banner-wrapper:has(.interactive-banner.fit-text) {
+            padding-block: var(--spacing-96);
+        }
+
+        .interactive-banner-wrapper .interactive-banner.fit-text {
+            p {
+                font-size: 22px;
+            }
+
+            canvas {
+                left: 0;
+            }
+        }
+
+        .interactive-banner-wrapper:has(.fit-text) .interactive-banner-description p {
+            font-size: 22px;
+        }
+    }
+
+    /* the label goes beside the title only once both fit on one line: the
+       title is ~705 wide at 126px and the label ~270, so the 1060 column at
+       1200 holds them and the 880 one at 992 does not */
+    @media (min-width: 1200px) {
+        .interactive-banner-wrapper .interactive-banner.fit-text p {
+            position: absolute;
+            top: 0;
+            right: 0;
+            margin: 0;
+        }
+    }
+
     @media (min-width: 768px) {
         .interactive-banner-wrapper { 
             .interactive-banner {

@@ -174,4 +174,22 @@ describe('four-cards block with a title row and section styles', () => {
     expect(caption.getAttribute('appearance')).toBe('caption');
     expect(caption.innerHTML).toBe('<strong>Guards</strong><br>Your money and logins.');
   });
+
+  it('heads a card with its tag, a brand badge, and makes the grid the tagged arrangement', async () => {
+    const block = await renderFixture((html) => html.replace(
+      '<h4 id="advanced-ai-working-in-the-background">',
+      '<p>Money</p>\n        $&',
+    ));
+    const grid = block.querySelector('bd-card-grid');
+    expect(grid.getAttribute('appearance')).toBe('tagged');
+    const badge = block.querySelectorAll('bd-card')[1].querySelector(':scope > [slot="badge"]');
+    expect(badge.localName).toBe('bd-badge');
+    expect(['appearance', 'variant', 'size'].map((name) => badge.getAttribute(name))).toEqual(['fill', 'brand', 'md']);
+    expect(badge.textContent).toBe('Money');
+  });
+
+  it('negative control: cards with no tag keep the grid\'s own arrangement', async () => {
+    const block = await renderFixture();
+    expect(block.querySelector('bd-card-grid').hasAttribute('appearance')).toBe(false);
+  });
 });

@@ -13,8 +13,10 @@ import {
  * break (**Guards**, then the line under it) is the card's caption, the
  * design system's caption paragraph (its label Medium).
  *
- * A short plain paragraph above the card's heading (Money) is its tag, a
- * bd-tag in the card's badge slot. A list is a bd-list, in its place in the
+ * A short plain paragraph above the card's heading (Money) is its tag: a
+ * bd-badge (fill, brand) heading the card, over its title -- the grid is
+ * then bd-card-grid appearance="tagged", the Omni page's targets
+ * (Solutions-Refresh 1296:2464). A list is a bd-list, in its place in the
  * copy. In a card that holds a list, a link is the card's read-more link (a
  * bold bd-link with an arrow, "Responsible AI principles") and not a button.
  *
@@ -136,9 +138,11 @@ const buildCard = (row, shape) => {
 
   const tagSource = getTag(row);
   if (tagSource) {
-    const tag = document.createElement('bd-tag');
+    const tag = document.createElement('bd-badge');
     tag.slot = 'badge';
+    tag.setAttribute('appearance', 'fill');
     tag.setAttribute('variant', 'brand');
+    tag.setAttribute('size', 'md');
     tag.textContent = tagSource.textContent.trim();
     card.append(tag);
   }
@@ -220,6 +224,8 @@ export default async function decorate(block) {
   // From md every card is a subgrid of the grid's rows: icon, title, each
   // text or picture row and the CTA line up across the cards.
   const grid = document.createElement('bd-card-grid');
+  // cards led by a tag are the tagged arrangement: the tag over the title
+  if (rows.some((row) => getTag(row))) grid.setAttribute('appearance', 'tagged');
   if (titleRow) {
     // the cards' section title, an h2 in the page outline
     const title = document.createElement('bd-h');

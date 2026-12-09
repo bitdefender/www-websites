@@ -15,7 +15,8 @@ import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from '..
  * after them -- becomes the start column; the figures the end column from lg.
  *
  * Variant `info` (Stat Cards (info)) is the figures on their own: bd-stat
- * variant="info", the value in the brand's ink on the brand wash, three
+ * variant="info" appearance="card" (Solutions-Refresh 1187:6611), the value
+ * in the brand's ink on the brand wash and the caption 16 under it, three
  * across the column from md with the footnote under them. A row whose only
  * filled cell is the first is a footnote, whatever cells it has.
  */
@@ -54,6 +55,9 @@ const buildStat = (row, variant) => {
   const [valueCell, captionCell, chartCell] = row.children;
   const stat = document.createElement('bd-stat');
   stat.setAttribute('variant', variant);
+  // the info figures are the Omni page's cards: as tall as what they hold,
+  // the value in the brand's ink, the caption 16 under it
+  if (variant === 'info') stat.setAttribute('appearance', 'card');
   const value = document.createElement('span');
   value.slot = 'value';
   value.textContent = text(valueCell);
