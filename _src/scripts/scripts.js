@@ -697,7 +697,6 @@ async function loadPage() {
 	const cdpData = await target.cdpData;
 	if (cdpData) AdobeDataLayerService.push(new CdpEvent(cdpData));
 	if (!window.BD.loginAttempted) AdobeDataLayerService.push(new PageLoadedEvent());
-	import("./webmcp.js").then(({ registerBitdefenderWebMcp }) => registerBitdefenderWebMcp()).catch(() => void 0);
 	loadDelayed();
 }
 initMobileDetector("mobile");
