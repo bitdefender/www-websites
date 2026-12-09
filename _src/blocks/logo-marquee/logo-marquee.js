@@ -6,7 +6,8 @@ var GAPS = {
 	default: "48",
 	awards: "24"
 };
-var sizeLogo = (picture) => {
+var AWARD_BOX = 80;
+var sizeLogo = (picture, box = Infinity) => {
 	const img = picture.querySelector("img");
 	if (!img) return null;
 	const width = Number(img.getAttribute("width"));
@@ -14,8 +15,9 @@ var sizeLogo = (picture) => {
 	img.style.display = "block";
 	img.style.maxWidth = "none";
 	if (width && height) {
-		img.style.width = `${Math.round(width / ASSET_SCALE)}px`;
-		img.style.height = `${Math.round(height / ASSET_SCALE)}px`;
+		const scale = Math.min(1 / ASSET_SCALE, box / width, box / height);
+		img.style.width = `${Math.round(width * scale)}px`;
+		img.style.height = `${Math.round(height * scale)}px`;
 	}
 	return picture;
 };
@@ -49,13 +51,14 @@ var getLabel = (block, textItem) => {
 };
 async function decorate(block) {
 	wrapSectionInDsSection(block);
+	const awards = block.classList.contains("awards");
 	const items = [];
 	let textItem = null;
 	[...block.querySelectorAll(":scope > div > div")].forEach((cell) => {
 		const pictures = [...cell.querySelectorAll("picture")];
 		if (pictures.length) {
 			pictures.forEach((picture) => {
-				const logo = sizeLogo(picture);
+				const logo = sizeLogo(picture, awards ? AWARD_BOX : Infinity);
 				if (logo) items.push(logo);
 			});
 			return;
@@ -71,7 +74,7 @@ async function decorate(block) {
 		return;
 	}
 	const marquee = document.createElement("bd-logo-marquee");
-	marquee.setAttribute("gap", block.classList.contains("awards") ? GAPS.awards : GAPS.default);
+	marquee.setAttribute("gap", awards ? GAPS.awards : GAPS.default);
 	marquee.toggleAttribute("without-pause-button", true);
 	const label = getLabel(block, textItem);
 	if (label) marquee.setAttribute("label", label);

@@ -106,6 +106,18 @@ describe('logo-marquee', () => {
     expect(marquee.getAttribute('label')).toBe('Proven by Independent Testing');
   });
 
+  it('fits each awards logo in an 80px box, however big it was exported', async () => {
+    const block = setupMarquee({
+      variant: 'awards',
+      content: `<div><div>${logo('idc', 120, 48)}${logo('editors', 360, 132)}${logo('badge', 150, 285)}</div></div>`,
+    });
+
+    await decorate(block);
+
+    const sizes = [...block.querySelectorAll('img')].map((img) => [img.style.width, img.style.height]);
+    expect(sizes).toEqual([['80px', '32px'], ['80px', '29px'], ['42px', '80px']]);
+  });
+
   it('is still named by the section heading once an earlier block has lifted it', async () => {
     const block = setupMarquee({
       variant: 'awards',
