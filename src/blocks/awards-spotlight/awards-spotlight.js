@@ -6,14 +6,15 @@ import {
 /*
  * The Proven section's awards carousel, on the design system's
  * <bd-awards layout="spotlight">, under the section header. Authored one
- * award a row: an h3, a paragraph, and the award's mark (a picture), in any
- * cell order; each is a bd-award. The section's button links (Consumer /
+ * award a row: an h3, its paragraphs, and the award's mark (a picture), in
+ * any cell order; each is a bd-award. The section's button links (Consumer /
  * Enterprise Recognition), which liftSectionHeader leaves under the header,
  * become primary bd-buttons.
  *
- * An award without a heading is a quote: its first paragraph the quote and
- * the ones after it the source and date, one a line, as the award's caption
- * (the Solutions Refresh "Trusted by Experts" card).
+ * One plain paragraph is the award's words as they are. More than one, or
+ * one with bold, italics, a line break or a link, are bd-p paragraphs, each
+ * keeping what the author wrote (the Solutions Refresh "Trusted by Experts"
+ * awards: the quote, then the source in italics and its date).
  */
 
 // The award marks are exported at 1.5x the size the design draws them (160 wide).
@@ -29,7 +30,7 @@ const text = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
 const buildAward = (row) => {
   const title = row.querySelector('h1, h2, h3, h4, h5, h6');
   const img = row.querySelector('picture img, img');
-  const [body, ...rest] = [...row.querySelectorAll('p')].filter((p) => text(p) && !p.querySelector('picture, img'));
+  const paragraphs = [...row.querySelectorAll('p')].filter((p) => text(p) && !p.querySelector('picture, img'));
   if (!title && !img) return null;
 
   const award = document.createElement('bd-award');
@@ -56,18 +57,18 @@ const buildAward = (row) => {
     heading.textContent = text(title);
     award.append(heading);
   }
-  // the paragraph is the award's default slot
-  if (text(body)) award.append(text(body));
-  // the paragraphs after it are the source and its date, one a line: "PCMag", "April 22, 2026"
-  if (rest.length) {
-    const caption = document.createElement('span');
-    caption.slot = 'caption';
-    rest.forEach((p, i) => {
-      if (i) caption.append(document.createElement('br'));
-      caption.append(text(p));
-    });
-    award.append(caption);
+  // the words are the award's default slot: one plain paragraph as text
+  const [only] = paragraphs;
+  if (paragraphs.length === 1 && !only.querySelector('*')) {
+    award.append(text(only));
+    return award;
   }
+  // or bd-p paragraphs, each keeping its bold, italics, line breaks and links
+  paragraphs.forEach((p) => {
+    const paragraph = document.createElement('bd-p');
+    paragraph.append(...p.childNodes);
+    award.append(paragraph);
+  });
   return award;
 };
 

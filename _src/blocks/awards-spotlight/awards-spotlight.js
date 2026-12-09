@@ -9,7 +9,7 @@ var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
 var buildAward = (row) => {
 	const title = row.querySelector("h1, h2, h3, h4, h5, h6");
 	const img = row.querySelector("picture img, img");
-	const [body, ...rest] = [...row.querySelectorAll("p")].filter((p) => text(p) && !p.querySelector("picture, img"));
+	const paragraphs = [...row.querySelectorAll("p")].filter((p) => text(p) && !p.querySelector("picture, img"));
 	if (!title && !img) return null;
 	const award = document.createElement("bd-award");
 	if (img) {
@@ -33,16 +33,16 @@ var buildAward = (row) => {
 		heading.textContent = text(title);
 		award.append(heading);
 	}
-	if (text(body)) award.append(text(body));
-	if (rest.length) {
-		const caption = document.createElement("span");
-		caption.slot = "caption";
-		rest.forEach((p, i) => {
-			if (i) caption.append(document.createElement("br"));
-			caption.append(text(p));
-		});
-		award.append(caption);
+	const [only] = paragraphs;
+	if (paragraphs.length === 1 && !only.querySelector("*")) {
+		award.append(text(only));
+		return award;
 	}
+	paragraphs.forEach((p) => {
+		const paragraph = document.createElement("bd-p");
+		paragraph.append(...p.childNodes);
+		award.append(paragraph);
+	});
 	return award;
 };
 /**

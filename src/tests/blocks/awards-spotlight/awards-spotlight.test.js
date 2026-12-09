@@ -126,3 +126,39 @@ describe('awards-spotlight block', () => {
     expect(wrapper.querySelector('.button-container')).toBeNull();
   });
 });
+
+/* The super-app page's Trusted by Experts awards: a heading, the words in more
+   than one paragraph, with bold, italics and line breaks, and the mark. */
+describe('awards-spotlight block, an award in several paragraphs', () => {
+  let award;
+
+  beforeAll(async () => {
+    document.body.innerHTML = `<main><div>
+      <div class="awards-spotlight"><div><div>
+        <h3>Bitdefender stopped every fake</h3>
+        <p>For every brand we impersonated, <strong>we also tested the real website</strong>.</p>
+        <p><br><em>Artifact Security</em><br>September 2026</p>
+        <p><picture><img src="./media_artifact.png" alt="Artifact Security" width="150" height="285"></picture></p>
+      </div></div></div>
+    </div></main>`;
+    const main = document.querySelector('main');
+    decorateSections(main);
+    decorateBlocks(main);
+    const block = main.querySelector('.awards-spotlight');
+    const { default: decorate } = await import('../../../blocks/awards-spotlight/awards-spotlight.js');
+    await decorate(block);
+    award = block.querySelector('bd-award');
+  });
+
+  it('makes each paragraph a bd-p, keeping its bold, italics and line breaks', () => {
+    const paragraphs = [...award.querySelectorAll(':scope > bd-p')];
+    expect(paragraphs).toHaveLength(2);
+    expect(paragraphs[0].querySelector('strong').textContent).toBe('we also tested the real website');
+    expect(paragraphs[1].innerHTML).toBe('<br><em>Artifact Security</em><br>September 2026');
+    // no caption: every paragraph is the award's words
+    expect(inSlot(award, 'caption')).toBeNull();
+    expect(defaultText(award)).toBe('');
+    expect(inSlot(award, 'title').textContent).toBe('Bitdefender stopped every fake');
+    expect(inSlot(award, 'media').getAttribute('alt')).toBe('Artifact Security');
+  });
+});
