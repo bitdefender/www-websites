@@ -16,7 +16,10 @@ import { getSectionContent, wrapSectionInDsSection } from '../../scripts/utils/u
  *   [attacker]  [the attackers' label]
  *   [sensor]    [name] [short name] [what it saw]   four, clockwise from the top left
  *   [threat]    [what reaches it] [its words once blocked]   four, in the sensors' order
- *   [notice]    [app name] [time] [headline] [description]   the rest state, then the alert
+ *   [notice]    [app name] [time] [headline] [description]   three, one per chapter: the
+ *               rest state (and the first chapter's), the one shown while Omni blocks the
+ *               attack (the second's), then the alert (the third's); with two, the rest
+ *               state stays up through the second chapter
  *   [item]      [:icon:] [heading, paragraph, footer paragraph]
  * An :icon: names one of the site's icons, /common/icons/<name>.svg, as
  * four-cards' icons do.
