@@ -552,7 +552,12 @@ export default async function decorate(block) {
   };
 
   const showFailed = (code, message) => {
-    const reason = texts[`error-${toKey(code || '')}`] || message || texts['failed-text'];
+    const key = `error-${toKey(code || '')}`;
+    // a translated page (one with its own `failed text`) shows no English: neither the API's
+    // message nor a default reason, only its own `error <code>` rows
+    const reason = parts['failed-text']
+      ? parts[key]?.textContent.trim() || texts['failed-text']
+      : texts[key] || message || texts['failed-text'];
     failed.querySelector('.realcheck-checker__failed__reason').textContent = reason;
     show('failed');
     failed.querySelector('h2').focus({ preventScroll: true });
