@@ -128,7 +128,8 @@ describe('new-prod-boxes', () => {
   });
 
   it('creates buy buttons with store attributes', () => {
-    const buyButtons = document.querySelectorAll('[data-store-buy-link]');
+    const buyButtons = document.querySelectorAll('.buy-links-wrapper [data-store-buy-link]');
+
     expect(buyButtons.length).toBe(8);
   });
 
