@@ -342,6 +342,28 @@ describe('decorate', () => {
     expect(block.querySelector('.realcheck-checker__failed__reason').textContent).toBe("The API's message for content_private");
   });
 
+  it('shows its own failed text, not the English, on a translated page', async () => {
+    await setup({ rows: '<div><div>failed text</div><div><p>Qualcosa è andato storto.</p></div></div>' });
+    fetch.mockImplementation(mockApi('failed-content_private'));
+    await submit('youtu.be/x');
+    expect(block.querySelector('.realcheck-checker__failed__reason').textContent).toBe('Qualcosa è andato storto.');
+
+    block.querySelector('.realcheck-checker__again').click();
+    fetch.mockImplementation(mockApi('failed-no_speech'));
+    await submit('youtu.be/x');
+    expect(block.querySelector('.realcheck-checker__failed__reason').textContent).toBe('Qualcosa è andato storto.');
+  });
+
+  it('keeps an authored reason on a translated page', async () => {
+    await setup({
+      rows: '<div><div>failed text</div><div><p>Qualcosa è andato storto.</p></div></div>'
+        + '<div><div>error content_private</div><div><p>Il video è privato.</p></div></div>',
+    });
+    fetch.mockImplementation(mockApi('failed-content_private'));
+    await submit('youtu.be/x');
+    expect(block.querySelector('.realcheck-checker__failed__reason').textContent).toBe('Il video è privato.');
+  });
+
   it('turns a refused platform back into the link error', async () => {
     await setup();
     fetch.mockImplementation(mockApi('http-422-platform_not_supported'));
