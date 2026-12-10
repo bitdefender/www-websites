@@ -79,39 +79,23 @@ function createPriceElement(options, card) {
 			container.appendChild(billedDiv);
 		}
 	}
-
-	// Buy button
 	if (buyLinkSelector?.length > 0) {
 		const buyLinksWrapper = document.createElement("div");
 		buyLinksWrapper.className = "buy-links-wrapper";
-
 		buyLinkSelector.forEach((element) => {
 			const buyLink = document.createElement("a");
 			buyLink.href = "#";
 			buyLink.className = "button primary no-arrow";
 			buyLink.setAttribute("data-store-render", "");
-
-			const href = element.getAttribute("href") || "";
-			const isTrialLink = href.includes("trial_link");
-
-			if (isTrialLink) {
-				buyLink.classList.add("trial-link", 'secondary');
-			}
-
-			buyLink.setAttribute(
-				"data-store-buy-link",
-				isTrialLink ? trialDuration || "" : "",
-			);
-
+			const isTrialLink = (element.getAttribute("href") || "").includes("trial_link");
+			if (isTrialLink) buyLink.classList.add("trial-link", "secondary");
+			buyLink.setAttribute("data-store-buy-link", isTrialLink ? trialDuration || "" : "");
 			buyLink.textContent = element.innerText;
 			buyLinksWrapper.appendChild(buyLink);
-
 			element.remove();
 		});
-
 		container.appendChild(buyLinksWrapper);
 	}
-
 	const wrapper = document.createElement("div");
 	wrapper.appendChild(container);
 	return wrapper;
