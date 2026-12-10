@@ -8,11 +8,14 @@ import { liftSectionHeader, setImageSources, wrapSectionInDsSection } from '../.
  * caption at the end. The section's default content (eyebrow, heading) is
  * the header. Authored one row per part, the first cell naming the part:
  *   [point]    [<strong>lead.</strong> text]   the points, two across from md
- *   [notice]   [app name] [day] [:icon:, optional]
+ *   [notice]   [app name] [day] [:icon:, optional: the Bitdefender app mark]
  *   [title]    [the notice's headline]
  *   [field]    [label] [value]   the first is the one the notice leads with
  *   [caption]  [the line under the notice]
- *   [picture]  [an image]   optional: the planet behind the copy
+ *   [picture]  [an image]   optional: a still in place of the globe
+ *   [motion]   [pause label] [play label]   optional: the globe's button
+ * Behind the band turns Omni's globe (the design system's bd-omni-globe,
+ * layout="backdrop"), with a pause button; an authored picture replaces it.
  * The band is dark whatever the section's theme; Section Metadata
  * `Theme: dark` is moved from the section onto it, so the page's ground stays
  * round it.
@@ -39,6 +42,15 @@ const toIcon = (cell) => {
   return img;
 };
 
+// the notice's mark when none is authored: the Bitdefender app's, as Figma draws it
+const appMark = () => {
+  const img = document.createElement('bd-img');
+  img.slot = 'icon';
+  img.setAttribute('src', '/_src/icons/bitdefender-app.svg');
+  img.setAttribute('alt', '');
+  return img;
+};
+
 const toPoint = (cell) => {
   const point = document.createElement('bd-p');
   point.setAttribute('appearance', 'large');
@@ -58,6 +70,7 @@ export default async function decorate(block) {
   let caption = '';
   let backdrop = null;
   let fields = 0;
+  let motion = ['Pause animation', 'Play animation'];
 
   [...block.children].forEach((row) => {
     const [keyCell, ...cells] = row.children;
@@ -65,8 +78,7 @@ export default async function decorate(block) {
     const [a, b] = cells.map(text);
     if (key === 'point' && cells[0]) points.append(toPoint(cells[0]));
     else if (key === 'notice') {
-      const icon = toIcon(cells[2]) || toIcon(cells[0]);
-      if (icon) notice.append(icon);
+      notice.append(toIcon(cells[2]) || toIcon(cells[0]) || appMark());
       if (a) notice.append(span('eyebrow', a));
       if (b) notice.append(span('end', b));
     } else if (key === 'title') {
@@ -83,6 +95,7 @@ export default async function decorate(block) {
       if (b) item.append(document.createTextNode(b));
       notice.append(item);
     } else if (key === 'caption') caption = a;
+    else if (key === 'motion') motion = [a || motion[0], b || motion[1]];
     else if (key === 'picture') {
       const img = cells[0]?.querySelector('picture img, img');
       if (img) {
@@ -122,6 +135,13 @@ export default async function decorate(block) {
   band.dataset.theme = 'dark';
   if (section?.dataset.theme === 'dark') delete section.dataset.theme;
   if (backdrop) band.append(backdrop);
+  else {
+    const globe = document.createElement('bd-omni-globe');
+    globe.setAttribute('layout', 'backdrop');
+    globe.setAttribute('pause-label', motion[0]);
+    globe.setAttribute('play-label', motion[1]);
+    band.append(globe);
+  }
   band.append(copy, example);
 
   const column = document.createElement('div');

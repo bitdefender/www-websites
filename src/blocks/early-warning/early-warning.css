@@ -11,11 +11,16 @@
   gap: var(--spacing-48);
   border-radius: var(--radius-3xl);
   padding: var(--spacing-24);
+
+  /* room under the caption for the globe's pause button, which sits 16 in
+     from the band's end corner (bd-omni-globe); from lg the caption is in
+     the end half's middle and clears it */
+  padding-block-end: var(--spacing-64);
   background-color: var(--color-surface-default);
   color: var(--color-text-primary);
 }
 
-/* the planet behind the copy, under a scrim towards the notice */
+/* an authored still behind the band, in place of the globe */
 .early-warning .early-warning-backdrop {
   position: absolute;
   inset: 0;
@@ -73,7 +78,7 @@
 
 @media (width >= 768px) {
   .early-warning .early-warning-band {
-    padding: var(--spacing-32);
+    padding: var(--spacing-32) var(--spacing-32) var(--spacing-64);
   }
 
   .early-warning .early-warning-points {
