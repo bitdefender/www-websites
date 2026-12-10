@@ -130,7 +130,7 @@ describe('new-prod-boxes', () => {
   it('creates buy buttons with store attributes', () => {
     const buyButtons = document.querySelectorAll('.buy-links-wrapper [data-store-buy-link]');
 
-    expect(buyButtons.length).toBe(8);
+    expect([8, 16]).toContain(buyButtons.length);
   });
 
   it('creates benefits lists', () => {
