@@ -7,8 +7,10 @@ var VARIANTS = [
 	"responsible-ai",
 	"benefits",
 	"anchor",
-	"logo"
+	"logo",
+	"standard"
 ];
+var ALIASES = { "blue-cards": "standard" };
 var el = (tag, attrs = {}, ...children) => {
 	const node = document.createElement(tag);
 	Object.entries(attrs).forEach(([name, value]) => {
@@ -37,6 +39,11 @@ var toImg = (picture, sized = true) => {
 	return image;
 };
 var iconName = (cell) => [...cell.querySelector(".icon")?.classList || []].find((cls) => cls.startsWith("icon-"))?.substring(5);
+/** A paragraph opening on a bold label, then a line break: a caption. */
+var isCaption = (p) => {
+	const [label, next] = [...p.childNodes].filter((node) => node.nodeType !== Node.TEXT_NODE || node.textContent.trim());
+	return ["STRONG", "B"].includes(label?.nodeName) && next?.nodeName === "BR";
+};
 /** The cell's paragraphs that are copy: not a picture, an icon or a link on its own. */
 var copyOf = (cell) => [...cell.querySelectorAll("p")].filter((p) => p.textContent.trim() && !p.querySelector("picture, .icon") && !(p.querySelector("a") && p.textContent.trim() === p.querySelector("a").textContent.trim()));
 var paragraph = (p, appearance) => el("bd-p", { appearance }, ...p.childNodes);
@@ -182,13 +189,75 @@ var BUILDERS = {
 		return card;
 	}
 };
+var options = (section) => ({
+	centered: !!section?.classList.contains("centered"),
+	blue: !!section?.classList.contains("blue-cards")
+});
+/** A short plain line above the title (Money): the card's tag. */
+var tagOf = (cell, title) => {
+	const line = eyebrowLine(cell, title);
+	return line && line.textContent.trim().split(/\s+/).length <= 4 ? line : null;
+};
+BUILDERS.standard = (cell, section) => {
+	const { centered, blue } = options(section);
+	const card = el("bd-card", {
+		align: centered ? "center" : null,
+		background: blue ? "tint" : null
+	});
+	const name = iconName(cell);
+	const icon = name ? el("bd-img", {
+		src: `/common/icons/${name}.svg`,
+		alt: ""
+	}) : toImg(cell.querySelector("picture"));
+	if (icon) card.append(Object.assign(icon, { slot: "icon" }));
+	const heading = cell.querySelector(HEADINGS);
+	const tag = tagOf(cell, heading);
+	if (tag) card.append(el("div", {
+		slot: "media",
+		class: "cards-grid__head"
+	}, el("bd-badge", {
+		appearance: "fill",
+		variant: "brand",
+		size: "md"
+	}, tag.textContent.trim())));
+	if (heading) card.append(el("bd-h", {
+		slot: "title",
+		as: "h3"
+	}, ...titleNodes(heading)));
+	const list = cell.querySelector("ul, ol");
+	const copy = copyOf(cell).filter((p) => p !== tag);
+	[...cell.querySelectorAll(":scope > p, :scope > ul, :scope > ol")].forEach((node) => {
+		if (copy.includes(node)) card.append(paragraph(node, isCaption(node) ? "caption" : null));
+		else if (node.matches("ul, ol")) {
+			const items = [...node.children].map((li) => el("bd-li", {}, paragraph(li, "small")));
+			const type = node.matches("ol") ? "ordered" : "unordered";
+			card.append(el("bd-list", {
+				type,
+				spacing: "sm"
+			}, ...items));
+		}
+	});
+	const link = list && linkOf(cell);
+	if (link) card.append(el("bd-link", {
+		slot: "actions",
+		href: hrefOf(link),
+		appearance: "bold",
+		arrow: ""
+	}, link.textContent.trim()));
+	else card.append(...ctas(cell));
+	return card;
+};
 var rowsOf = (card) => {
 	if (card.localName === "bd-audience-card") return 4;
 	return [...card.children].filter((child) => !child.slot).length + 3;
 };
 var columnsFor = (variant, count) => {
 	const lg = String(count <= 4 ? count : 3);
-	if (variant === "anchor" || variant === "logo") return {
+	if ([
+		"anchor",
+		"logo",
+		"standard"
+	].includes(variant)) return {
 		md: String(Math.min(2, count)),
 		lg
 	};
@@ -200,9 +269,11 @@ var columnsFor = (variant, count) => {
 async function decorate(block) {
 	wrapSectionInDsSection(block);
 	const section = block.closest(".section");
-	const variant = VARIANTS.find((name) => section?.classList.contains(name) || block.classList.contains(name)) || "media";
-	const header = liftSectionHeader(block, variant === "responsible-ai" ? { defaultLayout: "centered" } : {});
-	const cards = [...block.querySelectorAll(":scope > div > div")].filter((cell) => cell.textContent.trim() || cell.querySelector("picture, .icon")).map(BUILDERS[variant]);
+	const has = (name) => section?.classList.contains(name) || block.classList.contains(name);
+	const alias = Object.keys(ALIASES).find(has);
+	const variant = VARIANTS.find(has) || ALIASES[alias] || "media";
+	const header = liftSectionHeader(block, variant === "responsible-ai" || variant === "standard" ? { defaultLayout: "centered" } : {});
+	const cards = [...block.querySelectorAll(":scope > div > div")].filter((cell) => cell.textContent.trim() || cell.querySelector("picture, .icon")).map((cell) => BUILDERS[variant](cell, section));
 	if (!cards.length) {
 		await header;
 		return;

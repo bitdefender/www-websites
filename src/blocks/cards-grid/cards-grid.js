@@ -6,9 +6,10 @@ import {
 
 /*
  * A row of the design system's cards on the page column, which replaces the
- * card variations Columns drew (DEX-29440). Authored as Columns was: one cell
- * a card, in one row or more. The section's Section Metadata `style` picks the
- * variation; without one the cards are text over a picture.
+ * card variations Columns drew (DEX-29440) and Four Cards (DEX-29828).
+ * Authored as Columns was: one cell a card, in one row or more. The section's
+ * Section Metadata `style` picks the variation; without one the cards are
+ * text over a picture.
  *
  *   (none)          text over image: the picture is the card's ground, the
  *                   title and copy at its foot (bd-card appearance="media")
@@ -19,6 +20,13 @@ import {
  *                   cell's link: the whole card is the link (bd-audience-card)
  *   logo            a partner's logo under an optional eyebrow, a title and
  *                   paragraphs
+ *   standard        the cards Four Cards drew: an icon or a tag (a short
+ *                   line above the title: Money), a title, copy, captions (a
+ *                   bold label, a line break, the line under it: Guards),
+ *                   lists and the buttons; in a card with a list, its link is
+ *                   a read-more link. `blue-cards` is the same cards with a
+ *                   light-blue ground (tint) on the page; with `centered` too
+ *                   they are centred
  *
  * Every card is a subgrid of the row (bd-grid item-rows), so its parts start
  * on one line with its neighbours' however the words above them wrap.
@@ -33,7 +41,9 @@ import {
  */
 
 const HEADINGS = 'h1, h2, h3, h4, h5, h6';
-const VARIANTS = ['responsible-ai', 'benefits', 'anchor', 'logo'];
+const VARIANTS = ['responsible-ai', 'benefits', 'anchor', 'logo', 'standard'];
+/* Section styles that name a variant with an option: blue-cards is standard. */
+const ALIASES = { 'blue-cards': 'standard' };
 
 const el = (tag, attrs = {}, ...children) => {
   const node = document.createElement(tag);
@@ -69,6 +79,13 @@ const toImg = (picture, sized = true) => {
 const iconName = (cell) => [...(cell.querySelector('.icon')?.classList || [])]
   .find((cls) => cls.startsWith('icon-'))
   ?.substring(5);
+
+/** A paragraph opening on a bold label, then a line break: a caption. */
+const isCaption = (p) => {
+  const [label, next] = [...p.childNodes]
+    .filter((node) => node.nodeType !== Node.TEXT_NODE || node.textContent.trim());
+  return ['STRONG', 'B'].includes(label?.nodeName) && next?.nodeName === 'BR';
+};
 
 /** The cell's paragraphs that are copy: not a picture, an icon or a link on its own. */
 const copyOf = (cell) => [...cell.querySelectorAll('p')].filter((p) => p.textContent.trim()
@@ -243,6 +260,58 @@ const BUILDERS = {
   },
 };
 
+/* The standard cards' options, read from the section's style. */
+const options = (section) => ({
+  centered: !!section?.classList.contains('centered'),
+  blue: !!section?.classList.contains('blue-cards'),
+});
+
+/** A short plain line above the title (Money): the card's tag. */
+const tagOf = (cell, title) => {
+  const line = eyebrowLine(cell, title);
+  return line && line.textContent.trim().split(/\s+/).length <= 4 ? line : null;
+};
+
+BUILDERS.standard = (cell, section) => {
+  const { centered, blue } = options(section);
+  const card = el('bd-card', { align: centered ? 'center' : null, background: blue ? 'tint' : null });
+  const name = iconName(cell);
+  const icon = name
+    ? el('bd-img', { src: `/common/icons/${name}.svg`, alt: '' })
+    : toImg(cell.querySelector('picture'));
+  if (icon) card.append(Object.assign(icon, { slot: 'icon' }));
+
+  const heading = cell.querySelector(HEADINGS);
+  // the tag heads the card in its media row, 16 over the title
+  const tag = tagOf(cell, heading);
+  if (tag) {
+    card.append(el('div', { slot: 'media', class: 'cards-grid__head' }, el('bd-badge', {
+      appearance: 'fill', variant: 'brand', size: 'md',
+    }, tag.textContent.trim())));
+  }
+  if (heading) card.append(el('bd-h', { slot: 'title', as: 'h3' }, ...titleNodes(heading)));
+
+  // copy and lists in the order authored; in a card with a list, its link
+  // reads more rather than standing as a button
+  const list = cell.querySelector('ul, ol');
+  const copy = copyOf(cell).filter((p) => p !== tag);
+  [...cell.querySelectorAll(':scope > p, :scope > ul, :scope > ol')].forEach((node) => {
+    if (copy.includes(node)) card.append(paragraph(node, isCaption(node) ? 'caption' : null));
+    else if (node.matches('ul, ol')) {
+      const items = [...node.children].map((li) => el('bd-li', {}, paragraph(li, 'small')));
+      const type = node.matches('ol') ? 'ordered' : 'unordered';
+      card.append(el('bd-list', { type, spacing: 'sm' }, ...items));
+    }
+  });
+  const link = list && linkOf(cell);
+  if (link) {
+    card.append(el('bd-link', {
+      slot: 'actions', href: hrefOf(link), appearance: 'bold', arrow: '',
+    }, link.textContent.trim()));
+  } else card.append(...ctas(cell));
+  return card;
+};
+
 /* The rows a card takes in the grid: a bd-card's media or icon, its title,
    one per content node and its actions; a bd-audience-card's eyebrow, title,
    description and arrow. */
@@ -256,23 +325,25 @@ const rowsOf = (card) => {
    variations; from lg every card of a short row, three to a row beyond four. */
 const columnsFor = (variant, count) => {
   const lg = String(count <= 4 ? count : 3);
-  if (variant === 'anchor' || variant === 'logo') return { md: String(Math.min(2, count)), lg };
+  if (['anchor', 'logo', 'standard'].includes(variant)) return { md: String(Math.min(2, count)), lg };
   return { md: '1', lg };
 };
 
 export default async function decorate(block) {
   wrapSectionInDsSection(block);
   const section = block.closest('.section');
-  const variant = VARIANTS.find((name) => section?.classList.contains(name)
-    || block.classList.contains(name)) || 'media';
+  const has = (name) => section?.classList.contains(name) || block.classList.contains(name);
+  const alias = Object.keys(ALIASES).find(has);
+  const variant = VARIANTS.find(has) || ALIASES[alias] || 'media';
 
   // the section's heading and lead, as bd-section-header: centred over the
-  // responsible-ai cards, as that section always was
-  const header = liftSectionHeader(block, variant === 'responsible-ai' ? { defaultLayout: 'centered' } : {});
+  // responsible-ai and the standard cards, as those sections always were
+  const centred = variant === 'responsible-ai' || variant === 'standard';
+  const header = liftSectionHeader(block, centred ? { defaultLayout: 'centered' } : {});
 
   const cells = [...block.querySelectorAll(':scope > div > div')]
     .filter((cell) => cell.textContent.trim() || cell.querySelector('picture, .icon'));
-  const cards = cells.map(BUILDERS[variant]);
+  const cards = cells.map((cell) => BUILDERS[variant](cell, section));
   if (!cards.length) {
     await header;
     return;

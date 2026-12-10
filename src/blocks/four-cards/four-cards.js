@@ -4,6 +4,10 @@ import {
 } from '../../scripts/utils/utils.js';
 
 /*
+ * DEPRECATED: new pages use Cards Grid (standard, blue or centered), which
+ * draws every one of these cards from the same table. Kept for the pages that
+ * still use it.
+ *
  * Cards on the design system's bd-card-grid. Authored one card a row: an icon
  * (a span.icon, or else the first picture), the title in one heading or more,
  * then paragraphs, pictures and a link, which is the card's CTA. A first row
@@ -14,9 +18,8 @@ import {
  * design system's caption paragraph (its label Medium).
  *
  * A short plain paragraph above the card's heading (Money) is its tag: a
- * bd-badge (fill, brand) heading the card, over its title -- the grid is
- * then bd-card-grid appearance="tagged", the Omni page's targets
- * (Solutions-Refresh 1296:2464). A list is a bd-list, in its place in the
+ * bd-badge (fill, brand) heading the card in its media row, 16 over its
+ * title; the card is otherwise the normal card. A list is a bd-list, in its place in the
  * copy. In a card that holds a list, a link is the card's read-more link (a
  * bold bd-link with an arrow, "Responsible AI principles") and not a button.
  *
@@ -139,12 +142,15 @@ const buildCard = (row, shape) => {
   const tagSource = getTag(row);
   if (tagSource) {
     const tag = document.createElement('bd-badge');
-    tag.slot = 'badge';
     tag.setAttribute('appearance', 'fill');
     tag.setAttribute('variant', 'brand');
     tag.setAttribute('size', 'md');
     tag.textContent = tagSource.textContent.trim();
-    card.append(tag);
+    const head = document.createElement('div');
+    head.slot = 'media';
+    head.className = 'four-cards__tag';
+    head.append(tag);
+    card.append(head);
   }
 
   // one authored heading per line: the lines stay apart
@@ -224,8 +230,6 @@ export default async function decorate(block) {
   // From md every card is a subgrid of the grid's rows: icon, title, each
   // text or picture row and the CTA line up across the cards.
   const grid = document.createElement('bd-card-grid');
-  // cards led by a tag are the tagged arrangement: the tag over the title
-  if (rows.some((row) => getTag(row))) grid.setAttribute('appearance', 'tagged');
   if (titleRow) {
     // the cards' section title, an h2 in the page outline
     const title = document.createElement('bd-h');

@@ -10,3 +10,9 @@
 .four-cards bd-list bd-p {
   --bd-paragraph-margin-bottom: 0;
 }
+
+/* a card's tag, in its media row: as tall as the badge, not the 64 the card
+   gives a picture there */
+.four-cards .four-cards__tag {
+  height: auto;
+}
