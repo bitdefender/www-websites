@@ -1,8 +1,8 @@
 import page_default from "../../scripts/page.js";
-import user_default from "../../scripts/user.js";
 import { decorateIcons, getMetadata, loadBlocks } from "../../scripts/lib-franklin.js";
 import { Constants } from "../../scripts/libs/constants.js";
 import { getBuyLinkRef } from "../../scripts/utils/utils.js";
+import user_default from "../../scripts/user.js";
 import { target } from "../../scripts/target.js";
 import { decorateMain, detectModalButtons } from "../../scripts/scripts.js";
 import { AdobeDataLayerService, WindowLoadStartedEvent } from "../../vendor/repobit/dex-data-layer.js";

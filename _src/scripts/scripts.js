@@ -1,17 +1,17 @@
 import page_default from "./page.js";
-import user_default from "./user.js";
 import { decorateBlocks, decorateButtons, decorateIcons, decorateSections, decorateTags, decorateTemplateAndTheme, getMetadata, loadBlocks, loadCSS, loadFooter, loadHeader, sampleRUM, waitForLCP } from "./lib-franklin.js";
 import { Constants } from "./libs/constants.js";
 import { GLOBAL_EVENTS, createTag, generateLDJsonSchema, getPageExperimentKey, pushTrialDownloadToDataLayer } from "./utils/utils.js";
+import user_default from "./user.js";
 import { adobeMcAppendVisitorId, target } from "./target.js";
-import { StoreProductLoadedEvent, handleFileDownloadedEvents, resolveNonProductsDataLayer } from "./libs/data-layer.js";
 import store_default from "./store.js";
+import { StoreProductLoadedEvent, handleFileDownloadedEvents, resolveNonProductsDataLayer } from "./libs/data-layer.js";
 import { addBlackFridayRibbon } from "./black-friday/ribbon.js";
 import probeBlocker from "./utils/blocker-probe.js";
 import { applyStructuralHooks, blockMboxNames, installBlockHooks, reportUnappliedHooks } from "./utils/block-hooks.js";
-import { AdobeDataLayerService, CdpEvent, FormEvent, PageLoadedEvent, WindowLoadStartedEvent, WindowLoadedEvent } from "../vendor/repobit/dex-data-layer.js";
 import { Cookies } from "../vendor/repobit/dex-utils.js";
 import Launch from "../vendor/repobit/dex-launch.js";
+import { AdobeDataLayerService, CdpEvent, FormEvent, PageLoadedEvent, WindowLoadStartedEvent, WindowLoadedEvent } from "../vendor/repobit/dex-data-layer.js";
 import { registerActionNodes, registerContextNodes, registerRenderNodes } from "../vendor/repobit/dex-store-elements.js";
 // src/scripts/scripts.js
 var LCP_BLOCKS = [
