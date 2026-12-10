@@ -1,7 +1,7 @@
 import { load } from '@repobit/dex-system-design/loader';
 import { openModal } from '../../scripts/scripts.js';
 import {
-  liftSectionHeader, wrapSectionInDsSection,
+  dsIcon, liftSectionHeader, wrapSectionInDsSection,
 } from '../../scripts/utils/utils.js';
 
 /*
@@ -20,11 +20,12 @@ import {
  *                   cell's link: the whole card is the link (bd-audience-card)
  *   logo            a partner's logo under an optional eyebrow, a title and
  *                   paragraphs
- *   standard        the cards Four Cards drew: an icon or a tag (a short
+ *   standard        the cards Four Cards drew: an icon (the design
+ *                   system's drawing of its name, else the site's file) or a tag (a short
  *                   line above the title: Money), a title, copy, captions (a
  *                   bold label, a line break, the line under it: Guards),
- *                   lists and the buttons; in a card with a list, its link is
- *                   a read-more link. `blue-cards` is the same cards with a
+ *                   lists and the buttons; in a card with a list or an icon,
+ *                   its link is a read-more link. `blue-cards` is the same cards with a
  *                   light-blue ground (tint) on the page; with `centered` too
  *                   they are centred
  *
@@ -272,13 +273,14 @@ const tagOf = (cell, title) => {
   return line && line.textContent.trim().split(/\s+/).length <= 4 ? line : null;
 };
 
-BUILDERS.standard = (cell, section) => {
+BUILDERS.standard = async (cell, section) => {
   const { centered, blue } = options(section);
   const card = el('bd-card', { align: centered ? 'center' : null, background: blue ? 'tint' : null });
+  // the design system's drawing of the icon's name, else the site's file
   const name = iconName(cell);
-  const icon = name
+  const icon = (await dsIcon(name)) || (name
     ? el('bd-img', { src: `/common/icons/${name}.svg`, alt: '' })
-    : toImg(cell.querySelector('picture'));
+    : toImg(cell.querySelector('picture')));
   if (icon) card.append(Object.assign(icon, { slot: 'icon' }));
 
   const heading = cell.querySelector(HEADINGS);
@@ -291,8 +293,8 @@ BUILDERS.standard = (cell, section) => {
   }
   if (heading) card.append(el('bd-h', { slot: 'title', as: 'h3' }, ...titleNodes(heading)));
 
-  // copy and lists in the order authored; in a card with a list, its link
-  // reads more rather than standing as a button
+  // copy and lists in the order authored; in a card with a list or an icon,
+  // its link reads more rather than standing as a button
   const list = cell.querySelector('ul, ol');
   const copy = copyOf(cell).filter((p) => p !== tag);
   [...cell.querySelectorAll(':scope > p, :scope > ul, :scope > ol')].forEach((node) => {
@@ -303,7 +305,7 @@ BUILDERS.standard = (cell, section) => {
       card.append(el('bd-list', { type, spacing: 'sm' }, ...items));
     }
   });
-  const link = list && linkOf(cell);
+  const link = (list || icon) && linkOf(cell);
   if (link) {
     card.append(el('bd-link', {
       slot: 'actions', href: hrefOf(link), appearance: 'bold', arrow: '',
@@ -343,7 +345,7 @@ export default async function decorate(block) {
 
   const cells = [...block.querySelectorAll(':scope > div > div')]
     .filter((cell) => cell.textContent.trim() || cell.querySelector('picture, .icon'));
-  const cards = cells.map((cell) => BUILDERS[variant](cell, section));
+  const cards = await Promise.all(cells.map((cell) => BUILDERS[variant](cell, section)));
   if (!cards.length) {
     await header;
     return;

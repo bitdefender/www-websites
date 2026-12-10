@@ -1448,6 +1448,42 @@ export const slotIcon = (span, { color, size = '2xl' } = {}) => {
 };
 
 /**
+ * The design system's own drawing for an icon a page names (`:phone:`), as a
+ * bd-icon, or null when the design system draws no icon of that name.
+ *
+ * A name the design system draws is its drawing, in currentColor, whatever
+ * the site's /common/icons holds under it: the Omni page's privacy rows and
+ * cards name icons the design system draws (phone, chat, web, megaphone,
+ * eye-slash, user-circle, user-edit). The caller falls back to the site's
+ * file for any other name.
+ *
+ * @param {string} name the authored icon's name
+ * @param {{ color?: string, size?: string }} [options] the icon's ink, else
+ *   the brand's text ink; a step of the icon scale, else the drawing's own
+ * @returns {Promise<HTMLElement|null>}
+ */
+// dsIcon's one import of the icon set, and the names it registers
+let dsIconNames;
+export const dsIcon = async (name, { color, size } = {}) => {
+  if (!name) return null;
+  // imported here, not at the top: utils.js is on every page
+  dsIconNames ??= import('@repobit/dex-system-design/icons')
+    .then(() => import('@repobit/dex-system-design/icons/registry'))
+    .then(({ iconNames }) => new Set(iconNames()))
+    .catch((err) => {
+      // eslint-disable-next-line no-console
+      console.warn('dsIcon: the design system\'s icons did not load', err);
+      return new Set();
+    });
+  if (!(await dsIconNames).has(name)) return null;
+  const icon = document.createElement('bd-icon');
+  icon.setAttribute('name', name);
+  if (size) icon.setAttribute('size', size);
+  icon.style.color = color || 'var(--color-text-brand)';
+  return icon;
+};
+
+/**
  * The element that holds a section's wrappers: the bd-section a page laid
  * out on the design system's rhythm puts them in, or else the section itself.
  * @param {HTMLElement} section

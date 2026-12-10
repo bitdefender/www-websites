@@ -1,4 +1,4 @@
-import { liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
+import { dsIcon, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { openModal } from "../../scripts/scripts.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/cards-grid/cards-grid.js
@@ -198,17 +198,17 @@ var tagOf = (cell, title) => {
 	const line = eyebrowLine(cell, title);
 	return line && line.textContent.trim().split(/\s+/).length <= 4 ? line : null;
 };
-BUILDERS.standard = (cell, section) => {
+BUILDERS.standard = async (cell, section) => {
 	const { centered, blue } = options(section);
 	const card = el("bd-card", {
 		align: centered ? "center" : null,
 		background: blue ? "tint" : null
 	});
 	const name = iconName(cell);
-	const icon = name ? el("bd-img", {
+	const icon = await dsIcon(name) || (name ? el("bd-img", {
 		src: `/common/icons/${name}.svg`,
 		alt: ""
-	}) : toImg(cell.querySelector("picture"));
+	}) : toImg(cell.querySelector("picture")));
 	if (icon) card.append(Object.assign(icon, { slot: "icon" }));
 	const heading = cell.querySelector(HEADINGS);
 	const tag = tagOf(cell, heading);
@@ -237,7 +237,7 @@ BUILDERS.standard = (cell, section) => {
 			}, ...items));
 		}
 	});
-	const link = list && linkOf(cell);
+	const link = (list || icon) && linkOf(cell);
 	if (link) card.append(el("bd-link", {
 		slot: "actions",
 		href: hrefOf(link),
@@ -273,7 +273,8 @@ async function decorate(block) {
 	const alias = Object.keys(ALIASES).find(has);
 	const variant = VARIANTS.find(has) || ALIASES[alias] || "media";
 	const header = liftSectionHeader(block, variant === "responsible-ai" || variant === "standard" ? { defaultLayout: "centered" } : {});
-	const cards = [...block.querySelectorAll(":scope > div > div")].filter((cell) => cell.textContent.trim() || cell.querySelector("picture, .icon")).map((cell) => BUILDERS[variant](cell, section));
+	const cells = [...block.querySelectorAll(":scope > div > div")].filter((cell) => cell.textContent.trim() || cell.querySelector("picture, .icon"));
+	const cards = await Promise.all(cells.map((cell) => BUILDERS[variant](cell, section)));
 	if (!cards.length) {
 		await header;
 		return;
