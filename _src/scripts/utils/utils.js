@@ -1556,6 +1556,14 @@ var liftSectionHeader = async (block, { layout, defaultLayout } = {}) => {
 		title.setAttribute("as", heading.tagName.toLowerCase());
 		title.append(...headingWords(heading));
 		title.normalize();
+		const weight = getMetadata("header-weight").trim().toLowerCase();
+		const step = weight === "regular" ? "normal" : weight;
+		if ([
+			"light",
+			"normal",
+			"medium",
+			"semibold"
+		].includes(step)) title.setAttribute("font-weight", step);
 		header.append(title);
 		if (heading.id) header.id = heading.id;
 	}

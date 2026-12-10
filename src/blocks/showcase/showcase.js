@@ -8,6 +8,11 @@ import { liftSectionHeader, wrapSectionInDsSection, setImageSources } from '../.
  *   [picture]                   the picture (the `media`)
  *   [heading, paragraph, link]  a point, as a card on the brand wash
  *   [paragraph]                 a line of copy; its bold runs in the brand's ink
+ *   [tag] [paragraph]           a step on a timeline (bd-timeline): the first
+ *                               cell's words are its tag (bd-tag), the second
+ *                               its words; the first step is solid, every one
+ *                               after it upcoming (a hollow ring) -- "Now",
+ *                               "Next"
  *   [link]                      a button: bold is the accent (red) one,
  *                               plain the outline -- white on a dark band
  * The section's default content (eyebrow, heading, lead) heads the copy
@@ -16,11 +21,13 @@ import { liftSectionHeader, wrapSectionInDsSection, setImageSources } from '../.
  * button draws Omni's field under the pointer (bd-omni-field). A dark band is
  * the section's: Section Metadata `Theme: dark`.
  *
- * Variant `card` is a band in the page column, with no picture: the Omni
- * page's "Availability". The header is the start column and the rows the end
- * one from lg: lines of copy (a bold run white, not the brand's ink) and a
- * link, a bold text link with an arrow. With `Theme: dark` the band is the
- * dark one, rounded, and the section keeps the page's ground round it.
+ * Variant `card` puts the showcase in a rounded band in the page column
+ * (bd-showcase `background`): with `Theme: dark` the dark one, and the
+ * section keeps the page's ground round it; otherwise the brand wash. Its
+ * lines of copy are plain paragraphs side by side from md (bd-grid), and a
+ * link is a bold text link with an arrow -- with `backdrop`, Omni's button.
+ * `card backdrop` is the Omni page's "Availability": "How Omni works" in
+ * the band.
  */
 
 const text = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
@@ -84,6 +91,23 @@ const toLine = (cell) => {
   return line;
 };
 
+/** A timeline step: the author's tag, then the author's words. */
+const toStep = (tagCell, textCell, upcoming) => {
+  const step = document.createElement('bd-timeline-item');
+  if (upcoming) step.setAttribute('upcoming', '');
+  const tag = document.createElement('bd-tag');
+  tag.slot = 'label';
+  tag.setAttribute('appearance', 'chip');
+  tag.setAttribute('variant', 'brand');
+  tag.textContent = text(tagCell);
+  const words = document.createElement('bd-p');
+  words.setAttribute('appearance', 'regular');
+  const source = textCell.querySelector('p') || textCell;
+  words.append(...source.childNodes);
+  step.append(tag, words);
+  return step;
+};
+
 /** A card band's line of copy: a plain paragraph, its bold run the page's bold. */
 const toCardLine = (cell) => {
   const line = document.createElement('bd-p');
@@ -104,68 +128,21 @@ const toCardLink = (a, dark) => {
   return link;
 };
 
-/**
- * The card band: the showcase in a rounded band in the page column, the
- * header its copy and the rows its end column. A dark section's theme moves
- * onto the band, so the section keeps the page's ground round it.
- */
-const decorateCard = async (block, header) => {
-  const section = block.closest('.section');
-  const dark = section?.dataset.theme === 'dark';
-
-  const showcase = document.createElement('bd-showcase');
-  if (header) {
-    const wrapper = header.parentElement;
-    if (header.id) showcase.id = header.id;
-    showcase.append(header);
-    if (wrapper?.matches('.default-content-wrapper') && !wrapper.children.length) wrapper.remove();
-  }
-  const end = document.createElement('div');
-  end.slot = 'media';
-  end.className = 'showcase-card-rows';
-  [...block.children].forEach((row) => {
-    const cell = row.firstElementChild;
-    if (!cell || !text(cell)) return;
-    const a = cell.querySelector('a');
-    if (a && !text(cell).replace(text(a), '')) end.append(toCardLink(a, dark));
-    else end.append(toCardLine(cell));
-  });
-  if (end.children.length) showcase.append(end);
-
-  const band = document.createElement('div');
-  band.className = 'showcase-card-band';
-  if (dark) {
-    band.dataset.theme = 'dark';
-    delete section.dataset.theme;
-  }
-  band.append(showcase);
-  const column = document.createElement('div');
-  // the design system's page column (styles.css)
-  column.className = 'showcase-card ds-page-column';
-  column.append(band);
-
-  try {
-    await load(column);
-  } catch (err) {
-    // eslint-disable-next-line no-console
-    console.warn('showcase: DSN import failed, keeping the authored content', err);
-    return;
-  }
-  block.replaceChildren(column);
-};
-
 export default async function decorate(block) {
   wrapSectionInDsSection(block);
   const header = await liftSectionHeader(block);
-  if (block.classList.contains('card')) {
-    await decorateCard(block, header);
-    return;
-  }
+  const section = block.closest('.section');
   const dark = block.closest('[data-theme="dark"]') !== null;
   const backdrop = block.classList.contains('backdrop');
+  const card = block.classList.contains('card');
 
   const showcase = document.createElement('bd-showcase');
   if (backdrop) showcase.setAttribute('appearance', 'backdrop');
+  if (card) {
+    // the band is the showcase's own ground; the section keeps the page's
+    showcase.setAttribute('background', dark ? 'dark' : 'tint');
+    if (dark) delete section.dataset.theme;
+  }
   // the section's header heads the copy column
   if (header) {
     const wrapper = header.parentElement;
@@ -175,16 +152,34 @@ export default async function decorate(block) {
     if (wrapper?.matches('.default-content-wrapper') && !wrapper.children.length) wrapper.remove();
   }
 
+  // a card's lines of copy, side by side in one place in the column
+  let rows;
+  // the timeline's steps, in one place in the column
+  let timeline;
   [...block.children].forEach((row) => {
     const cell = row.firstElementChild;
     if (!cell) return;
+    const second = cell.nextElementSibling;
+    if (second && text(cell) && text(second) && !cell.querySelector('a, picture')) {
+      if (!timeline) {
+        timeline = document.createElement('bd-timeline');
+        showcase.append(timeline);
+      }
+      timeline.append(toStep(cell, second, timeline.children.length > 0));
+      return;
+    }
     const img = cell.querySelector('picture img');
+    const a = cell.querySelector('a');
     if (img) {
       showcase.append(toImg(img, 'media'));
     } else if (cell.querySelector('h1, h2, h3, h4, h5, h6')) {
       showcase.append(toCard(cell));
-    } else if (cell.querySelector('a') && !text(cell).replace(text(cell.querySelector('a')), '')) {
-      const button = toButton(cell.querySelector('a'), dark);
+    } else if (a && !text(cell).replace(text(a), '')) {
+      if (card && !backdrop) {
+        showcase.append(toCardLink(a, dark));
+        return;
+      }
+      const button = toButton(a, dark);
       if (backdrop && button.getAttribute('appearance') === 'white') {
         // Omni's own button: its field under the pointer
         const field = document.createElement('bd-omni-field');
@@ -193,6 +188,16 @@ export default async function decorate(block) {
       } else {
         showcase.append(button);
       }
+    } else if (text(cell) && card) {
+      if (!rows) {
+        rows = document.createElement('bd-grid');
+        rows.setAttribute('cols', '1');
+        rows.setAttribute('cols-md', '2');
+        rows.setAttribute('cols-lg', '2');
+        rows.setAttribute('gap', 'md');
+        showcase.append(rows);
+      }
+      rows.append(toCardLine(cell));
     } else if (text(cell)) {
       showcase.append(toLine(cell));
     }

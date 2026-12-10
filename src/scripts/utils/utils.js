@@ -1719,6 +1719,11 @@ export const liftSectionHeader = async (block, { layout, defaultLayout } = {}) =
     // the words, the line breaks the author put between them, and the highlight
     title.append(...headingWords(heading));
     title.normalize();
+    // page metadata `Header Weight`: the page's section titles at another
+    // weight (the Omni page's regular); without it the header's bold
+    const weight = getMetadata('header-weight').trim().toLowerCase();
+    const step = weight === 'regular' ? 'normal' : weight;
+    if (['light', 'normal', 'medium', 'semibold'].includes(step)) title.setAttribute('font-weight', step);
     header.append(title);
     // the heading's anchor still lands on the section
     if (heading.id) header.id = heading.id;

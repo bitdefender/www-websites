@@ -55,6 +55,22 @@ var toLine = (cell) => {
 	line.append(...source.childNodes);
 	return line;
 };
+/** A timeline step: the author's tag, then the author's words. */
+var toStep = (tagCell, textCell, upcoming) => {
+	const step = document.createElement("bd-timeline-item");
+	if (upcoming) step.setAttribute("upcoming", "");
+	const tag = document.createElement("bd-tag");
+	tag.slot = "label";
+	tag.setAttribute("appearance", "chip");
+	tag.setAttribute("variant", "brand");
+	tag.textContent = text(tagCell);
+	const words = document.createElement("bd-p");
+	words.setAttribute("appearance", "regular");
+	const source = textCell.querySelector("p") || textCell;
+	words.append(...source.childNodes);
+	step.append(tag, words);
+	return step;
+};
 /** A card band's line of copy: a plain paragraph, its bold run the page's bold. */
 var toCardLine = (cell) => {
 	const line = document.createElement("bd-p");
@@ -73,80 +89,64 @@ var toCardLink = (a, dark) => {
 	link.textContent = text(a);
 	return link;
 };
-/**
-* The card band: the showcase in a rounded band in the page column, the
-* header its copy and the rows its end column. A dark section's theme moves
-* onto the band, so the section keeps the page's ground round it.
-*/
-var decorateCard = async (block, header) => {
-	const section = block.closest(".section");
-	const dark = section?.dataset.theme === "dark";
-	const showcase = document.createElement("bd-showcase");
-	if (header) {
-		const wrapper = header.parentElement;
-		if (header.id) showcase.id = header.id;
-		showcase.append(header);
-		if (wrapper?.matches(".default-content-wrapper") && !wrapper.children.length) wrapper.remove();
-	}
-	const end = document.createElement("div");
-	end.slot = "media";
-	end.className = "showcase-card-rows";
-	[...block.children].forEach((row) => {
-		const cell = row.firstElementChild;
-		if (!cell || !text(cell)) return;
-		const a = cell.querySelector("a");
-		if (a && !text(cell).replace(text(a), "")) end.append(toCardLink(a, dark));
-		else end.append(toCardLine(cell));
-	});
-	if (end.children.length) showcase.append(end);
-	const band = document.createElement("div");
-	band.className = "showcase-card-band";
-	if (dark) {
-		band.dataset.theme = "dark";
-		delete section.dataset.theme;
-	}
-	band.append(showcase);
-	const column = document.createElement("div");
-	column.className = "showcase-card ds-page-column";
-	column.append(band);
-	try {
-		await load(column);
-	} catch (err) {
-		console.warn("showcase: DSN import failed, keeping the authored content", err);
-		return;
-	}
-	block.replaceChildren(column);
-};
 async function decorate(block) {
 	wrapSectionInDsSection(block);
 	const header = await liftSectionHeader(block);
-	if (block.classList.contains("card")) {
-		await decorateCard(block, header);
-		return;
-	}
+	const section = block.closest(".section");
 	const dark = block.closest("[data-theme=\"dark\"]") !== null;
 	const backdrop = block.classList.contains("backdrop");
+	const card = block.classList.contains("card");
 	const showcase = document.createElement("bd-showcase");
 	if (backdrop) showcase.setAttribute("appearance", "backdrop");
+	if (card) {
+		showcase.setAttribute("background", dark ? "dark" : "tint");
+		if (dark) delete section.dataset.theme;
+	}
 	if (header) {
 		const wrapper = header.parentElement;
 		if (header.id) showcase.id = header.id;
 		showcase.append(header);
 		if (wrapper?.matches(".default-content-wrapper") && !wrapper.children.length) wrapper.remove();
 	}
+	let rows;
+	let timeline;
 	[...block.children].forEach((row) => {
 		const cell = row.firstElementChild;
 		if (!cell) return;
+		const second = cell.nextElementSibling;
+		if (second && text(cell) && text(second) && !cell.querySelector("a, picture")) {
+			if (!timeline) {
+				timeline = document.createElement("bd-timeline");
+				showcase.append(timeline);
+			}
+			timeline.append(toStep(cell, second, timeline.children.length > 0));
+			return;
+		}
 		const img = cell.querySelector("picture img");
+		const a = cell.querySelector("a");
 		if (img) showcase.append(toImg(img, "media"));
 		else if (cell.querySelector("h1, h2, h3, h4, h5, h6")) showcase.append(toCard(cell));
-		else if (cell.querySelector("a") && !text(cell).replace(text(cell.querySelector("a")), "")) {
-			const button = toButton(cell.querySelector("a"), dark);
+		else if (a && !text(cell).replace(text(a), "")) {
+			if (card && !backdrop) {
+				showcase.append(toCardLink(a, dark));
+				return;
+			}
+			const button = toButton(a, dark);
 			if (backdrop && button.getAttribute("appearance") === "white") {
 				const field = document.createElement("bd-omni-field");
 				field.append(button);
 				showcase.append(field);
 			} else showcase.append(button);
+		} else if (text(cell) && card) {
+			if (!rows) {
+				rows = document.createElement("bd-grid");
+				rows.setAttribute("cols", "1");
+				rows.setAttribute("cols-md", "2");
+				rows.setAttribute("cols-lg", "2");
+				rows.setAttribute("gap", "md");
+				showcase.append(rows);
+			}
+			rows.append(toCardLine(cell));
 		} else if (text(cell)) showcase.append(toLine(cell));
 	});
 	if (backdrop && !showcase.querySelector("[slot=\"media\"]")) {
