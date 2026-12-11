@@ -249,3 +249,226 @@
     padding: 0 20px;
   }
 }
+
+/* v2 (section style "compare-as-table-container-v2"): three shadowed cards,
+   the active one raised under a "Most Popular" bar; a carousel below 968px */
+.compare-as-table-container-v2 .compare-as-table-wrapper {
+  position: relative;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table {
+  max-width: 1345px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.compare-as-table-container-v2 .block.compare-as-table.active-arrow .active-column::after {
+  display: none;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table > div {
+  box-shadow: 1px 1px 10px 5px rgb(0 0 0 / 10%);
+  border-radius: 5px;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table > div.active-column {
+  margin: 0 -10px;
+  background-color: #fff;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table .active-column::before {
+  content: "Most Popular";
+  top: -20px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background-color: #1c7928;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table > div.active-column table {
+  display: block;
+  padding-bottom: 10px;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table table tr:first-child {
+  margin-bottom: 25px;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table table tr:first-child h3 {
+  color: #333;
+  padding-top: 55px;
+}
+
+/* a subtitle authored as a second heading reads like the paragraph one */
+.compare-as-table-container-v2 .block.compare-as-table table tr:first-child h3 + h3,
+.compare-as-table-container-v2 .block.compare-as-table table tr:first-child p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table table tr:first-child h3 + h3 {
+  padding: 0;
+  margin: 0;
+  line-height: 24px;
+}
+
+/* the money-back row keeps its height for alignment but isn't shown */
+.compare-as-table-container-v2 .block.compare-as-table table tr:nth-child(5) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table table tr:has(.hero-aem__price) td {
+  width: fit-content;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table table tr .hero-aem__price {
+  max-width: 265px;
+  width: 100%;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table .prod-oldprice,
+.compare-as-table-container-v2 .block.compare-as-table .prod-newprice {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table .prod-oldprice {
+  font-size: 18px;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table .newprice-container .prod-save {
+  font-weight: 700;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table .billed {
+  border-bottom: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table table a.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 230px;
+  height: 55px;
+  margin-inline: auto;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table .active-column table a.button {
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table table ul li {
+  padding: 0 40px;
+  color: #000;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table > div:last-of-type ul {
+  background: #eee;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table > div:last-of-type ul li {
+  border-bottom: 1px solid #fff;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table .active-column table ul li {
+  border-top: 1px solid #d9e6f3;
+}
+
+.compare-as-table-container-v2 .block.compare-as-table .active-column table ul li:last-child {
+  border-bottom: none;
+}
+
+.compare-as-table-container-v2 .compare-arrow {
+  display: none;
+}
+
+@media (max-width: 968px) {
+  .compare-as-table-container-v2 .block.compare-as-table {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding-inline: 10px;
+  }
+
+  .compare-as-table-container-v2 .block.compare-as-table::-webkit-scrollbar {
+    display: none;
+  }
+
+  .compare-as-table-container-v2 .block.compare-as-table > div {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+    margin: 22px 0 0;
+  }
+
+  .compare-as-table-container-v2 .block.compare-as-table > div.active-column {
+    margin: 22px 0 0;
+  }
+
+  .compare-as-table-container-v2 .block.compare-as-table > div.active-column table {
+    padding-bottom: 0;
+  }
+
+  .compare-as-table-container-v2 .block.compare-as-table table ul li {
+    padding: 0 20px;
+  }
+
+  .compare-as-table-container-v2 .block.compare-as-table > div:first-child tbody > tr:nth-child(4) {
+    margin-top: 94px;
+    margin-bottom: 20px;
+  }
+
+  .compare-as-table-container-v2 .block.compare-as-table > div:last-child tbody > tr:nth-child(4) {
+    margin-bottom: 20px;
+  }
+
+  .compare-as-table-container-v2 .compare-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #e3e3e3;
+    color: #000;
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .compare-as-table-container-v2 .compare-arrow.left {
+    left: 10px;
+  }
+
+  .compare-as-table-container-v2 .compare-arrow.right {
+    right: 10px;
+  }
+
+  .compare-as-table-container-v2 .compare-arrow.left::before {
+    content: "\2039" / "";
+  }
+
+  .compare-as-table-container-v2 .compare-arrow.right::before {
+    content: "\203A" / "";
+  }
+}
