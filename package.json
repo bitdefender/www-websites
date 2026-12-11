@@ -1,0 +1,63 @@
+{
+  "name": "www-websites",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Code for www.bitdefender.com on Adobe Edge Delivery Services",
+  "scripts": {
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"src/blocks/**/*.css\"",
+    "lint:css:fix": "stylelint \"src/blocks/**/*.css\" --fix",
+    "lint": "npm run lint:js && npm run lint:css",
+    "build": "rimraf _src && vite build",
+    "watch": "vite build --watch",
+    "dev": "npm run build && concurrently --kill-others --names watch,aem -P \"vite build --watch\" \"aem up {@}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepare": "husky"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bitdefender/www-websites.git"
+  },
+  "author": "Adobe",
+  "license": "Apache License 2.0",
+  "bugs": {
+    "url": "https://github.com/bitdefender/www-websites/issues"
+  },
+  "homepage": "https://github.com/bitdefender/www-websites#readme",
+  "devDependencies": {
+    "@babel/core": "7.21.0",
+    "@babel/eslint-parser": "7.19.1",
+    "@ghostery/adblocker": "^2.20.3",
+    "@vitest/coverage-v8": "^4.1.2",
+    "@vitest/ui": "^4.0.18",
+    "axios": "^1.20.0",
+    "concurrently": "^10.0.6",
+    "eslint": "8.35.0",
+    "eslint-config-airbnb-base": "15.0.0",
+    "eslint-plugin-import": "2.27.5",
+    "husky": "^9.1.7",
+    "jsdom": "^25.0.1",
+    "stylelint": "15.2.0",
+    "stylelint-config-standard": "30.0.1",
+    "vite": "^8.3.3",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "@glidejs/glide": "^3.7.1",
+    "@repobit/dex-constants": "^2.7.0",
+    "@repobit/dex-data-layer": "^2.5.1",
+    "@repobit/dex-launch": "^3.0.145",
+    "@repobit/dex-store": "^2.0.1",
+    "@repobit/dex-store-elements": "^3.0.1",
+    "@repobit/dex-system-design": "^4.3.2",
+    "@repobit/dex-target": "^2.17.12",
+    "@repobit/dex-utils": "^2.8.0",
+    "@tsparticles/all": "^3.9.1",
+    "@tsparticles/engine": "^3.8.1"
+  },
+  "volta": {
+    "node": "24.22.1"
+  }
+}
