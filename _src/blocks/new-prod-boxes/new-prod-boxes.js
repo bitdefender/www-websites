@@ -16,17 +16,6 @@ function getDiscountedPriceAttribute(type, prodName) {
 	if (type !== "monthly" || prodName.endsWith("m")) return PRICE_ATTRIBUTES.default;
 	return PRICE_ATTRIBUTES.monthly;
 }
-var isTrialLink = (link) => (link.getAttribute("href") || "").includes("trial_link");
-/**
-* The links of a buy cell that become store buy buttons: the first one (the buy link) and
-* any trial links. The others, such as "Learn more", stay links.
-* @param {HTMLElement} cell - Buy link cell
-* @returns {HTMLAnchorElement[]} Store links
-*/
-function getStoreLinks(cell) {
-	const [buyLink, ...otherLinks] = cell?.querySelectorAll("a") || [];
-	return buyLink ? [buyLink, ...otherLinks.filter(isTrialLink)] : [];
-}
 /**
 * Creates a price element with old price, discount, new price, and buy button
 * @param {Object} options - Price configuration options
@@ -98,9 +87,9 @@ function createPriceElement(options, card) {
 			buyLink.href = "#";
 			buyLink.className = "button primary no-arrow";
 			buyLink.setAttribute("data-store-render", "");
-			const isTrial = isTrialLink(element);
-			if (isTrial) buyLink.classList.add("trial-link", "secondary");
-			buyLink.setAttribute("data-store-buy-link", isTrial ? trialDuration || "" : "");
+			const isTrialLink = (element.getAttribute("href") || "").includes("trial_link");
+			if (isTrialLink) buyLink.classList.add("trial-link", "secondary");
+			buyLink.setAttribute("data-store-buy-link", isTrialLink ? trialDuration || "" : "");
 			buyLink.textContent = element.innerText;
 			buyLinksWrapper.appendChild(buyLink);
 			element.remove();
@@ -836,18 +825,17 @@ async function decorate(block) {
 					globalContextException
 				});
 				block.children[key].replaceWith(productBox);
-				const storeLinks = getStoreLinks(buyLink);
-				const secondButton = [...buyLink?.querySelectorAll("a") || []].find((link) => !storeLinks.includes(link));
 				const priceBox = createPriceElement({
 					prodName: productInfo.name,
 					saveText,
-					buyLinkSelector: storeLinks,
+					buyLinkSelector: buyLink?.querySelectorAll("a"),
 					billedText,
 					type,
 					perPrice,
 					trialDuration: trialDurations[key]
 				}, block.children[key]);
 				block.children[key].querySelector(".hero-aem__prices")?.appendChild(priceBox);
+				const secondButton = buyLink?.querySelectorAll("a")[1];
 				if (secondButton) {
 					secondButton.classList.add("button", "secondary", "no-arrow");
 					secondButton.setAttribute("data-store-trial-link", "custom");
@@ -858,7 +846,7 @@ async function decorate(block) {
 					addOnPriceBox = createPriceElement({
 						prodName: addOnProductInfo.name,
 						saveText,
-						buyLinkSelector: getStoreLinks(buyLink2),
+						buyLinkSelector: buyLink2?.querySelectorAll("a"),
 						billedText: billed2,
 						type,
 						perPrice,
