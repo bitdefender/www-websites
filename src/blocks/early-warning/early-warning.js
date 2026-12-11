@@ -2,23 +2,24 @@ import { load } from '@repobit/dex-system-design/loader';
 import { liftSectionHeader, setImageSources, wrapSectionInDsSection } from '../../scripts/utils/utils.js';
 
 /*
- * The Omni page's "Stop the Attack Before It Does Harm": a rounded dark band
- * in the page column -- the section's header and its points at the start,
- * Omni's Early Warning notice (the design system's bd-early-warning) and its
- * caption at the end. The section's default content (eyebrow, heading) is
- * the header. Authored one row per part, the first cell naming the part:
- *   [point]    [<strong>lead.</strong> text]   the points, two across from md
+ * The Omni page's "Stop the Attack Before It Does Harm", composed from the
+ * design system: a dark bd-showcase band -- the section's header and its
+ * points in the copy column, Omni's Early Warning notice (bd-early-warning)
+ * and its caption in the end column, and Omni's globe (bd-omni-globe
+ * layout="backdrop") behind the whole band in the showcase's `backdrop`.
+ * The design system draws all of it; this block only maps the authored rows.
+ * The section's default content (eyebrow, heading) is the header. Authored
+ * one row per part, the first cell naming the part:
+ *   [point]    [<strong>lead.</strong> text]   the points, one under the other
  *   [notice]   [app name] [day] [:icon:, optional: the Bitdefender app mark]
  *   [title]    [the notice's headline]
  *   [field]    [label] [value]   the first is the one the notice leads with
  *   [caption]  [the line under the notice]
  *   [picture]  [an image]   optional: a still in place of the globe
  *   [motion]   [pause label] [play label]   optional: the globe's button
- * Behind the band turns Omni's globe (the design system's bd-omni-globe,
- * layout="backdrop"), with a pause button; an authored picture replaces it.
- * The band is dark whatever the section's theme; Section Metadata
- * `Theme: dark` is moved from the section onto it, so the page's ground stays
- * round it.
+ * The band is dark whatever the section's theme (bd-showcase
+ * background="dark"); Section Metadata `Theme: dark` is taken off the
+ * section, so the page's ground stays round it.
  */
 
 const text = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
@@ -64,10 +65,26 @@ export default async function decorate(block) {
   const header = await liftSectionHeader(block);
   const section = block.closest('.section');
 
+  const showcase = document.createElement('bd-showcase');
+  showcase.setAttribute('background', 'dark');
+  if (section?.dataset.theme === 'dark') delete section.dataset.theme;
+
+  // the section's header heads the copy column
+  if (header) {
+    const wrapper = header.parentElement;
+    if (header.id) showcase.id = header.id;
+    showcase.append(header);
+    // an empty wrapper would still take a place in the section's rhythm
+    if (wrapper?.matches('.default-content-wrapper') && !wrapper.children.length) wrapper.remove();
+  }
+
+  // the points, one under the other, 16 apart
+  const points = document.createElement('bd-grid');
+  ['cols', 'cols-md', 'cols-lg'].forEach((name) => points.setAttribute(name, '1'));
+  points.setAttribute('gap', 'sm');
+
   const notice = document.createElement('bd-early-warning');
-  const points = document.createElement('div');
-  points.className = 'early-warning-points';
-  let caption = '';
+  notice.slot = 'media';
   let backdrop = null;
   let fields = 0;
   let motion = ['Pause animation', 'Play animation'];
@@ -94,7 +111,7 @@ export default async function decorate(block) {
       if (a) item.append(span('label', a));
       if (b) item.append(document.createTextNode(b));
       notice.append(item);
-    } else if (key === 'caption') caption = a;
+    } else if (key === 'caption' && a) notice.append(span('caption', a));
     else if (key === 'motion') motion = [a || motion[0], b || motion[1]];
     else if (key === 'picture') {
       const img = cells[0]?.querySelector('picture img, img');
@@ -103,58 +120,29 @@ export default async function decorate(block) {
         setImageSources(img, backdrop);
         backdrop.setAttribute('alt', '');
         backdrop.setAttribute('loading', 'lazy');
-        backdrop.className = 'early-warning-backdrop';
       }
     }
   });
 
-  const copy = document.createElement('div');
-  copy.className = 'early-warning-copy';
-  if (header) {
-    const wrapper = header.parentElement;
-    copy.append(header);
-    // an empty wrapper would still take a place in the section's rhythm
-    if (wrapper?.matches('.default-content-wrapper') && !wrapper.children.length) wrapper.remove();
-  }
-  if (points.children.length) copy.append(points);
+  if (points.children.length) showcase.append(points);
+  showcase.append(notice);
 
-  const example = document.createElement('figure');
-  example.className = 'early-warning-example';
-  example.append(notice);
-  if (caption) {
-    const figcaption = document.createElement('figcaption');
-    const line = document.createElement('bd-p');
-    line.setAttribute('appearance', 'small');
-    line.textContent = caption;
-    figcaption.append(line);
-    example.append(figcaption);
+  // behind the band: the authored still, or Omni's globe with its pause button
+  if (!backdrop) {
+    backdrop = document.createElement('bd-omni-globe');
+    backdrop.setAttribute('layout', 'backdrop');
+    backdrop.setAttribute('pause-label', motion[0]);
+    backdrop.setAttribute('play-label', motion[1]);
   }
-
-  const band = document.createElement('div');
-  band.className = 'early-warning-band';
-  band.dataset.theme = 'dark';
-  if (section?.dataset.theme === 'dark') delete section.dataset.theme;
-  if (backdrop) band.append(backdrop);
-  else {
-    const globe = document.createElement('bd-omni-globe');
-    globe.setAttribute('layout', 'backdrop');
-    globe.setAttribute('pause-label', motion[0]);
-    globe.setAttribute('play-label', motion[1]);
-    band.append(globe);
-  }
-  band.append(copy, example);
-
-  const column = document.createElement('div');
-  // the design system's page column (styles.css)
-  column.className = 'ds-page-column';
-  column.append(band);
+  backdrop.slot = 'backdrop';
+  showcase.append(backdrop);
 
   try {
-    await load(column);
+    await load(showcase);
   } catch (err) {
     // eslint-disable-next-line no-console
     console.warn('early-warning: DSN import failed, keeping the authored content', err);
     return;
   }
-  block.replaceChildren(column);
+  block.replaceChildren(showcase);
 }

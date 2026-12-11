@@ -36,10 +36,24 @@ async function decorate(block) {
 	wrapSectionInDsSection(block);
 	const header = await liftSectionHeader(block);
 	const section = block.closest(".section");
+	const showcase = document.createElement("bd-showcase");
+	showcase.setAttribute("background", "dark");
+	if (section?.dataset.theme === "dark") delete section.dataset.theme;
+	if (header) {
+		const wrapper = header.parentElement;
+		if (header.id) showcase.id = header.id;
+		showcase.append(header);
+		if (wrapper?.matches(".default-content-wrapper") && !wrapper.children.length) wrapper.remove();
+	}
+	const points = document.createElement("bd-grid");
+	[
+		"cols",
+		"cols-md",
+		"cols-lg"
+	].forEach((name) => points.setAttribute(name, "1"));
+	points.setAttribute("gap", "sm");
 	const notice = document.createElement("bd-early-warning");
-	const points = document.createElement("div");
-	points.className = "early-warning-points";
-	let caption = "";
+	notice.slot = "media";
 	let backdrop = null;
 	let fields = 0;
 	let motion = ["Pause animation", "Play animation"];
@@ -65,7 +79,7 @@ async function decorate(block) {
 			if (a) item.append(span("label", a));
 			if (b) item.append(document.createTextNode(b));
 			notice.append(item);
-		} else if (key === "caption") caption = a;
+		} else if (key === "caption" && a) notice.append(span("caption", a));
 		else if (key === "motion") motion = [a || motion[0], b || motion[1]];
 		else if (key === "picture") {
 			const img = cells[0]?.querySelector("picture img, img");
@@ -74,51 +88,25 @@ async function decorate(block) {
 				setImageSources(img, backdrop);
 				backdrop.setAttribute("alt", "");
 				backdrop.setAttribute("loading", "lazy");
-				backdrop.className = "early-warning-backdrop";
 			}
 		}
 	});
-	const copy = document.createElement("div");
-	copy.className = "early-warning-copy";
-	if (header) {
-		const wrapper = header.parentElement;
-		copy.append(header);
-		if (wrapper?.matches(".default-content-wrapper") && !wrapper.children.length) wrapper.remove();
+	if (points.children.length) showcase.append(points);
+	showcase.append(notice);
+	if (!backdrop) {
+		backdrop = document.createElement("bd-omni-globe");
+		backdrop.setAttribute("layout", "backdrop");
+		backdrop.setAttribute("pause-label", motion[0]);
+		backdrop.setAttribute("play-label", motion[1]);
 	}
-	if (points.children.length) copy.append(points);
-	const example = document.createElement("figure");
-	example.className = "early-warning-example";
-	example.append(notice);
-	if (caption) {
-		const figcaption = document.createElement("figcaption");
-		const line = document.createElement("bd-p");
-		line.setAttribute("appearance", "small");
-		line.textContent = caption;
-		figcaption.append(line);
-		example.append(figcaption);
-	}
-	const band = document.createElement("div");
-	band.className = "early-warning-band";
-	band.dataset.theme = "dark";
-	if (section?.dataset.theme === "dark") delete section.dataset.theme;
-	if (backdrop) band.append(backdrop);
-	else {
-		const globe = document.createElement("bd-omni-globe");
-		globe.setAttribute("layout", "backdrop");
-		globe.setAttribute("pause-label", motion[0]);
-		globe.setAttribute("play-label", motion[1]);
-		band.append(globe);
-	}
-	band.append(copy, example);
-	const column = document.createElement("div");
-	column.className = "ds-page-column";
-	column.append(band);
+	backdrop.slot = "backdrop";
+	showcase.append(backdrop);
 	try {
-		await load(column);
+		await load(showcase);
 	} catch (err) {
 		console.warn("early-warning: DSN import failed, keeping the authored content", err);
 		return;
 	}
-	block.replaceChildren(column);
+	block.replaceChildren(showcase);
 }
 export { decorate as default };
