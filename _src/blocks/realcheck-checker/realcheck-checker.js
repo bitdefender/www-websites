@@ -571,7 +571,8 @@ async function decorate(block) {
 		stopScroll = autoScroll(result.querySelector(".realcheck-checker__scroller"));
 	};
 	const showFailed = (code, message) => {
-		const reason = texts[`error-${toKey(code || "")}`] || message || texts["failed-text"];
+		const key = `error-${toKey(code || "")}`;
+		const reason = parts["failed-text"] ? parts[key]?.textContent.trim() || texts["failed-text"] : texts[key] || message || texts["failed-text"];
 		failed.querySelector(".realcheck-checker__failed__reason").textContent = reason;
 		show("failed");
 		failed.querySelector("h2").focus({ preventScroll: true });

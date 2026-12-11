@@ -69,6 +69,8 @@ Section metadata: `signature` (`Trusted. Always.`) is shown at the bottom of the
 - Colours: verdict 0 is blue whatever the risk. Otherwise high is red, medium orange, low or
   benign grey; no risk is grey with no risk line.
 - A failed check shows `error <code>` if authored, else the API's message (in English).
+  A translated page, one with its own `failed text`, never shows English: a code without its
+  `error <code>` row shows `failed text`, and so does `no_speech`, whose default is English.
   A refused platform or link goes back to the form with the link error.
 - The video title is shown as text. The thumbnail shows only once it has loaded, since the
   platform's address can expire or refuse our page.
