@@ -1,6 +1,6 @@
-import { liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
-import { openModal } from "../../scripts/scripts.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { openModal } from "../../scripts/scripts.js";
+import { liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/cards-grid/cards-grid.js
 var HEADINGS = "h1, h2, h3, h4, h5, h6";
 var VARIANTS = [

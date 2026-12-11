@@ -1,5 +1,5 @@
-import { Constants } from "../../../constants.js";
 import { GlobalContext } from "../resolver.js";
+import { Constants } from "../../../constants.js";
 // src/scripts/libs/store/resolver/staticGlobalAttributes/globalTextVariable.js
 /**
 * @param {string} hideCondition
@@ -134,8 +134,7 @@ var replaceTextVariables = (text) => {
 	const allTextVariables = [...new Set(text.match(/{.*?}/gi))];
 	for (const textVariable of allTextVariables) {
 		const variableParameters = textVariable.split(/{|}|\|\||;/);
-		const hideCondition = variableParameters.find((variableParameter) => variableParameter.includes("hide="))?.split("=")[1];
-		if (checkHidingCondition(hideCondition)) {
+		if (checkHidingCondition(variableParameters.find((variableParameter) => variableParameter.includes("hide="))?.split("=")[1])) {
 			text = text.replaceAll(textVariable, "");
 			continue;
 		}

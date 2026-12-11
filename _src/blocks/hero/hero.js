@@ -1,5 +1,5 @@
-import { createNanoBlock, createTag, getBrowserName, renderNanoBlocks, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
 import { UserAgent } from "../../vendor/repobit/dex-utils.js";
+import { createNanoBlock, createTag, getBrowserName, renderNanoBlocks, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
 // src/blocks/hero/hero.js
 function detectAndRenderOSContent(osLinkMapping, androidTemplate, iosTemplate, mobileHide, block) {
 	const button = block.querySelector("a.button");

@@ -1,5 +1,5 @@
-import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/four-cards/four-cards.js
 var HEADINGS = "h1, h2, h3, h4, h5, h6";
 var iconName = (el) => [...el?.classList || []].find((cls) => cls.startsWith("icon-"))?.substring(5);

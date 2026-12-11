@@ -127,14 +127,35 @@ function createPriceElement(options, card) {
   }
 
   // Buy button
-  if (buyLinkSelector) {
-    const buyLink = document.createElement('a');
-    buyLink.href = '#';
-    buyLink.className = 'button primary no-arrow';
-    buyLink.setAttribute('data-store-render', '');
-    buyLink.setAttribute('data-store-buy-link', trialDuration || '');
-    buyLink.textContent = buyLinkSelector.innerText;
-    container.appendChild(buyLink);
+  if (buyLinkSelector?.length > 0) {
+    const buyLinksWrapper = document.createElement('div');
+    buyLinksWrapper.className = 'buy-links-wrapper';
+
+    buyLinkSelector.forEach((element) => {
+      const buyLink = document.createElement('a');
+      buyLink.href = '#';
+      buyLink.className = 'button primary no-arrow';
+      buyLink.setAttribute('data-store-render', '');
+
+      const href = element.getAttribute('href') || '';
+      const isTrialLink = href.includes('trial_link');
+
+      if (isTrialLink) {
+        buyLink.classList.add('trial-link', 'secondary');
+      }
+
+      buyLink.setAttribute(
+        'data-store-buy-link',
+        isTrialLink ? trialDuration || '' : '',
+      );
+
+      buyLink.textContent = element.innerText;
+      buyLinksWrapper.appendChild(buyLink);
+
+      element.remove();
+    });
+
+    container.appendChild(buyLinksWrapper);
   }
 
   const wrapper = document.createElement('div');
@@ -1194,7 +1215,7 @@ export default async function decorate(block) {
         const priceBox = createPriceElement({
           prodName: productInfo.name,
           saveText,
-          buyLinkSelector: buyLink?.querySelector('a'),
+          buyLinkSelector: buyLink?.querySelectorAll('a'),
           billedText,
           type,
           perPrice,
@@ -1215,7 +1236,7 @@ export default async function decorate(block) {
           addOnPriceBox = createPriceElement({
             prodName: addOnProductInfo.name,
             saveText,
-            buyLinkSelector: buyLink2?.querySelector('a'),
+            buyLinkSelector: buyLink2?.querySelectorAll('a'),
             billedText: billed2,
             type,
             perPrice,

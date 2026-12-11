@@ -1,6 +1,6 @@
+import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 import { decorateIcons } from "../../scripts/lib-franklin.js";
 import { slotIcon, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
-import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/spotlight-section/spotlight-section.js
 var toImg = (src, alt) => {
 	const img = document.createElement("bd-img");
