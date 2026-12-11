@@ -463,6 +463,7 @@ async function loadFonts() {
 * @param {Element} doc The container element
 */
 async function loadEager(doc) {
+	doc.querySelectorAll("main .bd-edge-price").forEach((line) => line.remove());
 	installBlockHooks({ report: (name, status) => sampleRUM("target-block-hook", {
 		source: name,
 		target: status
@@ -696,7 +697,6 @@ async function loadPage() {
 	const cdpData = await target.cdpData;
 	if (cdpData) AdobeDataLayerService.push(new CdpEvent(cdpData));
 	if (!window.BD.loginAttempted) AdobeDataLayerService.push(new PageLoadedEvent());
-	import("./webmcp.js").then(({ registerBitdefenderWebMcp }) => registerBitdefenderWebMcp()).catch(() => void 0);
 	loadDelayed();
 }
 initMobileDetector("mobile");
