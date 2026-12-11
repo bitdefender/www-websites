@@ -1,6 +1,6 @@
+import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 import { STICKY_NAVIGATION_DATASET_KEY } from "../../scripts/lib-franklin.js";
 import { openModal } from "../../scripts/scripts.js";
-import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/sticky-navigation/sticky-navigation.js
 /** True if href is an anchor on the current page (#id or /same-path#id). */
 function isPageAnchorHref(href) {

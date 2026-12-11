@@ -1,5 +1,5 @@
-import { liftSectionHeader, splitAroundHeading, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { liftSectionHeader, splitAroundHeading, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/bento-cards/bento-cards.js
 var ART_LABELS = {
 	"mesh-globe": (art, labels) => art.setAttribute("badges", labels),

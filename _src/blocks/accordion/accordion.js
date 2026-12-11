@@ -1,5 +1,5 @@
-import { getSectionContent, setSectionGround, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, setSectionGround, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/accordion/accordion.js
 /**
 * The heading of the default content in the block's own section, or null

@@ -1,5 +1,5 @@
-import { liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/barchart/barchart.js
 var DEFAULT_SECONDARY_SCALES = ["0.93", "0.47"];
 var VIEWPORT_ANIMATION_MS = 1e3;

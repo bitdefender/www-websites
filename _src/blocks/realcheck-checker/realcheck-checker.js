@@ -1,5 +1,5 @@
-import { createTag, renderTurnstile } from "../../scripts/utils/utils.js";
 import { UserAgent } from "../../vendor/repobit/dex-utils.js";
+import { createTag, renderTurnstile } from "../../scripts/utils/utils.js";
 // src/blocks/realcheck-checker/realcheck-checker.js
 var ENDPOINT = "/napi/realcheck/v1/analyze";
 var PLATFORMS = [

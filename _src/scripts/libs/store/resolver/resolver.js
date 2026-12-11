@@ -1,8 +1,8 @@
+import { AdobeDataLayerService } from "../../../../vendor/repobit/dex-data-layer.js";
 import { ProductInfo, ProductOption, Store } from "../store.js";
 import { staticAttributes, staticAttributesResolvers } from "./staticAttributes/index.js";
 import { clickAttributeResolvers, clickAttributes } from "./clickAttributes/index.js";
 import { staticGlobalAttributesResolvers } from "./staticGlobalAttributes/index.js";
-import { AdobeDataLayerService } from "../../../../vendor/repobit/dex-data-layer.js";
 // src/scripts/libs/store/resolver/resolver.js
 var GlobalContext = class {
 	/**

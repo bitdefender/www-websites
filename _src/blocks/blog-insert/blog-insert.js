@@ -38,7 +38,6 @@ function applyBlogInsertLogic(blogInsertMetadata, blogInsert) {
 	}
 }
 function decorate(block) {
-	const blogInsertMetadata = block.closest(".section")?.dataset.blogInsertVariation;
-	applyBlogInsertLogic(blogInsertMetadata, block);
+	applyBlogInsertLogic(block.closest(".section")?.dataset.blogInsertVariation, block);
 }
 export { decorate as default };

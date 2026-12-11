@@ -1,6 +1,6 @@
-import { decorateIcons, loadBlocks, readBlockConfig } from "../../scripts/lib-franklin.js";
-import { getSectionContent, setSectionGround, slotIcon, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, setSectionGround, slotIcon, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
+import { decorateIcons, loadBlocks, readBlockConfig } from "../../scripts/lib-franklin.js";
 // src/blocks/tabs/tabs.js
 var SECTION_LEVEL = 2;
 /** One level under `level`, h6 at most. */
