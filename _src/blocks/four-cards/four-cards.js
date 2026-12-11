@@ -22,13 +22,17 @@ var getIcon = (row) => {
 	if (name) {
 		const icon = document.createElement("bd-img");
 		icon.slot = "icon";
+		icon.setAttribute("fit", "contain");
 		icon.setAttribute("src", `/common/icons/${name}.svg`);
 		icon.setAttribute("alt", "");
 		return { icon };
 	}
 	const picture = row.querySelector("picture");
 	const icon = picture && toImg(picture);
-	if (icon) icon.slot = "icon";
+	if (icon) {
+		icon.slot = "icon";
+		icon.setAttribute("fit", "contain");
+	}
 	return {
 		icon,
 		picture
