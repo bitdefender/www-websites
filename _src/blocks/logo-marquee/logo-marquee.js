@@ -1,5 +1,5 @@
-import { getSectionContent, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/logo-marquee/logo-marquee.js
 var ASSET_SCALE = 1.5;
 var GAPS = {

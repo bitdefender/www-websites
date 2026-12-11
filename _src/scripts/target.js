@@ -1,10 +1,10 @@
-import page_default from "./page.js";
-import user_default from "./user.js";
-import { sampleRUM } from "./lib-franklin.js";
-import { Constants } from "./libs/constants.js";
-import { GLOBAL_EVENTS, generatePageLoadStartedName, getMetadata, shouldABTestsBeDisabled } from "./utils/utils.js";
 import Target from "../vendor/repobit/dex-target.js";
 import { PageLoadStartedEvent } from "../vendor/repobit/dex-data-layer.js";
+import user_default from "./user.js";
+import { sampleRUM } from "./lib-franklin.js";
+import page_default from "./page.js";
+import { GLOBAL_EVENTS, generatePageLoadStartedName, getMetadata, shouldABTestsBeDisabled } from "./utils/utils.js";
+import { Constants } from "./libs/constants.js";
 // src/scripts/target.js
 var isPageInDraftsFolder = window.location.pathname.includes("/drafts/");
 var target = new Target({ pageLoadStartedEvent: isPageInDraftsFolder ? void 0 : new PageLoadStartedEvent(page_default, {

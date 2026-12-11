@@ -1,6 +1,6 @@
-import { addScript, createTag, matchHeights, renderNanoBlocks, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
 import { UserAgent, debounce } from "../../vendor/repobit/dex-utils.js";
 import { AdobeDataLayerService, ButtonClickEvent } from "../../vendor/repobit/dex-data-layer.js";
+import { addScript, createTag, matchHeights, renderNanoBlocks, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
 // src/blocks/columns/columns.js
 function getItemsToShow() {
 	return window.innerWidth <= 767 ? 1 : 3;

@@ -1,7 +1,7 @@
-import page_default from "../page.js";
-import { Constants } from "../libs/constants.js";
 import { UserAgent, debounce } from "../../vendor/repobit/dex-utils.js";
 import { AdobeDataLayerService, ButtonClickEvent } from "../../vendor/repobit/dex-data-layer.js";
+import page_default from "../page.js";
+import { Constants } from "../libs/constants.js";
 // src/scripts/utils/utils.js
 var TRACKED_PRODUCTS = [];
 var TRACKED_PRODUCTS_COMPARISON = [];

@@ -1,5 +1,5 @@
-import { fullWidthOnPhone, getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { fullWidthOnPhone, getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/awards-spotlight/awards-spotlight.js
 var ASSET_SCALE = 1.5;
 var LABEL = "Awards and recognition";

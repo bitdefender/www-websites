@@ -1,5 +1,5 @@
-import { getSectionContent, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/review/review.js
 var buildReview = (cell, neutral) => {
 	const paragraphs = [...cell.querySelectorAll("p")].filter((p) => !p.querySelector("[class*=\"icon-\"]") && p.textContent.trim());

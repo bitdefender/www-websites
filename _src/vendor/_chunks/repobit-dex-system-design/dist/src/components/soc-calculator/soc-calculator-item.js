@@ -1,0 +1,27 @@
+import{n as e,t}from"../../_bundled/oxc-project_runtime/helpers/esm/decorate.js";import"../../tokens/tokens.js";import{t as n}from"../shared/prop-vocabulary.js";import"../p/p.js";import{t as r}from"../shared/controller.slot.js";import"../h/h.js";import"../shared/token-scales.js";import{a as i,d as a,t as o,u as s}from"../../../../../lit/index.js";import{n as c}from"../../../../../lit/decorators.js";a(`
+  --bd-soc-cost-soc-analysts: var(--color-red-300); /* no role: a series colour, the same in both themes */
+  --bd-soc-cost-intel-tools: var(--color-brand-400);
+  --bd-soc-cost-soc-tools: var(--color-green-500); /* no role: a series colour, the same in both themes */
+  --bd-soc-cost-intel-analysts: var(--color-yellow-400); /* no role: a series colour, the same in both themes */
+`);var l=s`:host{--bd-soc-cost-soc-analysts:var(--color-red-300);--bd-soc-cost-intel-tools:var(--color-brand-400);--bd-soc-cost-soc-tools:var(--color-green-500);--bd-soc-cost-intel-analysts:var(--color-yellow-400);--bd-soc-cost-color:var(--bd-soc-cost-soc-analysts);font-family:var(--typography-fontFamily-sans);display:block}:host([cost=intel-tools]){--bd-soc-cost-color:var(--bd-soc-cost-intel-tools)}:host([cost=soc-tools]){--bd-soc-cost-color:var(--bd-soc-cost-soc-tools)}:host([cost=intel-analysts]){--bd-soc-cost-color:var(--bd-soc-cost-intel-analysts)}[hidden]{display:none!important}.key{align-items:flex-start;gap:var(--spacing-8);inline-size:100%;padding:var(--spacing-4);margin:calc(-1 * var(--spacing-4));border-radius:var(--shape-radius-sm);color:var(--color-text-primary);font:inherit;font-size:var(--typography-body-small-fontSize);font-weight:var(--typography-body-small-fontWeight);line-height:var(--typography-body-small-lineHeight);letter-spacing:var(--typography-body-small-letterSpacing);text-align:start;cursor:pointer;background:0 0;border:0;display:flex}.key:focus-visible{outline:var(--border-width-2) solid transparent;outline-offset:var(--focus-outline-offset);box-shadow:var(--focus-outline-traditional);border-radius:var(--focus-outline-radius)}.swatch{inline-size:var(--spacing-16);block-size:var(--spacing-16);border-radius:var(--shape-radius-sm);background:var(--bd-soc-cost-color);flex:none}.details{z-index:var(--z-raised);box-sizing:border-box;inline-size:var(--bd-soc-details-size,min(100%, 26rem));padding:var(--spacing-24);border-radius:var(--shape-radius-lg);background:var(--color-surface-brand);color:var(--color-brand-on-fill);box-shadow:var(--shadow-lg);--bd-heading-color:var(--color-brand-on-fill);--bd-paragraph-color:var(--color-brand-on-fill);pointer-events:none;position:absolute;inset-block-start:0;inset-inline-start:0}.title ::slotted(bd-h[slot=title]){--bd-heading-font-size:var(--typography-heading-h5-fontSize);--bd-heading-font-weight:var(--typography-heading-h5-fontWeight);--bd-heading-line-height:var(--typography-heading-h5-lineHeight);--bd-heading-letter-spacing:var(--typography-heading-h5-letterSpacing);--bd-heading-font-family:var(--typography-heading-h5-fontFamily)}.value{margin-block:var(--spacing-8) var(--spacing-12);font-size:var(--typography-heading-h4-fontSize);font-weight:var(--typography-heading-h4-fontWeight);line-height:var(--typography-heading-h4-lineHeight);letter-spacing:var(--typography-heading-h4-letterSpacing);font-variant-numeric:tabular-nums}.description ::slotted(bd-p[slot=description]){--bd-paragraph-font-size:var(--typography-body-small-fontSize);--bd-paragraph-font-weight:var(--typography-body-small-fontWeight);--bd-paragraph-line-height:var(--typography-body-small-lineHeight);--bd-paragraph-letter-spacing:var(--typography-body-small-letterSpacing)}`,u=[`soc-analysts`,`intel-tools`,`soc-tools`,`intel-analysts`],d=class extends o{constructor(...e){super(...e),this.cost=`soc-analysts`,this.value=``,this.active=!1,this._slots=new r(this,{slots:[``,`title`,`description`]}),this._show=()=>this._set(!0),this._hide=()=>this._set(!1)}static{this.styles=[l]}willUpdate(e){e.has(`cost`)&&!n(u,this.cost)&&(this.cost=`soc-analysts`)}_set(e){this.active=e}_onKeyDown(e){e.key===`Escape`&&this.active&&(e.preventDefault(),this._hide())}render(){return i`
+      <button
+        type="button"
+        class="key"
+        aria-expanded=${this.active?`true`:`false`}
+        aria-controls="details"
+        @click=${()=>this._set(!this.active)}
+        @focus=${this._show}
+        @blur=${this._hide}
+        @pointerenter=${this._show}
+        @pointerleave=${this._hide}
+        @keydown=${this._onKeyDown}
+      >
+        <span class="swatch" aria-hidden="true"></span>
+        <span class="words"><slot></slot></span>
+      </button>
+      <div id="details" class="details" ?hidden=${!this.active}>
+        <div class="title" ?hidden=${!this._slots.has(`title`)}><slot name="title"></slot></div>
+        <div class="value">${this.value}</div>
+        <div class="description" ?hidden=${!this._slots.has(`description`)}><slot name="description"></slot></div>
+      </div>
+    `}};t([c({type:String,reflect:!0})],d.prototype,`cost`,void 0),t([c({type:String})],d.prototype,`value`,void 0),t([c({type:Boolean,reflect:!0})],d.prototype,`active`,void 0),d=t([e(`bd-soc-calculator-item`)],d);export{d as BdSocCalculatorItem,u as COSTS};
