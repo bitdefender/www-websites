@@ -8,7 +8,7 @@
     "lint:css": "stylelint \"src/blocks/**/*.css\"",
     "lint:css:fix": "stylelint \"src/blocks/**/*.css\" --fix",
     "lint": "npm run lint:js && npm run lint:css",
-    "build": "rm -rf _src && vite build",
+    "build": "node -e \"require('node:fs').rmSync('_src', { recursive: true, force: true })\" && vite build",
     "watch": "vite build --watch",
     "dev": "npm run build && concurrently --kill-others --names watch,aem -P \"vite build --watch\" \"aem up {@}\"",
     "test": "vitest run",
