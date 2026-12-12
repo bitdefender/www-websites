@@ -55,8 +55,8 @@ var trialMapCache = null;
 *
 * @returns {Promise<Partial<Record<string, Record<string, Record<string, string>>>>>}
 */
-export default async function getTrialLinkMap() {
-  if (trialMapCache) return trialMapCache;
+async function getTrialLinkMap() {
+	if (trialMapCache) return trialMapCache;
 
   const trials = await getTrials();
 
@@ -89,7 +89,7 @@ export default async function getTrialLinkMap() {
 
   let map = buildMap(locale);
 
-  // if there are no results for current locale  we use default locale: COM
+  // if there are no results for current locale we use default locale: COM
   if (!Object.keys(map).length && locale !== 'COM') {
     map = buildMap('COM');
   }
