@@ -67,17 +67,23 @@ export default async function getTrialLinkMap() {
   if (trialMapCache) return trialMapCache;
 
   const trials = await getTrials();
+
   if (!trials?.length) {
     trialMapCache = {};
     return trialMapCache;
   }
 
   const locale = getLocale();
-  const map = trials.reduce((acc, {
-    product, devices, buy_link: buyLink, locale: rowLocale, duration,
+
+  const buildMap = (targetLocale) => trials.reduce((acc, {
+    product,
+    devices,
+    buy_link: buyLink,
+    locale: rowLocale,
+    duration,
   }) => {
     if (!product || !devices || !buyLink) return acc;
-    if (rowLocale?.toUpperCase() !== locale) return acc;
+    if (rowLocale?.toUpperCase() !== targetLocale) return acc;
 
     const variantKey = `${devices}-${SUBSCRIPTION_MONTHS}`;
 
@@ -89,6 +95,14 @@ export default async function getTrialLinkMap() {
     return acc;
   }, {});
 
+  let map = buildMap(locale);
+
+  // if there are no results for current locale we use default locale: COM
+  if (!Object.keys(map).length && locale !== 'COM') {
+    map = buildMap('COM');
+  }
+
   trialMapCache = map;
+
   return map;
 }
