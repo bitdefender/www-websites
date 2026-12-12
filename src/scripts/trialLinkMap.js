@@ -97,7 +97,7 @@ export default async function getTrialLinkMap() {
 
   let map = buildMap(locale);
 
-  // if there are no results for current locale  we use default locale: COM
+  // if there are no results for current locale we use default locale: COM
   if (!Object.keys(map).length && locale !== 'COM') {
     map = buildMap('COM');
   }
