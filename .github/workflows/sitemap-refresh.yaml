@@ -223,7 +223,11 @@ jobs:
           # A fixed branch, force-pushed: if a refresh PR is already open and unmerged,
           # later runs update it in place instead of stacking up new PRs.
           git checkout -B "$SITEMAP_BRANCH"
-          git commit -m 'chore(sitemap): refresh generated sitemaps'
+          # --no-verify: the working tree still holds src/ from the commit this run checked
+          # out, not from main. The pre-commit hook would rebuild _src/ from that stale src/
+          # and stage all of it, reverting whatever merged to main during the run (it undid
+          # the new-prod-boxes fix in 81e43bcb). The sitemaps are already built and staged.
+          git commit --no-verify -m 'chore(sitemap): refresh generated sitemaps'
           git push --force origin "$SITEMAP_BRANCH"
 
           # The Slack subscription filters on this label, so the `opened` event has to carry
