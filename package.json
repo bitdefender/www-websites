@@ -47,13 +47,13 @@
   "dependencies": {
     "@glidejs/glide": "^3.7.1",
     "@repobit/dex-constants": "^2.7.0",
-    "@repobit/dex-data-layer": "^2.5.1",
-    "@repobit/dex-launch": "^3.0.145",
+    "@repobit/dex-data-layer": "^2.5.2",
+    "@repobit/dex-launch": "^3.0.146",
     "@repobit/dex-store": "^2.0.1",
     "@repobit/dex-store-elements": "^3.0.3",
     "@repobit/dex-system-design": "^5.4.0",
-    "@repobit/dex-target": "^2.17.12",
-    "@repobit/dex-utils": "^2.8.0",
+    "@repobit/dex-target": "^2.17.13",
+    "@repobit/dex-utils": "^2.8.1",
     "@tsparticles/all": "^3.9.1",
     "@tsparticles/engine": "^3.8.1"
   },
