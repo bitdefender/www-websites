@@ -55,11 +55,12 @@ describe('tabs-component header', () => {
     expect(header.hasAttribute('full-width')).toBe(true);
   });
 
-  it('puts the picture right of the copy, and left in the compact look with the image-left variant', async () => {
+  it('gives every panel the compact look, the picture right of the copy unless image-left', async () => {
     await render();
-    const plain = document.querySelector('bd-features-tab');
-    expect(plain.hasAttribute('reverse')).toBe(false);
-    expect(plain.hasAttribute('appearance')).toBe(false);
+    document.querySelectorAll('bd-features-tab').forEach((feature) => {
+      expect(feature.hasAttribute('reverse')).toBe(false);
+      expect(feature.getAttribute('appearance')).toBe('compact');
+    });
     await render('', 'image-left');
     document.querySelectorAll('bd-features-tab').forEach((feature) => {
       expect(feature.hasAttribute('reverse')).toBe(true);
@@ -72,5 +73,75 @@ describe('tabs-component header', () => {
     const [accent, plain] = document.querySelectorAll('bd-features-tab bd-button');
     expect(accent.getAttribute('appearance')).toBe('accent');
     expect(plain.getAttribute('appearance')).toBe('tertiary');
+  });
+});
+
+/*
+ * The consumer page's authoring: a title of bare bold words, an icon and a
+ * label in every tab, and panel rows of [copy] [picture] or [picture] [copy],
+ * the copy a heading and a list.
+ */
+const PICTURE = '<picture><img src="/media_1.png" width="750" height="750" alt=""></picture>';
+
+const renderLegacy = async (pictureFirst = false) => {
+  const copy = '<div><h3 id="safe"><strong>Safe data. Safe you.</strong></h3><ul><li>One.</li><li>Two.</li></ul></div>';
+  const media = `<div>${PICTURE}</div>`;
+  document.body.innerHTML = `
+    <main>
+      <div class="section">
+        <div class="tabs-component-wrapper">
+          <div class="tabs-component block">
+            <div><div><strong>Digital Life Protection</strong></div><div></div></div>
+            <div><div></div><div></div></div>
+            <div><div>${PICTURE}<strong>Device Protection</strong></div></div>
+            <div>${pictureFirst ? media + copy : copy + media}</div>
+          </div>
+        </div>
+      </div>
+    </main>`;
+  await decorate(document.querySelector('.tabs-component'));
+};
+
+describe('tabs-component, the legacy authoring', () => {
+  beforeEach(() => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('takes a title row of bare words as the section title', async () => {
+    await renderLegacy();
+    const title = document.querySelector('bd-section-header bd-h[slot="title"]');
+    expect(title.getAttribute('as')).toBe('h2');
+    expect(title.textContent).toBe('Digital Life Protection');
+  });
+
+  it('keeps an icon tab\'s label, which names the tab', async () => {
+    await renderLegacy();
+    const tab = document.querySelector('bd-tab');
+    expect(tab.getAttribute('aria-label')).toBe('Device Protection');
+    expect(tab.querySelector('.tab-label').textContent).toBe('Device Protection');
+    expect(tab.querySelector('picture img').getAttribute('alt')).toBe('');
+  });
+
+  it('reads the copy from the cell beside the picture: its heading and its list', async () => {
+    await renderLegacy();
+    const feature = document.querySelector('bd-features-tab');
+    expect(feature.querySelector('bd-h[slot="title"]').textContent).toBe('Safe data. Safe you.');
+    expect(feature.querySelectorAll('bd-list bd-li')).toHaveLength(2);
+    expect(feature.querySelector('bd-img[slot="media"]')).not.toBeNull();
+  });
+
+  it('keeps the picture on its authored side, in the compact look either way', async () => {
+    await renderLegacy(false);
+    let feature = document.querySelector('bd-features-tab');
+    expect(feature.hasAttribute('reverse')).toBe(false);
+    expect(feature.getAttribute('appearance')).toBe('compact');
+    await renderLegacy(true);
+    feature = document.querySelector('bd-features-tab');
+    expect(feature.hasAttribute('reverse')).toBe(true);
+    expect(feature.getAttribute('appearance')).toBe('compact');
   });
 });
