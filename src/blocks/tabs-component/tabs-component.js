@@ -4,18 +4,16 @@ import { hasFullWidthHeader, wrapSectionInDsSection, setImageSources } from '../
 /*
  * Tabs, each showing a picture beside its copy, on the design system's
  * bd-tab-group with a bd-features-tab in every panel. Authored as rows:
- *   [title]            an eyebrow paragraph (optional) and the heading, or
- *                      just the title's words (bold or not)
+ *   [title]            an eyebrow paragraph (optional) and the heading
  *   [subtitle]         the lead under it
- *   [tab] [tab] ...    one cell per tab: its label, words, a logo picture,
- *                      or an icon picture and its label
+ *   [tab] [tab] ...    one cell per tab: its label, words or a logo picture
  *   [picture] [copy]   one row per tab, in the tabs' order: the panel's
- *   or [copy] [picture] picture, and its heading, paragraphs, lists and links
+ *                      picture, and its heading, paragraphs and links
  * The title and subtitle become a centred bd-section-header over the group;
  * Section Metadata `Header Width: full` lets it take the column's width.
- * Every panel has the design system's `compact` look: a 1024 measure, the
- * picture 40 away at 16:9. Only its side changes: the side the author put it
- * on in the row, or left whatever the row says with the `image-left` variant.
+ * The picture sits right of the copy; the `image-left` variant puts it left,
+ * in the panel's `compact` look (the design system's: a 1024 measure, the
+ * picture 40 away at 16:9).
  * A link is a button: bold the accent (red) one, plain the outline one; each
  * keeps the `button` class other blocks find the tabs' buttons by.
  *
@@ -29,9 +27,7 @@ const buildHeader = (titleRow, subtitleRow, section) => {
   const heading = titleRow?.querySelector('h1, h2, h3, h4, h5, h6');
   const eyebrow = [...(titleRow?.querySelectorAll('p') || [])].find((p) => text(p) && !p.querySelector('picture'));
   const lead = text(subtitleRow) ? subtitleRow : null;
-  // a title row of bare words (no heading, no paragraph) is the title itself
-  const bareTitle = !heading && !eyebrow ? text(titleRow) : '';
-  if (!heading && !eyebrow && !bareTitle && !lead) return null;
+  if (!heading && !eyebrow && !lead) return null;
 
   const header = document.createElement('bd-section-header');
   header.setAttribute('layout', 'centered');
@@ -49,12 +45,6 @@ const buildHeader = (titleRow, subtitleRow, section) => {
     title.textContent = text(heading);
     if (heading.id) header.id = heading.id;
     header.append(title);
-  } else if (bareTitle) {
-    const title = document.createElement('bd-h');
-    title.slot = 'title';
-    title.setAttribute('as', 'h2');
-    title.textContent = bareTitle;
-    header.append(title);
   }
   if (lead) {
     const description = document.createElement('bd-p');
@@ -69,20 +59,7 @@ const buildTab = (cell, index) => {
   const tab = document.createElement('bd-tab');
   tab.setAttribute('panel', `tab-${index + 1}`);
   const picture = cell.querySelector('picture');
-  const label = text(cell);
-  if (picture && label) {
-    // an icon and its label: the label names the tab, so the icon is
-    // decorative; the label shows from lg, where the strip has the room
-    picture.querySelector('img')?.setAttribute('alt', '');
-    tab.setAttribute('aria-label', label);
-    const content = document.createElement('span');
-    content.className = 'tab-content';
-    const words = document.createElement('span');
-    words.className = 'tab-label';
-    words.textContent = label;
-    content.append(picture, words);
-    tab.append(content);
-  } else if (picture) {
+  if (picture) {
     // a logo tab: its picture is its label, named by its alt
     const img = picture.querySelector('img');
     if (img && !img.getAttribute('alt')) img.setAttribute('alt', '');
@@ -117,66 +94,35 @@ const toButton = (a) => {
   return button;
 };
 
-const toList = (list) => {
-  const bdList = document.createElement('bd-list');
-  bdList.setAttribute('type', list.tagName === 'OL' ? 'ordered' : 'unordered');
-  bdList.setAttribute('spacing', 'md');
-  [...list.querySelectorAll(':scope > li')].forEach((li) => {
-    const item = document.createElement('bd-li');
-    const words = document.createElement('bd-p');
-    words.setAttribute('appearance', 'regular');
-    words.append(...li.childNodes);
-    item.append(words);
-    bdList.append(item);
-  });
-  return bdList;
-};
-
-/*
- * A panel row's two cells, whichever way round the author put them: the
- * media cell holds a picture and no words; the copy is the other cell. The
- * picture keeps its side: authored first, it sits left of the copy.
- */
-const splitRow = (row) => {
-  const cells = [...row.children];
-  const media = cells.find((cell) => cell.querySelector('picture') && !text(cell));
-  const copy = cells.find((cell) => cell !== media && text(cell));
-  const mediaFirst = !!media && !!copy && cells.indexOf(media) < cells.indexOf(copy);
-  return { media, copy, mediaFirst };
-};
-
 const buildPanel = (row, index, imageLeft) => {
   const panel = document.createElement('bd-tab-panel');
   panel.setAttribute('name', `tab-${index + 1}`);
   const feature = document.createElement('bd-features-tab');
-  const { media, copy, mediaFirst } = splitRow(row);
-  // one look for every panel, whichever side its picture is on
-  feature.setAttribute('appearance', 'compact');
-  if (imageLeft || mediaFirst) feature.setAttribute('reverse', '');
+  if (imageLeft) {
+    feature.setAttribute('reverse', '');
+    feature.setAttribute('appearance', 'compact');
+  }
 
-  const img = media?.querySelector('picture img');
+  const img = row.querySelector('picture img');
   if (img) feature.append(toImg(img));
 
-  // the copy in its authored order: the first heading is the title, then
-  // paragraphs and lists; links are the actions, after the copy
-  let title = null;
-  [...(copy?.children || [])].forEach((el) => {
-    if (/^H[1-6]$/.test(el.tagName)) {
-      if (title) return;
-      title = document.createElement('bd-h');
-      title.slot = 'title';
-      title.setAttribute('as', el.tagName.toLowerCase());
-      title.textContent = text(el);
-      feature.append(title);
-    } else if (el.tagName === 'UL' || el.tagName === 'OL') {
-      feature.append(toList(el));
-    } else if (el.tagName === 'P' && text(el) && !el.querySelector('a, picture')) {
+  const copy = row.children[1] || row.children[0];
+  const heading = copy?.querySelector('h1, h2, h3, h4, h5, h6');
+  if (heading) {
+    const title = document.createElement('bd-h');
+    title.slot = 'title';
+    title.setAttribute('as', heading.tagName.toLowerCase());
+    title.textContent = text(heading);
+    feature.append(title);
+  }
+  [...(copy?.querySelectorAll('p') || [])]
+    .filter((p) => text(p) && !p.querySelector('a, picture'))
+    .forEach((p) => {
       const paragraph = document.createElement('bd-p');
       paragraph.setAttribute('appearance', 'regular');
-      paragraph.append(...el.childNodes);
+      paragraph.append(...p.childNodes);
       feature.append(paragraph);
-    }
-  });
+    });
   copy?.querySelectorAll('a').forEach((a) => feature.append(toButton(a)));
 
   panel.append(feature);
