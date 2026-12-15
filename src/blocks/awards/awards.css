@@ -11,6 +11,11 @@
   align-items: center;
 }
 
+/* bd-awards takes the wrapper's whole width, not the width of its content */
+.awards-wrapper:has(> .block > bd-awards) {
+  align-items: stretch;
+}
+
 /* the page column (at :root); a wide section's rule already sets its panels on it */
 .awards-container:not(.wide) > .awards-wrapper {
   max-width: var(--page-column-max);
