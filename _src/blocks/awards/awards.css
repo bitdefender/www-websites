@@ -11,7 +11,12 @@
   align-items: center;
 }
 
-/* bd-awards takes the wrapper's whole width, not the width of its content */
+/* bd-section and bd-awards take the whole width, not the width of their content */
+.awards-container > bd-section {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
 .awards-wrapper:has(> .block > bd-awards) {
   align-items: stretch;
 }
