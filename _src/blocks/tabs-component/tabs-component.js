@@ -6,7 +6,8 @@ var buildHeader = (titleRow, subtitleRow, section) => {
 	const heading = titleRow?.querySelector("h1, h2, h3, h4, h5, h6");
 	const eyebrow = [...titleRow?.querySelectorAll("p") || []].find((p) => text(p) && !p.querySelector("picture"));
 	const lead = text(subtitleRow) ? subtitleRow : null;
-	if (!heading && !eyebrow && !lead) return null;
+	const bareTitle = !heading && !eyebrow ? text(titleRow) : "";
+	if (!heading && !eyebrow && !bareTitle && !lead) return null;
 	const header = document.createElement("bd-section-header");
 	header.setAttribute("layout", "centered");
 	if (hasFullWidthHeader(section)) header.setAttribute("full-width", "");
@@ -23,6 +24,12 @@ var buildHeader = (titleRow, subtitleRow, section) => {
 		title.textContent = text(heading);
 		if (heading.id) header.id = heading.id;
 		header.append(title);
+	} else if (bareTitle) {
+		const title = document.createElement("bd-h");
+		title.slot = "title";
+		title.setAttribute("as", "h2");
+		title.textContent = bareTitle;
+		header.append(title);
 	}
 	if (lead) {
 		const description = document.createElement("bd-p");
@@ -36,7 +43,18 @@ var buildTab = (cell, index) => {
 	const tab = document.createElement("bd-tab");
 	tab.setAttribute("panel", `tab-${index + 1}`);
 	const picture = cell.querySelector("picture");
-	if (picture) {
+	const label = text(cell);
+	if (picture && label) {
+		picture.querySelector("img")?.setAttribute("alt", "");
+		tab.setAttribute("aria-label", label);
+		const content = document.createElement("span");
+		content.className = "tab-content";
+		const words = document.createElement("span");
+		words.className = "tab-label";
+		words.textContent = label;
+		content.append(picture, words);
+		tab.append(content);
+	} else if (picture) {
 		const img = picture.querySelector("img");
 		if (img && !img.getAttribute("alt")) img.setAttribute("alt", "");
 		tab.append(picture);
@@ -64,30 +82,55 @@ var toButton = (a) => {
 	button.textContent = text(a);
 	return button;
 };
+var toList = (list) => {
+	const bdList = document.createElement("bd-list");
+	bdList.setAttribute("type", list.tagName === "OL" ? "ordered" : "unordered");
+	bdList.setAttribute("spacing", "md");
+	[...list.querySelectorAll(":scope > li")].forEach((li) => {
+		const item = document.createElement("bd-li");
+		const words = document.createElement("bd-p");
+		words.setAttribute("appearance", "regular");
+		words.append(...li.childNodes);
+		item.append(words);
+		bdList.append(item);
+	});
+	return bdList;
+};
+var splitRow = (row) => {
+	const cells = [...row.children];
+	const media = cells.find((cell) => cell.querySelector("picture") && !text(cell));
+	const copy = cells.find((cell) => cell !== media && text(cell));
+	return {
+		media,
+		copy,
+		mediaFirst: !!media && !!copy && cells.indexOf(media) < cells.indexOf(copy)
+	};
+};
 var buildPanel = (row, index, imageLeft) => {
 	const panel = document.createElement("bd-tab-panel");
 	panel.setAttribute("name", `tab-${index + 1}`);
 	const feature = document.createElement("bd-features-tab");
-	if (imageLeft) {
-		feature.setAttribute("reverse", "");
-		feature.setAttribute("appearance", "compact");
-	}
-	const img = row.querySelector("picture img");
+	const { media, copy, mediaFirst } = splitRow(row);
+	feature.setAttribute("appearance", "compact");
+	if (imageLeft || mediaFirst) feature.setAttribute("reverse", "");
+	const img = media?.querySelector("picture img");
 	if (img) feature.append(toImg(img));
-	const copy = row.children[1] || row.children[0];
-	const heading = copy?.querySelector("h1, h2, h3, h4, h5, h6");
-	if (heading) {
-		const title = document.createElement("bd-h");
-		title.slot = "title";
-		title.setAttribute("as", heading.tagName.toLowerCase());
-		title.textContent = text(heading);
-		feature.append(title);
-	}
-	[...copy?.querySelectorAll("p") || []].filter((p) => text(p) && !p.querySelector("a, picture")).forEach((p) => {
-		const paragraph = document.createElement("bd-p");
-		paragraph.setAttribute("appearance", "regular");
-		paragraph.append(...p.childNodes);
-		feature.append(paragraph);
+	let title = null;
+	[...copy?.children || []].forEach((el) => {
+		if (/^H[1-6]$/.test(el.tagName)) {
+			if (title) return;
+			title = document.createElement("bd-h");
+			title.slot = "title";
+			title.setAttribute("as", el.tagName.toLowerCase());
+			title.textContent = text(el);
+			feature.append(title);
+		} else if (el.tagName === "UL" || el.tagName === "OL") feature.append(toList(el));
+		else if (el.tagName === "P" && text(el) && !el.querySelector("a, picture")) {
+			const paragraph = document.createElement("bd-p");
+			paragraph.setAttribute("appearance", "regular");
+			paragraph.append(...el.childNodes);
+			feature.append(paragraph);
+		}
 	});
 	copy?.querySelectorAll("a").forEach((a) => feature.append(toButton(a)));
 	panel.append(feature);

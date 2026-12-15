@@ -14,3 +14,21 @@
   height: var(--spacing-24);
   width: auto;
 }
+
+/* an icon tab: the icon, and its label beside it from lg, where the strip
+   has the room; below lg the label names the tab (aria-label) unseen */
+.tabs-component bd-tab .tab-content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.tabs-component bd-tab .tab-label {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .tabs-component bd-tab .tab-label {
+    display: inline;
+  }
+}
