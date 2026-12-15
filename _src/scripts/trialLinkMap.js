@@ -63,9 +63,9 @@ async function getTrialLinkMap() {
 		return trialMapCache;
 	}
 	const locale = getLocale();
-	const map = trials.reduce((acc, { product, devices, buy_link: buyLink, locale: rowLocale, duration }) => {
+	const buildMap = (targetLocale) => trials.reduce((acc, { product, devices, buy_link: buyLink, locale: rowLocale, duration }) => {
 		if (!product || !devices || !buyLink) return acc;
-		if (rowLocale?.toUpperCase() !== locale) return acc;
+		if (rowLocale?.toUpperCase() !== targetLocale) return acc;
 		const variantKey = `${devices}-${SUBSCRIPTION_MONTHS}`;
 		acc[product] ??= {};
 		acc[product][DEFAULT_CAMPAIGN] ??= {};
@@ -73,6 +73,8 @@ async function getTrialLinkMap() {
 		acc[product][DEFAULT_CAMPAIGN][variantKey][duration] ??= buyLink;
 		return acc;
 	}, {});
+	let map = buildMap(locale);
+	if (!Object.keys(map).length && locale !== "COM") map = buildMap("COM");
 	trialMapCache = map;
 	return map;
 }
