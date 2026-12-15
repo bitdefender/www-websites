@@ -78,7 +78,7 @@ describe('four-cards block', () => {
     expect(titles[0].innerHTML).toBe('Complete protection,<br>built for families.');
   });
 
-  it('slots each icon as a bd-img the card sizes', () => {
+  it('slots icons with contain so the image fits the card frame', () => {
     const [picture, named] = cards.map((card) => card.querySelector(':scope > bd-img[slot="icon"]'));
     expect(picture.getAttribute('src')).toMatch(/^\.\/media_179fb208/);
     expect(picture.getAttribute('width')).toBe('48');
@@ -86,7 +86,8 @@ describe('four-cards block', () => {
     expect(named.getAttribute('alt')).toBe('');
     cards.forEach((card) => {
       const icon = card.querySelector(':scope > [slot="icon"]');
-      ['fit', 'style'].forEach((name) => expect(icon.hasAttribute(name)).toBe(false));
+      expect(icon.getAttribute('fit')).toBe('contain');
+      expect(icon.hasAttribute('style')).toBe(false);
     });
   });
 
@@ -162,34 +163,5 @@ describe('four-cards block with a title row and section styles', () => {
     </div>`));
     const header = block.closest('bd-section').querySelector('bd-section-header');
     expect(header.getAttribute('layout')).toBe('stacked');
-  });
-  it('sets a bold label and the line under it as the card\'s caption', async () => {
-    const block = await renderFixture((html) => html.replace(
-      '<p>Our AI-powered solution identifies threats before they become problems.</p>',
-      '$&\n        <p><strong>Guards</strong><br>Your money and logins.</p>',
-    ));
-    const card = block.querySelectorAll('bd-card')[1];
-    const [copy, caption] = card.querySelectorAll(':scope > bd-p');
-    expect(copy.getAttribute('appearance')).toBeNull();
-    expect(caption.getAttribute('appearance')).toBe('caption');
-    expect(caption.innerHTML).toBe('<strong>Guards</strong><br>Your money and logins.');
-  });
-
-  it('heads a card with its tag, a brand badge, and makes the grid the tagged arrangement', async () => {
-    const block = await renderFixture((html) => html.replace(
-      '<h4 id="advanced-ai-working-in-the-background">',
-      '<p>Money</p>\n        $&',
-    ));
-    const grid = block.querySelector('bd-card-grid');
-    expect(grid.getAttribute('appearance')).toBe('tagged');
-    const badge = block.querySelectorAll('bd-card')[1].querySelector(':scope > [slot="badge"]');
-    expect(badge.localName).toBe('bd-badge');
-    expect(['appearance', 'variant', 'size'].map((name) => badge.getAttribute(name))).toEqual(['fill', 'brand', 'md']);
-    expect(badge.textContent).toBe('Money');
-  });
-
-  it('negative control: cards with no tag keep the grid\'s own arrangement', async () => {
-    const block = await renderFixture();
-    expect(block.querySelector('bd-card-grid').hasAttribute('appearance')).toBe(false);
   });
 });

@@ -1,1 +1,10 @@
-/* Announcement Banner Styles */
+.spotlight-section {
+  display: block;
+}
+
+/* The corner image lives in bd-img's shadow root, out of reach for regular
+   selectors; direction inherits through the shadow boundary and flushes the
+   block-level image against the end corner instead of leaving a gap. */
+.spotlight-section bd-img[slot='corner-end'] {
+  direction: rtl;
+}

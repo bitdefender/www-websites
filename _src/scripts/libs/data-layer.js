@@ -1,9 +1,9 @@
-import page_default from "../page.js";
 import user_default from "../user.js";
+import page_default from "../page.js";
+import { AdobeDataLayerService, ButtonClickEvent, PageErrorEvent, PageLoadStartedEvent, ProductLoadedEvent, UserDetectedEvent } from "../../vendor/repobit/dex-data-layer.js";
+import "../../vendor/repobit/dex-utils.js";
 import { generatePageLoadStartedName, getExperimentDetails, getProductFinding } from "../utils/utils.js";
 import { getTargetExperimentDetails } from "../target.js";
-import "../../vendor/repobit/dex-utils.js";
-import { AdobeDataLayerService, ButtonClickEvent, PageErrorEvent, PageLoadStartedEvent, ProductLoadedEvent, UserDetectedEvent } from "../../vendor/repobit/dex-data-layer.js";
 // src/scripts/libs/data-layer.js
 var FranklinProductsLoadedEvent = class extends ProductLoadedEvent {
 	getOptionInfo(option) {
@@ -85,6 +85,7 @@ var getFreeProductsEvents = () => {
 * and send data to CDP
 */
 var resolvePageLoadStartedEvent = async () => {
+	const botManagement = user_default.botManagement;
 	AdobeDataLayerService.push(new PageLoadStartedEvent(page_default, {
 		experimentDetails: await getTargetExperimentDetails() ?? getExperimentDetails(),
 		geoRegion: await user_default.country,
@@ -93,7 +94,7 @@ var resolvePageLoadStartedEvent = async () => {
 	}, {
 		internalPromotionID: page_default.getParamValue("icid") || "",
 		trackingID: page_default.getParamValue("cid") || ""
-	}));
+	}, await botManagement));
 };
 /**
 * push the userDetectedEvent to the Data Layer

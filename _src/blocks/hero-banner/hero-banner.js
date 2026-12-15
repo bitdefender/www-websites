@@ -1,9 +1,9 @@
-import page_default from "../../scripts/page.js";
-import { createTag, fullWidthOnPhone, generatePageLoadStartedName, wrapChildrenWithStoreContext, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
-import { openModal } from "../../scripts/scripts.js";
 import { UserAgent } from "../../vendor/repobit/dex-utils.js";
 import { AdobeDataLayerService, ButtonClickEvent } from "../../vendor/repobit/dex-data-layer.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import page_default from "../../scripts/page.js";
+import { createTag, fullWidthOnPhone, generatePageLoadStartedName, wrapChildrenWithStoreContext, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
+import { openModal } from "../../scripts/scripts.js";
 // src/blocks/hero-banner/hero-banner.js
 var DROPDOWN_MARKER = /^\{\s*dropdown\s*\}$/i;
 var whenRendered = (atom) => customElements.whenDefined(atom.localName).then(() => atom.updateComplete);

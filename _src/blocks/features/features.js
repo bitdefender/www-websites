@@ -1,6 +1,6 @@
+import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 import { decorateIcons } from "../../scripts/lib-franklin.js";
 import { slotIcon, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
-import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/features/features.js
 /** One level under `level`, h6 at most. */
 var below = (level) => Math.min(level + 1, 6);

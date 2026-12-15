@@ -1,5 +1,5 @@
-import { hasFullWidthHeader, setImageSources, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { hasFullWidthHeader, setImageSources, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/tabs-component/tabs-component.js
 var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
 var buildHeader = (titleRow, subtitleRow, section) => {

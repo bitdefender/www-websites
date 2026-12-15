@@ -1,5 +1,5 @@
-import { getSectionContent, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/sensor-layer/sensor-layer.js
 var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
 /** The site icon an authored :icon: names, in the given slot. */

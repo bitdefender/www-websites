@@ -1,10 +1,10 @@
-import{a as e,t}from"../../../../../lit/index.js";import{n,t as r}from"../../_bundled/oxc-project_runtime/helpers/esm/decorate.js";import"../../tokens/tokens.js";import{t as i}from"../shared/controller.slot.js";import{t as a}from"../shared/ensemble.css.js";import"../p/p.js";import"../h/h.js";import"../button/button.js";import{t as o}from"./package-catalog-item.js";var s=class extends t{constructor(...e){super(...e),this._slots=new i(this,{slots:[`title`,`description`,`actions`,``]})}static{this.styles=[a,o]}render(){let t=e=>this._slots.has(e);return e`
+import{n as e,t}from"../../_bundled/oxc-project_runtime/helpers/esm/decorate.js";import"../../tokens/tokens.js";import"../p/p.js";import{t as n}from"../shared/controller.slot.js";import"../h/h.js";import{t as r}from"../shared/ensemble.css.js";import"../button/button.js";import{n as i}from"./package-catalog-item.js";import{a,t as o}from"../../../../../lit/index.js";var s=class extends o{constructor(...e){super(...e),this._slots=new n(this,{slots:[`title`,`description`,`actions`,``]})}static{this.styles=[r,i]}render(){let e=e=>this._slots.has(e);return a`
       <div class="bd-ensemble root">
-        <div class="header" ?hidden=${!t(`title`)&&!t(`description`)&&!t(`actions`)}>
-          <div class="title" ?hidden=${!t(`title`)}><slot name="title"></slot></div>
-          <div class="description" ?hidden=${!t(`description`)}><slot name="description"></slot></div>
-          <div class="actions" ?hidden=${!t(`actions`)}><slot name="actions"></slot></div>
+        <div class="header" ?hidden=${!e(`title`)&&!e(`description`)&&!e(`actions`)}>
+          <div class="title" ?hidden=${!e(`title`)}><slot name="title"></slot></div>
+          <div class="description" ?hidden=${!e(`description`)}><slot name="description"></slot></div>
+          <div class="actions" ?hidden=${!e(`actions`)}><slot name="actions"></slot></div>
         </div>
-        <div class="items" ?hidden=${!t(``)}><slot></slot></div>
+        <div class="items" ?hidden=${!e(``)}><slot></slot></div>
       </div>
-    `}};s=r([n(`bd-package-catalog`)],s);export{s as BdPackageCatalog};
+    `}};s=t([e(`bd-package-catalog`)],s);export{s as BdPackageCatalog};

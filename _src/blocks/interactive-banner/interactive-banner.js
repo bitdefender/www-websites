@@ -451,8 +451,7 @@ async function initDotCloud(block, canvasId, isMobile, mobileBreakpoints, deskto
 		});
 		canvas.addEventListener("touchstart", (e) => {
 			e.preventDefault();
-			const touch = e.touches[0];
-			const p = canvasPos(touch);
+			const p = canvasPos(e.touches[0]);
 			state.mouse.x = p.x;
 			state.mouse.y = p.y;
 			state.mouse.down = true;
@@ -460,8 +459,7 @@ async function initDotCloud(block, canvasId, isMobile, mobileBreakpoints, deskto
 		}, { passive: false });
 		canvas.addEventListener("touchmove", (e) => {
 			e.preventDefault();
-			const touch = e.touches[0];
-			const p = canvasPos(touch);
+			const p = canvasPos(e.touches[0]);
 			state.mouse.x = p.x;
 			state.mouse.y = p.y;
 			state.mouse.inside = true;

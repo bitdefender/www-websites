@@ -1,5 +1,5 @@
-import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/stat-cards/stat-cards.js
 var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
 /** A tile's words: a span in one of bd-stat's slots, keeping the authored bold. */

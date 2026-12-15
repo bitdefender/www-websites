@@ -1,6 +1,6 @@
+import { debounce } from "../../vendor/repobit/dex-utils.js";
 import { decorateIcons } from "../../scripts/lib-franklin.js";
 import { matchHeights } from "../../scripts/utils/utils.js";
-import { debounce } from "../../vendor/repobit/dex-utils.js";
 // src/blocks/trusted-teaser-impact/trusted-teaser-impact.js
 async function decorate(block) {
 	const [titleEl, ...boxes] = [...block.children];

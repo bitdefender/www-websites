@@ -1,6 +1,6 @@
-import { matchHeights, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
-import { getLanguageCountryFromPath } from "../../scripts/scripts.js";
 import { UserAgent, debounce } from "../../vendor/repobit/dex-utils.js";
+import { getLanguageCountryFromPath } from "../../scripts/scripts.js";
+import { matchHeights, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
 // src/blocks/webview-table/webview-table.js
 var COLUMNS_COUNT = 0;
 var REALCHECK_PRICES_URL = "/common/realcheck-prices.json";

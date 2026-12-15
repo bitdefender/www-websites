@@ -1,5 +1,5 @@
-import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/review/review.js
 var isBoldOnly = (p) => {
 	const bold = [...p.querySelectorAll("strong, b")].map((b) => b.textContent).join("").trim();

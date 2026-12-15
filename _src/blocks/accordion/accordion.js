@@ -1,5 +1,5 @@
-import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, liftSectionHeader, setSectionGround, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/accordion/accordion.js
 /**
 * The heading of the default content in the block's own section, or null
@@ -183,6 +183,8 @@ async function decorate(block) {
 	if (accordion.getAttribute("appearance") === "terms" && holdsOnlyTheBand) {
 		bdSection.setAttribute("without-padding-top", "");
 		bdSection.setAttribute("without-padding-bottom", "");
+		const ground = accordion.getAttribute("background") || "container";
+		if (ground !== "none") setSectionGround(bdSection.closest(".section"), ground);
 	}
 	await load(accordion);
 	block.replaceChildren(accordion);

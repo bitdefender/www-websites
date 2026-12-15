@@ -1,6 +1,6 @@
+import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 import { liftSectionHeader, setImageSources, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { openModal, openVideoModal } from "../../scripts/scripts.js";
-import { load } from "../../vendor/repobit/dex-system-design/loader.js";
 // src/blocks/story/story.js
 var YOUTUBE = /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i;
 var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";

@@ -1,6 +1,6 @@
-import { decorateIcons } from "../../scripts/lib-franklin.js";
-import { debounce } from "../../vendor/repobit/dex-utils.js";
 import Glide from "../../vendor/glidejs/glide.js";
+import { debounce } from "../../vendor/repobit/dex-utils.js";
+import { decorateIcons } from "../../scripts/lib-franklin.js";
 // src/blocks/box-carousel/box-carousel.js
 async function decorate(block) {
 	const [titleEl, ...slides] = [...block.children];

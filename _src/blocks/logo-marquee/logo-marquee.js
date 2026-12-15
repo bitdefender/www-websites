@@ -1,5 +1,5 @@
-import { getSectionContent, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/logo-marquee/logo-marquee.js
 var ASSET_SCALE = 1.5;
 var GAPS = {
@@ -7,7 +7,7 @@ var GAPS = {
 	awards: "24"
 };
 var AWARD_BOX = 80;
-var sizeLogo = (picture, box = Infinity) => {
+var sizeLogo = (picture, box = 1e400) => {
 	const img = picture.querySelector("img");
 	if (!img) return null;
 	const width = Number(img.getAttribute("width"));
@@ -58,7 +58,7 @@ async function decorate(block) {
 		const pictures = [...cell.querySelectorAll("picture")];
 		if (pictures.length) {
 			pictures.forEach((picture) => {
-				const logo = sizeLogo(picture, awards ? AWARD_BOX : Infinity);
+				const logo = sizeLogo(picture, awards ? AWARD_BOX : 1e400);
 				if (logo) items.push(logo);
 			});
 			return;

@@ -1,5 +1,5 @@
-import { wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/attack-pattern/attack-pattern.js
 var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
 var span = (slot, value) => {
