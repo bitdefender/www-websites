@@ -47,8 +47,8 @@
   "dependencies": {
     "@glidejs/glide": "^3.7.1",
     "@repobit/dex-constants": "^2.7.0",
-    "@repobit/dex-data-layer": "^2.5.1",
-    "@repobit/dex-launch": "^3.0.145",
+    "@repobit/dex-data-layer": "^2.5.2",
+    "@repobit/dex-launch": "^3.0.146",
     "@repobit/dex-store": "^2.0.1",
     "@repobit/dex-store-elements": "^3.0.3",
     "@repobit/dex-system-design": "^5.8.1",

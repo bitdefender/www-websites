@@ -1,6 +1,6 @@
 name: Sitemap refresh
 
-# Regenerating the sitemaps takes ~3 hours, because create.js probes every hreflang
+# Regenerating the sitemaps takes 12-15 minutes, because create.js probes every hreflang
 # alternate with a deliberate 1-3s delay. So the cheap question is asked first: the
 # detect job fingerprints every locale's query-index.json in about a second, and the
 # expensive generate job only runs when something create.js actually reads has changed.
@@ -66,7 +66,7 @@ jobs:
         run: npm ci
 
       # index-state.json only advances on main when a refresh PR is merged. While one is
-      # open, main's baseline is stale, so comparing against it would start another 3-hour
+      # open, main's baseline is stale, so comparing against it would start another
       # regeneration every hour. Compare against the open PR's fingerprints instead: the
       # PR is then regenerated only when something changed since its last update.
       - name: Use the open refresh PR as the baseline
@@ -141,8 +141,8 @@ jobs:
     needs: detect
     if: needs.detect.outputs.changed == 'true' || github.event.inputs.force == 'true'
     runs-on: ubuntu-latest
-    # create.js is ~3h; the GitHub-hosted ceiling is 6h. Leave headroom, but fail rather
-    # than hang if the upstream probes start timing out.
+    # create.js takes 12-15 minutes; the GitHub-hosted ceiling is 6h. The timeout only
+    # stops a run that hangs, e.g. if the upstream probes start timing out.
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v6
@@ -223,13 +223,17 @@ jobs:
           # A fixed branch, force-pushed: if a refresh PR is already open and unmerged,
           # later runs update it in place instead of stacking up new PRs.
           git checkout -B "$SITEMAP_BRANCH"
-          git commit -m 'chore(sitemap): refresh generated sitemaps'
+          # --no-verify: the working tree still holds src/ from the commit this run checked
+          # out, not from main. The pre-commit hook would rebuild _src/ from that stale src/
+          # and stage all of it, reverting whatever merged to main during the run (it undid
+          # the new-prod-boxes fix in 81e43bcb). The sitemaps are already built and staged.
+          git commit --no-verify -m 'chore(sitemap): refresh generated sitemaps'
           git push --force origin "$SITEMAP_BRANCH"
 
           # The Slack subscription filters on this label, so the `opened` event has to carry
           # it already - a label added after the fact does not match the filter. Creating the
           # label is idempotent, and failing to create it only costs a notification, so it
-          # must never take down a three-hour run.
+          # must never take down a whole regeneration.
           label_args=()
           gh label create "$SITEMAP_LABEL" \
             --description 'Automated sitemap refresh' \

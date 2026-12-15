@@ -78,7 +78,7 @@ describe('four-cards block', () => {
     expect(titles[0].innerHTML).toBe('Complete protection,<br>built for families.');
   });
 
-  it('slots each icon as a bd-img the card sizes', () => {
+  it('slots icons with contain so the image fits the card frame', () => {
     const [picture, named] = cards.map((card) => card.querySelector(':scope > bd-img[slot="icon"]'));
     expect(picture.getAttribute('src')).toMatch(/^\.\/media_179fb208/);
     expect(picture.getAttribute('width')).toBe('48');
@@ -86,7 +86,8 @@ describe('four-cards block', () => {
     expect(named.getAttribute('alt')).toBe('');
     cards.forEach((card) => {
       const icon = card.querySelector(':scope > [slot="icon"]');
-      ['fit', 'style'].forEach((name) => expect(icon.hasAttribute(name)).toBe(false));
+      expect(icon.getAttribute('fit')).toBe('contain');
+      expect(icon.hasAttribute('style')).toBe(false);
     });
   });
 

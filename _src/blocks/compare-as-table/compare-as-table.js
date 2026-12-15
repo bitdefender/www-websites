@@ -40,9 +40,56 @@ async function updateProductPrice(prodName, saveText = null, buyLinkSelector = n
     </div>`;
 	return priceElement;
 }
+function splitStackedTables(block) {
+	[...block.children].forEach((column) => {
+		let anchor = column;
+		[...column.querySelectorAll("table")].slice(1).forEach((table) => {
+			const newColumn = document.createElement("div");
+			const cell = document.createElement("div");
+			cell.append(table);
+			newColumn.append(cell);
+			anchor.after(newColumn);
+			anchor = newColumn;
+		});
+	});
+}
+function addCarouselArrows(block) {
+	const wrapper = block.parentElement;
+	if (!wrapper || wrapper.querySelector(".compare-arrow")) return;
+	const step = (direction) => {
+		const column = block.firstElementChild;
+		const gap = parseFloat(getComputedStyle(block).columnGap) || 0;
+		block.scrollBy({
+			left: direction * ((column?.offsetWidth ?? 0) + gap),
+			behavior: "smooth"
+		});
+	};
+	[[
+		"left",
+		-1,
+		"Previous product"
+	], [
+		"right",
+		1,
+		"Next product"
+	]].forEach(([side, direction, label]) => {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = `compare-arrow ${side}`;
+		button.setAttribute("aria-label", label);
+		button.addEventListener("click", () => step(direction));
+		wrapper.append(button);
+	});
+}
 async function decorate(block) {
-	const { products, savetext, activeColumn, trialDuration } = block.closest(".section")?.dataset ?? {};
+	const section = block.closest(".section");
+	const { products, savetext, activeColumn, trialDuration } = section?.dataset ?? {};
 	if (!products) return;
+	const isV2 = section.classList.contains("compare-as-table-container-v2");
+	if (isV2) {
+		splitStackedTables(block);
+		addCarouselArrows(block);
+	}
 	const tables = [...block.querySelectorAll("table")];
 	const children = [...block.children];
 	if (Number(activeColumn) >= 0) children[activeColumn - 1]?.classList.add("active-column");
@@ -50,6 +97,8 @@ async function decorate(block) {
 	const trialDurations = trialDuration?.split(",")?.map((t) => t.trim()) || [];
 	const tasks = tables.map(async (table, key) => {
 		const rows = table.querySelectorAll("tr");
+		const allfeats = rows[rows.length - 1];
+		if (allfeats) allfeats.innerHTML = allfeats.innerHTML.replace(/\[yes\]/g, "<span class=\"yes-check\"></span>").replace(/\[no\]/g, "<span class=\"no-check\"></span>");
 		const billed = rows[2] ?? null;
 		const priceRow = rows[3];
 		if (!priceRow) return;
@@ -70,10 +119,11 @@ async function decorate(block) {
 		tableBuyLink?.setAttribute("data-store-render", "");
 		priceRow.innerHTML = (await updateProductPrice(name, savetext, priceRow, billed, null, null, "", key, trialDurations[key]))?.innerHTML ?? priceRow.innerHTML;
 		if (billed?.innerText) billed.innerText = "";
-		const allfeats = rows[rows.length - 1];
-		if (allfeats) allfeats.innerHTML = allfeats.innerHTML.replace(/\[yes\]/g, "<span class=\"yes-check\"></span>").replace(/\[no\]/g, "<span class=\"no-check\"></span>");
 	});
 	await Promise.all(tasks);
+	if (isV2) block.querySelectorAll("table a.button").forEach((button) => {
+		button.classList.toggle("primary", !button.closest(".active-column"));
+	});
 	matchHeights(block, "table tr:nth-of-type(1)");
 	matchHeights(block, "table tr:nth-of-type(2)");
 	matchHeights(block, "table tr:nth-of-type(3)");
