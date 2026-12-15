@@ -2,7 +2,7 @@
 /**
  * Change detector for the sitemap generator.
  *
- * `create.js` takes ~3 hours to run, because it probes every hreflang alternate with a
+ * `create.js` takes 12-15 minutes to run, because it probes every hreflang alternate with a
  * deliberate 1-3s delay. This script answers the cheap question first: "has anything that
  * create.js actually reads changed since the last run?" — in about a second.
  *
@@ -292,7 +292,7 @@ async function writeGithubOutputs(diff, summary) {
 
   const { state, failures } = buildState(previous, localeResults, redirects);
   const diff = diffStates(previous, state, failures.map((f) => f.locale));
-  // A baseline run has nothing to compare against, so it must not trigger a 3-hour rebuild.
+  // A baseline run has nothing to compare against, so it must not trigger a full rebuild.
   if (isFirstRun) diff.changed = false;
 
   const summary = formatSummary(diff, failures, isFirstRun);

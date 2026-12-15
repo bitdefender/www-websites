@@ -1,6 +1,7 @@
 import page_default from "../page.js";
 import { decorateBlocks, decorateSections, loadCSS } from "../lib-franklin.js";
 // src/scripts/black-friday/ribbon.js
+var ribbonSwitch = { enabled: false };
 var PAGES_WITH_LINKED_RIBBON = [
 	"antivirus",
 	"antivirus-for-mac",
@@ -62,12 +63,11 @@ var SUB_TEXT = {
 	sv: `Spara upp till ${DISCOUNT}!`,
 	zh: `最高可省 ${DISCOUNT}!`
 };
-var isCampaignRunning = () => true;
 /**
 * @returns {{ linked: boolean } | null} the ribbon this page shows, or null when it shows none
 */
 function getBlackFridayRibbon() {
-	if (!MAIN_TEXT[page_default.language] || !isCampaignRunning()) return null;
+	if (!ribbonSwitch.enabled || !MAIN_TEXT[page_default.language]) return null;
 	if (PAGES_WITH_LINKED_RIBBON.includes(page_default.name)) return { linked: page_default.name !== "small-office-security" || SMALL_OFFICE_LINKED_LOCALES.includes(page_default.locale) };
 	return PAGES_WITH_STATIC_RIBBON.includes(page_default.name) ? { linked: false } : null;
 }
@@ -142,4 +142,4 @@ async function renderBlackFridayRibbon(block) {
 	block.closest(".section")?.classList.add("bf-25");
 	await loadRibbonStyles();
 }
-export { addBlackFridayRibbon, getBlackFridayRibbon, isBlackFridayRibbon, renderBlackFridayRibbon };
+export { addBlackFridayRibbon, getBlackFridayRibbon, isBlackFridayRibbon, renderBlackFridayRibbon, ribbonSwitch };

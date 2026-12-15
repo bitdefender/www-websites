@@ -4,6 +4,8 @@ import { decorateBlocks, decorateSections, loadCSS } from '../lib-franklin.js';
 /*
  * TODO(DEX-29605): remove after CyberSales 2026.
  *
+ * Switched off since CyberSales 2026 ended, and kept for a later campaign: see ribbonSwitch.
+ *
  * The CyberSales 2026 ribbon: the Black Friday one with the campaign's name and a blue tag. Its
  * names (black-friday/, addBlackFridayRibbon, bf-* classes) stay those of the Black Friday ribbon.
  *
@@ -21,9 +23,9 @@ import { decorateBlocks, decorateSections, loadCSS } from '../lib-franklin.js';
  *   3. npm run build, commit _src/ with it
  */
 
-// the campaign starts when this code ships and has no end date yet: set one here once it has
-// (Bucharest time, e.g. new Date('2026-12-31T23:59:59+02:00'))
-const END = null;
+// The ribbon's on/off switch. Off since CyberSales 2026 ended; the code stays for a later
+// campaign, which turns it back on with `enabled: true`. An object, so the tests can turn it on.
+export const ribbonSwitch = { enabled: false };
 
 // ribbon linking to the Solutions page, with the biggest discount of its plans
 const PAGES_WITH_LINKED_RIBBON = ['antivirus', 'antivirus-for-mac', 'security-for-creators', 'mobile-security-android', 'mobile-security-ios', 'small-office-security', 'scam-protection', 'realcheck', 'identity-theft-protection', 'scamio', 'reverse-phone-lookup', 'digital-footprint-checker', 'password-generator', 'link-checker', 'ai-skills-checker'];
@@ -65,13 +67,11 @@ const SUB_TEXT = {
   zh: `最高可省 ${DISCOUNT}!`,
 };
 
-const isCampaignRunning = () => !END || new Date() < END;
-
 /**
  * @returns {{ linked: boolean } | null} the ribbon this page shows, or null when it shows none
  */
 export function getBlackFridayRibbon() {
-  if (!MAIN_TEXT[page.language] || !isCampaignRunning()) return null;
+  if (!ribbonSwitch.enabled || !MAIN_TEXT[page.language]) return null;
 
   if (PAGES_WITH_LINKED_RIBBON.includes(page.name)) {
     const linked = page.name !== 'small-office-security'
