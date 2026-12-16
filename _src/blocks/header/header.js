@@ -361,6 +361,13 @@ async function runDefaultHeaderLogic(block) {
 				}
 			});
 			shadowRoot.appendChild(contentDiv);
+			new MutationObserver(() => {
+				document.body.classList.toggle("mega-menu-open", !!shadowRoot.querySelector(".mega-menu--active"));
+			}).observe(shadowRoot, {
+				subtree: true,
+				attributes: true,
+				attributeFilter: ["class"]
+			});
 			shadowRoot.addEventListener("click", (e) => {
 				if (e.target.closest("button.language-banner__decline-button")) document.body.classList.remove("with-language-bar");
 			});
