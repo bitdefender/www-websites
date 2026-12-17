@@ -39,7 +39,7 @@ const extended = `
 
 const legacy = `
   <div>
-    <div class="awards awards-component quotes-cards">
+    <div class="awards awards-component vsb">
       <div><div><h3>Plain awards</h3></div></div>
       <div><div>Copy</div></div>
       <div><div>${picture('PCMag')}</div></div>
@@ -156,6 +156,11 @@ describe('awards block', () => {
     expect(awards.querySelectorAll(':scope > bd-award')).toHaveLength(0);
     expect(inSlot(awards, 'title').textContent).toBe('No awards');
     expect(inSlot(awards, 'eyebrow')).toBeNull();
+  });
+
+  it('draws quotes-cards on the panel too', async () => {
+    const block = await render(loose.replace('class="awards"', 'class="awards quotes-cards"'));
+    expect(block.querySelector(':scope > bd-awards')).not.toBeNull();
   });
 
   it('keeps the authored table for the other variants, and for the SourceForge badges', async () => {

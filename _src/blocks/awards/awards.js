@@ -157,7 +157,7 @@ function loadSfBadgeScript(variant) {
 async function decorate(block) {
 	const section = block.closest(".section");
 	const { dynamicAwards, variantIds } = section.dataset;
-	if (!(dynamicAwards || block.matches(".quotes-cards, .vsb") || section.classList.contains("new-design"))) {
+	if (!(dynamicAwards || block.matches(".vsb") || section.classList.contains("new-design"))) {
 		await decorateDs(block, APPEARANCES[Object.keys(APPEARANCES).find((name) => section.classList.contains(name))] || "panel");
 		return;
 	}

@@ -13,8 +13,9 @@ import {
  *   row 3        the awards' marks, one picture each
  *   extended:    a row with the footer's heading and paragraph, then a row of
  *                cards, one cell each: [icon] [h3] [paragraph]
- * The plain block is the panel. The SourceForge badges, quotes-cards,
- * new-design and vsb variants keep the authored table and awards.css.
+ * The plain block is the panel, quotes-cards too: its cards are the footer's.
+ * The SourceForge badges, new-design and vsb variants keep the authored
+ * table and awards.css.
  * The block is authored the same with or without the `awards-component` class.
  */
 const APPEARANCES = { 'awards-compact': 'compact-panel', 'awards-extended': 'panel' };
@@ -200,10 +201,10 @@ export default async function decorate(block) {
   const section = block.closest('.section');
   const { dynamicAwards, variantIds } = section.dataset;
 
-  // the SourceForge badges, the quotes, the new design and the VSB have no design system
+  // the SourceForge badges, the new design and the VSB have no design system
   // counterpart: those variants keep the table
   const tableVariant = dynamicAwards
-    || block.matches('.quotes-cards, .vsb')
+    || block.matches('.vsb')
     || section.classList.contains('new-design');
   if (!tableVariant) {
     const style = Object.keys(APPEARANCES).find((name) => section.classList.contains(name));
