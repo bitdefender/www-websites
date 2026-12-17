@@ -68,11 +68,28 @@ export default new Store({
       const coupon = apiCoupon || pageCoupon || option.coupon;
 
       const matchBuyLinkURL = new URL(trialLink);
+
       optionBuyLink.searchParams.forEach((value, key) => {
         if (['LANG', 'CURRENCY', 'DCURRENCY', 'COUPON'].includes(key)) {
           matchBuyLinkURL.searchParams.set(key, value);
         }
       });
+
+      if (!optionBuyLink.searchParams.has('LANG')) {
+        const locale = optionBuyLink.searchParams.get('locale');
+        const language = locale
+          ? locale.split('_')[0]
+          : page.locale.split('-')[0];
+
+        matchBuyLinkURL.searchParams.set('LANG', language);
+      }
+
+      ['CURRENCY', 'DCURRENCY'].forEach((key) => {
+        if (!optionBuyLink.searchParams.has(key)) {
+          matchBuyLinkURL.searchParams.set(key, 'EUR');
+        }
+      });
+
       matchBuyLinkURL.searchParams.set('SRC', window.location.origin + window.location.pathname);
       if (coupon) matchBuyLinkURL.searchParams.set('COUPON', coupon);
 

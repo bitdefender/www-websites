@@ -80,11 +80,8 @@ export async function getCoupons() {
 
     couponsCache = await response.json();
 
-    console.log('Coupons API response:', couponsCache);
-
     return couponsCache;
   } catch (error) {
-    console.error('Error fetching coupons:', error);
     return null;
   }
 }

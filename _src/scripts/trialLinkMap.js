@@ -62,10 +62,8 @@ async function getCoupons() {
 		const response = await fetch("https://www.bitdefender.com/p-api/v1/campaigns/default/csg/coupons/locale/en-us");
 		if (!response.ok) throw new Error(`Failed to fetch coupons: ${response.status}`);
 		couponsCache = await response.json();
-		console.log("Coupons API response:", couponsCache);
 		return couponsCache;
 	} catch (error) {
-		console.error("Error fetching coupons:", error);
 		return null;
 	}
 }

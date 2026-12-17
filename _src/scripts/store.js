@@ -40,6 +40,14 @@ var store_default = new Store({
 					"COUPON"
 				].includes(key)) matchBuyLinkURL.searchParams.set(key, value);
 			});
+			if (!optionBuyLink.searchParams.has("LANG")) {
+				const locale = optionBuyLink.searchParams.get("locale");
+				const language = locale ? locale.split("_")[0] : page_default.locale.split("-")[0];
+				matchBuyLinkURL.searchParams.set("LANG", language);
+			}
+			["CURRENCY", "DCURRENCY"].forEach((key) => {
+				if (!optionBuyLink.searchParams.has(key)) matchBuyLinkURL.searchParams.set(key, "EUR");
+			});
 			matchBuyLinkURL.searchParams.set("SRC", window.location.origin + window.location.pathname);
 			if (coupon) matchBuyLinkURL.searchParams.set("COUPON", coupon);
 			return target.appendVisitorIDsTo(matchBuyLinkURL.href);
