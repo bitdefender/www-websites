@@ -27,15 +27,48 @@ var buildMark = (img) => {
 	award.append(mark);
 	return award;
 };
-/** The icon, eyebrow, title and description the rows before the marks hold. */
+/** A list of the description as a bd-list, its items' inline markup kept. */
+var buildList = (list) => {
+	const bdList = document.createElement("bd-list");
+	bdList.slot = "description";
+	bdList.setAttribute("type", list.tagName === "OL" ? "ordered" : "unordered");
+	bdList.setAttribute("spacing", "md");
+	bdList.setAttribute("appearance", "default");
+	bdList.setAttribute("orientation", "vertical");
+	[...list.querySelectorAll(":scope > li")].forEach((li) => {
+		const item = document.createElement("bd-li");
+		item.setAttribute("appearance", "bullet");
+		item.setAttribute("size", "md");
+		const copy = document.createElement("bd-p");
+		copy.textContent = text(li);
+		item.append(copy);
+		bdList.append(item);
+	});
+	return bdList;
+};
+/** The description a cell holds: a bd-p for each paragraph and a bd-list for each list. */
+var buildDescription = (cell) => {
+	const blocks = [...cell.children].filter((el) => el.matches("p, ul, ol, div"));
+	if (!blocks.length) return text(cell) ? [slotted("bd-p", "description", text(cell))] : [];
+	return blocks.flatMap((el) => {
+		if (el.matches("ul, ol")) return [buildList(el)];
+		return text(el) ? [slotted("bd-p", "description", text(el))] : [];
+	});
+};
+/**
+* The icon, eyebrow, title and description the rows before the marks hold.
+* The title is the heading; an author who wrote it as a paragraph beside the
+* icon gets it as the last of that cell's paragraphs.
+*/
 var buildHeader = (rows) => {
+	if (!rows.length) return [];
 	const cells = rows.flatMap((row) => [...row.children]);
-	const heading = rows.map((row) => row.querySelector(HEADINGS)).find(Boolean);
+	const headingEl = rows.map((row) => row.querySelector(HEADINGS)).find(Boolean);
 	const icon = rows.map((row) => row.querySelector("img")).find(Boolean);
-	const headingCell = heading && cells.find((cell) => cell.contains(heading));
-	const copy = [...(headingCell || rows[0] || document.body).querySelectorAll("p")].filter((p) => text(p) && !p.querySelector("picture, img"));
-	const { before } = splitAroundHeading(headingCell, copy);
-	const description = cells.filter((cell) => !cell.querySelector(HEADINGS) && !cell.querySelector("img")).map(text).filter(Boolean).join(" ");
+	const titleCell = headingEl ? cells.find((cell) => cell.contains(headingEl)) : cells.find((cell) => cell.querySelector("img"));
+	const copy = [...titleCell?.querySelectorAll("p") || []].filter((p) => text(p) && !p.querySelector("picture, img"));
+	const title = headingEl || copy.at(-1);
+	const before = headingEl ? splitAroundHeading(titleCell, copy).before : copy.slice(0, -1);
 	const parts = [];
 	if (icon) {
 		const logo = document.createElement("bd-img");
@@ -46,8 +79,8 @@ var buildHeader = (rows) => {
 		parts.push(logo);
 	}
 	if (before.length) parts.push(slotted("span", "eyebrow", before.map(text).join(" ")));
-	if (text(heading)) parts.push(slotted("bd-h", "title", text(heading), { as: "h3" }));
-	if (description) parts.push(slotted("bd-p", "description", description));
+	if (text(title)) parts.push(slotted("bd-h", "title", text(title), { as: "h3" }));
+	cells.filter((cell) => cell !== titleCell && !cell.querySelector(`${HEADINGS}, img`)).forEach((cell) => parts.push(...buildDescription(cell)));
 	return parts;
 };
 /** A cell as a bd-card: its icon, its heading and its copy. */
@@ -94,14 +127,15 @@ async function decorateDs(block, appearance) {
 	wrapSectionInDsSection(block);
 	await decorateIcons(block);
 	const rows = [...block.children];
-	const marksAt = rows.findIndex((row) => row.querySelectorAll("img").length > 1);
+	const picturesIn = (row) => row.querySelectorAll("img:not(.icon img)").length;
+	const marksAt = rows.findIndex((row, i) => picturesIn(row) > 1 || i > 0 && picturesIn(row) > 0);
 	const split = marksAt === -1 ? rows.length : marksAt;
 	const awards = document.createElement("bd-awards");
 	awards.setAttribute("layout", "bar");
 	awards.setAttribute("appearance", appearance);
 	awards.setAttribute("capitalize", "");
 	awards.append(...buildHeader(rows.slice(0, split)));
-	if (marksAt !== -1) awards.append(...[...rows[marksAt].querySelectorAll("img")].map(buildMark));
+	if (marksAt !== -1) awards.append(...[...rows[marksAt].querySelectorAll("img:not(.icon img)")].map(buildMark));
 	awards.append(...buildFooter(rows.slice(split + 1)));
 	try {
 		await load(awards);
@@ -123,9 +157,8 @@ function loadSfBadgeScript(variant) {
 async function decorate(block) {
 	const section = block.closest(".section");
 	const { dynamicAwards, variantIds } = section.dataset;
-	const style = Object.keys(APPEARANCES).find((name) => section.classList.contains(name));
-	if (style && !dynamicAwards) {
-		await decorateDs(block, APPEARANCES[style]);
+	if (!(dynamicAwards || block.matches(".quotes-cards, .vsb") || section.classList.contains("new-design"))) {
+		await decorateDs(block, APPEARANCES[Object.keys(APPEARANCES).find((name) => section.classList.contains(name))] || "panel");
 		return;
 	}
 	const countChildren = (parent) => parent.children.length;

@@ -39,10 +39,28 @@ const extended = `
 
 const legacy = `
   <div>
-    <div class="awards awards-component">
+    <div class="awards awards-component quotes-cards">
       <div><div><h3>Plain awards</h3></div></div>
       <div><div>Copy</div></div>
       <div><div>${picture('PCMag')}</div></div>
+    </div>
+  </div>`;
+
+// the title a bold paragraph beside the icon, a list in the description, one mark
+const loose = `
+  <div>
+    <div class="awards">
+      <div><div>${picture()}<p><strong>Award-winning software</strong></p></div></div>
+      <div><div><p><strong>Copy</strong></p><ul><li><strong>One</strong></li><li>Two</li></ul></div></div>
+      <div><div>${picture('PCMag')}</div></div>
+    </div>
+  </div>`;
+
+const noMarks = `
+  <div>
+    <div class="awards awards-component">
+      <div><div><h3>No awards</h3></div></div>
+      <div><div>Copy</div></div>
     </div>
   </div>`;
 
@@ -111,6 +129,33 @@ describe('awards block', () => {
       .toEqual(['Machine Learning', 'Behavioral Analysis']);
     expect(cards.map((card) => inSlot(card, 'description').textContent))
       .toEqual(['Learns from threats.', 'Watches behavior.']);
+  });
+
+  it('draws the plain block as a panel, with or without the awards-component class', async () => {
+    const block = await render(loose);
+    const awards = block.querySelector(':scope > bd-awards');
+    expect(awards.getAttribute('appearance')).toBe('panel');
+    expect(inSlot(awards, 'icon').localName).toBe('bd-img');
+    expect(inSlot(awards, 'title').textContent).toBe('Award-winning software');
+    expect(awards.querySelectorAll(':scope > bd-award')).toHaveLength(1);
+  });
+
+  it('keeps the description paragraphs and lists, in order', async () => {
+    const block = await render(loose);
+    const awards = block.querySelector(':scope > bd-awards');
+    const description = [...awards.querySelectorAll(':scope > [slot="description"]')];
+    expect(description.map((el) => el.localName)).toEqual(['bd-p', 'bd-list']);
+    expect(description[0].textContent).toBe('Copy');
+    expect([...description[1].querySelectorAll('bd-li')].map((li) => li.textContent))
+      .toEqual(['One', 'Two']);
+  });
+
+  it('draws a block without awards', async () => {
+    const block = await render(noMarks);
+    const awards = block.querySelector(':scope > bd-awards');
+    expect(awards.querySelectorAll(':scope > bd-award')).toHaveLength(0);
+    expect(inSlot(awards, 'title').textContent).toBe('No awards');
+    expect(inSlot(awards, 'eyebrow')).toBeNull();
   });
 
   it('keeps the authored table for the other variants, and for the SourceForge badges', async () => {
