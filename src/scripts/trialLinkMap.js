@@ -63,6 +63,32 @@ let trialMapCache = null;
  *
  * @returns {Promise<Partial<Record<string, Record<string, Record<string, string>>>>>}
  */
+
+let couponsCache;
+
+export async function getCoupons() {
+  if (couponsCache) return couponsCache;
+
+  try {
+    const response = await fetch(
+      'https://www.bitdefender.com/p-api/v1/campaigns/default/csg/coupons/locale/en-us',
+    );
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch coupons: ${response.status}`);
+    }
+
+    couponsCache = await response.json();
+
+    console.log('Coupons API response:', couponsCache);
+
+    return couponsCache;
+  } catch (error) {
+    console.error('Error fetching coupons:', error);
+    return null;
+  }
+}
+
 export default async function getTrialLinkMap() {
   if (trialMapCache) return trialMapCache;
 
@@ -96,13 +122,17 @@ export default async function getTrialLinkMap() {
   }, {});
 
   let map = buildMap(locale);
+  let usedComFallback = false;
 
-  // if there are no results for current  locale we use default locale: COM
   if (!Object.keys(map).length && locale !== 'COM') {
     map = buildMap('COM');
+    usedComFallback = true;
   }
 
   trialMapCache = map;
 
-  return map;
+  return {
+    map,
+    usedComFallback,
+  };
 }

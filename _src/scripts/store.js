@@ -2,9 +2,11 @@ import { Store } from "../vendor/repobit/dex-store.js";
 import { target } from "./target.js";
 import page_default from "./page.js";
 import { getBuyLinkRef, getCampaignBasedOnLocale, getMetadata, getUrlPromotion } from "./utils/utils.js";
-import getTrialLinkMap from "./trialLinkMap.js";
+import getTrialLinkMap, { getCoupons } from "./trialLinkMap.js";
 // src/scripts/store.js
-var trialLinkMap = await getTrialLinkMap();
+var { map: trialLinkMap, usedComFallback } = await getTrialLinkMap();
+var coupons = usedComFallback ? await getCoupons() : [];
+var couponsMap = new Map((coupons?.bundleIds || []).map((item) => [item.bundleId, item.variations]));
 var store_default = new Store({
 	campaign: async ({ campaign }) => (await target.configMbox)?.promotion || getUrlPromotion() || campaign || getMetadata("pid") || getCampaignBasedOnLocale(),
 	locale: page_default.locale.includes("global") ? "en-us" : page_default.locale,
@@ -24,10 +26,11 @@ var store_default = new Store({
 			return target.appendVisitorIDsTo(buyLinkURL.href);
 		},
 		trialLink: async (param) => {
-			const { buyLink, option, trialLink } = param;
+			const { buyLink, option, trialLink, product } = param;
 			if (!trialLink) return;
 			const optionBuyLink = new URL(buyLink);
-			const coupon = page_default.getParamValue("coupon") || getMetadata("coupon") || option.coupon;
+			const pageCoupon = page_default.getParamValue("coupon") || getMetadata("coupon");
+			const coupon = ((usedComFallback ? couponsMap.get(product.id) : void 0)?.find((item) => item.slots === option.devices && item.months === option.subscription))?.coupon || pageCoupon || option.coupon;
 			const matchBuyLinkURL = new URL(trialLink);
 			optionBuyLink.searchParams.forEach((value, key) => {
 				if ([
