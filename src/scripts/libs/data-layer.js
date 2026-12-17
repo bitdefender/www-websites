@@ -162,7 +162,14 @@ const resolveUserDetectedEvent = async () => {
 export const handleFileDownloadedEvents = () => {
   const fileLinks = document.querySelectorAll('[href*=".pdf"], [href*=".docx"], [href*=".xlsx"]');
   fileLinks.forEach((fileLink) => {
-    const hrefPathname = new URL(fileLink).pathname;
+    // read the attribute: only an <a> stringifies to its URL, a design-system bd-link gives
+    // "[object HTMLElement]", and a throw here stops loadPage before prices are rendered
+    let hrefPathname;
+    try {
+      hrefPathname = new URL(fileLink.getAttribute('href'), window.location.href).pathname;
+    } catch {
+      return;
+    }
     const filename = hrefPathname.substring(hrefPathname.lastIndexOf('/') + 1);
 
     fileLink.addEventListener('click', () => {

@@ -110,7 +110,12 @@ var resolveUserDetectedEvent = async () => {
 */
 var handleFileDownloadedEvents = () => {
 	document.querySelectorAll("[href*=\".pdf\"], [href*=\".docx\"], [href*=\".xlsx\"]").forEach((fileLink) => {
-		const hrefPathname = new URL(fileLink).pathname;
+		let hrefPathname;
+		try {
+			hrefPathname = new URL(fileLink.getAttribute("href"), window.location.href).pathname;
+		} catch {
+			return;
+		}
 		const filename = hrefPathname.substring(hrefPathname.lastIndexOf("/") + 1);
 		fileLink.addEventListener("click", () => {
 			AdobeDataLayerService.push(new ButtonClickEvent("file downloaded", { asset: filename }));
