@@ -156,25 +156,37 @@ const resolveUserDetectedEvent = async () => {
   ));
 };
 
+const FILE_DOWNLOAD_PATH = /\.(pdf|docx|xlsx)$/i;
+
+/**
+ * The downloaded file's name, when an href points to a pdf, docx or xlsx; otherwise ''.
+ * @param {string} href
+ */
+const downloadedFileName = (href) => {
+  try {
+    const { pathname } = new URL(href, window.location.href);
+    return FILE_DOWNLOAD_PATH.test(pathname) ? pathname.substring(pathname.lastIndexOf('/') + 1) : '';
+  } catch {
+    return '';
+  }
+};
+
 /**
  * for file download links, push a special buttonClick event
+ *
+ * One listener on the document, which reads the clicked link from the event's composed path:
+ * it sees the <a> a design-system component renders in its shadow root (bd-link, bd-button,
+ * bd-report-promo's cta-href …), and links added after the page loaded (modals, fragments).
  */
 export const handleFileDownloadedEvents = () => {
-  const fileLinks = document.querySelectorAll('[href*=".pdf"], [href*=".docx"], [href*=".xlsx"]');
-  fileLinks.forEach((fileLink) => {
-    // read the attribute: only an <a> stringifies to its URL, a design-system bd-link gives
-    // "[object HTMLElement]", and a throw here stops loadPage before prices are rendered
-    let hrefPathname;
-    try {
-      hrefPathname = new URL(fileLink.getAttribute('href'), window.location.href).pathname;
-    } catch {
-      return;
-    }
-    const filename = hrefPathname.substring(hrefPathname.lastIndexOf('/') + 1);
-
-    fileLink.addEventListener('click', () => {
+  document.addEventListener('click', (event) => {
+    // HTML elements only: an icon's <svg><use href="#…"> sits inside the link it decorates
+    const link = event.composedPath()
+      .find((node) => node instanceof HTMLElement && node.hasAttribute('href'));
+    const filename = link ? downloadedFileName(link.getAttribute('href')) : '';
+    if (filename) {
       AdobeDataLayerService.push(new ButtonClickEvent('file downloaded', { asset: filename }));
-    });
+    }
   });
 };
 
