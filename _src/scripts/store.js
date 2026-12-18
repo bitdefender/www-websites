@@ -45,7 +45,7 @@ var store_default = new Store({
 				const language = locale ? locale.split("_")[0] : page_default.locale.split("-")[0];
 				matchBuyLinkURL.searchParams.set("LANG", language);
 			}
-			["CURRENCY", "DCURRENCY"].forEach((key) => {
+			if (usedComFallback) ["CURRENCY", "DCURRENCY"].forEach((key) => {
 				if (!optionBuyLink.searchParams.has(key)) matchBuyLinkURL.searchParams.set(key, "EUR");
 			});
 			matchBuyLinkURL.searchParams.set("SRC", window.location.origin + window.location.pathname);

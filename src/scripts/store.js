@@ -84,11 +84,13 @@ export default new Store({
         matchBuyLinkURL.searchParams.set('LANG', language);
       }
 
-      ['CURRENCY', 'DCURRENCY'].forEach((key) => {
-        if (!optionBuyLink.searchParams.has(key)) {
-          matchBuyLinkURL.searchParams.set(key, 'EUR');
-        }
-      });
+      if (usedComFallback) {
+        ['CURRENCY', 'DCURRENCY'].forEach((key) => {
+          if (!optionBuyLink.searchParams.has(key)) {
+            matchBuyLinkURL.searchParams.set(key, 'EUR');
+          }
+        });
+      }
 
       matchBuyLinkURL.searchParams.set('SRC', window.location.origin + window.location.pathname);
       if (coupon) matchBuyLinkURL.searchParams.set('COUPON', coupon);
