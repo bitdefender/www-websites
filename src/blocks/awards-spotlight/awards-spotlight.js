@@ -6,10 +6,15 @@ import {
 /*
  * The Proven section's awards carousel, on the design system's
  * <bd-awards layout="spotlight">, under the section header. Authored one
- * award a row: an h3, a paragraph, and the award's mark (a picture), in any
- * cell order; each is a bd-award. The section's button links (Consumer /
+ * award a row: an h3, its paragraphs, and the award's mark (a picture), in
+ * any cell order; each is a bd-award. The section's button links (Consumer /
  * Enterprise Recognition), which liftSectionHeader leaves under the header,
  * become primary bd-buttons.
+ *
+ * One plain paragraph is the award's words as they are. More than one, or
+ * one with bold, italics, a line break or a link, are bd-p paragraphs, each
+ * keeping what the author wrote (the Solutions Refresh "Trusted by Experts"
+ * awards: the quote, then the source in italics and its date).
  */
 
 // The award marks are exported at 1.5x the size the design draws them (160 wide).
@@ -25,7 +30,7 @@ const text = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
 const buildAward = (row) => {
   const title = row.querySelector('h1, h2, h3, h4, h5, h6');
   const img = row.querySelector('picture img, img');
-  const body = [...row.querySelectorAll('p')].find((p) => text(p) && !p.querySelector('picture, img'));
+  const paragraphs = [...row.querySelectorAll('p')].filter((p) => text(p) && !p.querySelector('picture, img'));
   if (!title && !img) return null;
 
   const award = document.createElement('bd-award');
@@ -52,41 +57,55 @@ const buildAward = (row) => {
     heading.textContent = text(title);
     award.append(heading);
   }
-  // the paragraph is the award's default slot
-  if (text(body)) award.append(text(body));
+  // the words are the award's default slot: one plain paragraph as text
+  const [only] = paragraphs;
+  if (paragraphs.length === 1 && !only.querySelector('*')) {
+    award.append(text(only));
+    return award;
+  }
+  // or bd-p paragraphs, each keeping its bold, italics, line breaks and links
+  paragraphs.forEach((p) => {
+    const paragraph = document.createElement('bd-p');
+    paragraph.append(...p.childNodes);
+    award.append(paragraph);
+  });
   return award;
 };
 
 /**
- * The section's authored button links, as a row of primary DS buttons under
- * the header. The links stay as they are if the buttons fail to load.
+ * The section's authored button links, as primary DS buttons in the section
+ * header's actions: 24 under its words, centred, in a row from md and across
+ * the column on a phone (fullWidthOnPhone). Without a header of its own the
+ * section gets one holding only the buttons. The links stay as they are if
+ * the buttons fail to load.
  */
-const liftActions = async (block) => {
+const liftActions = async (block, lifted) => {
   const section = block.closest('.section');
   const wrapper = section && getSectionContent(section).querySelector(':scope > .default-content-wrapper');
   const containers = [...(wrapper?.querySelectorAll(':scope > .button-container') || [])];
   if (!containers.length) return;
 
-  const actions = document.createElement('div');
-  actions.className = 'awards-spotlight-actions ds-page-column';
+  const header = lifted || document.createElement('bd-section-header');
+  if (!lifted) header.setAttribute('layout', 'centered');
   const buttons = containers.map((container) => {
     const link = container.querySelector('a');
     const button = document.createElement('bd-button');
+    button.slot = 'actions';
     button.setAttribute('appearance', 'primary');
     button.setAttribute('href', link?.getAttribute('href') || '');
     button.textContent = text(link);
     return button;
   });
-  actions.append(...buttons);
   fullWidthOnPhone(...buttons);
   try {
-    await load(actions);
+    await load(['bd-button', 'bd-section-header']);
   } catch (err) {
     // eslint-disable-next-line no-console
     console.warn('awards-spotlight: DSN import failed, keeping the authored links', err);
     return;
   }
-  containers[0].before(actions);
+  header.append(...buttons);
+  if (!lifted) containers[0].before(header);
   containers.forEach((container) => container.remove());
 };
 
@@ -114,6 +133,5 @@ export default async function decorate(block) {
   }
   block.replaceChildren(spotlight);
 
-  await header;
-  await liftActions(block);
+  await liftActions(block, await header);
 }

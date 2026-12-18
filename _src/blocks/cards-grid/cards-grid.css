@@ -80,3 +80,10 @@
 .cards-grid .cards-grid__head > bd-img {
   --bd-img-height: var(--icon-3xl-size);
 }
+
+/* A standard card's list: its items 8 apart (bd-list spacing sm), the
+   paragraph in each adding no margin of its own. */
+.cards-grid[data-variant="standard"] bd-list bd-p {
+  --bd-paragraph-margin-bottom: 0;
+}
+

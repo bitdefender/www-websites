@@ -1,3 +1,25 @@
+/* ---------------------------------------------------------------------------
+   The `image-left` variant: the design system's tabs (bd-tab-group). Its
+   strip, panels and features-tab layout are the design system's own; the
+   legacy rules below hang off .tabs-component-container, which this
+   variant's section drops. The block only stacks the header over the group,
+   on the section rhythm's block distance. */
+.tabs-component.image-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+}
+
+/* a logo tab's picture sits on the tab's line, at the strip's text height */
+.tabs-component.image-left bd-tab :is(picture, img) {
+  display: block;
+  height: var(--spacing-24);
+  width: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Every other variant: the site's own tabs, as on main. */
+
 /* The block sits on the page column (at :root), the same edges as the DS
    sections. The trusted variant is a band: its ground and tab bar run full
    width and its rows hold the column. */

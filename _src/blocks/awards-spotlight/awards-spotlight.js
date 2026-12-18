@@ -9,7 +9,7 @@ var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
 var buildAward = (row) => {
 	const title = row.querySelector("h1, h2, h3, h4, h5, h6");
 	const img = row.querySelector("picture img, img");
-	const body = [...row.querySelectorAll("p")].find((p) => text(p) && !p.querySelector("picture, img"));
+	const paragraphs = [...row.querySelectorAll("p")].filter((p) => text(p) && !p.querySelector("picture, img"));
 	if (!title && !img) return null;
 	const award = document.createElement("bd-award");
 	if (img) {
@@ -33,36 +33,49 @@ var buildAward = (row) => {
 		heading.textContent = text(title);
 		award.append(heading);
 	}
-	if (text(body)) award.append(text(body));
+	const [only] = paragraphs;
+	if (paragraphs.length === 1 && !only.querySelector("*")) {
+		award.append(text(only));
+		return award;
+	}
+	paragraphs.forEach((p) => {
+		const paragraph = document.createElement("bd-p");
+		paragraph.append(...p.childNodes);
+		award.append(paragraph);
+	});
 	return award;
 };
 /**
-* The section's authored button links, as a row of primary DS buttons under
-* the header. The links stay as they are if the buttons fail to load.
+* The section's authored button links, as primary DS buttons in the section
+* header's actions: 24 under its words, centred, in a row from md and across
+* the column on a phone (fullWidthOnPhone). Without a header of its own the
+* section gets one holding only the buttons. The links stay as they are if
+* the buttons fail to load.
 */
-var liftActions = async (block) => {
+var liftActions = async (block, lifted) => {
 	const section = block.closest(".section");
 	const containers = [...(section && getSectionContent(section).querySelector(":scope > .default-content-wrapper"))?.querySelectorAll(":scope > .button-container") || []];
 	if (!containers.length) return;
-	const actions = document.createElement("div");
-	actions.className = "awards-spotlight-actions ds-page-column";
+	const header = lifted || document.createElement("bd-section-header");
+	if (!lifted) header.setAttribute("layout", "centered");
 	const buttons = containers.map((container) => {
 		const link = container.querySelector("a");
 		const button = document.createElement("bd-button");
+		button.slot = "actions";
 		button.setAttribute("appearance", "primary");
 		button.setAttribute("href", link?.getAttribute("href") || "");
 		button.textContent = text(link);
 		return button;
 	});
-	actions.append(...buttons);
 	fullWidthOnPhone(...buttons);
 	try {
-		await load(actions);
+		await load(["bd-button", "bd-section-header"]);
 	} catch (err) {
 		console.warn("awards-spotlight: DSN import failed, keeping the authored links", err);
 		return;
 	}
-	containers[0].before(actions);
+	header.append(...buttons);
+	if (!lifted) containers[0].before(header);
 	containers.forEach((container) => container.remove());
 };
 async function decorate(block) {
@@ -82,7 +95,6 @@ async function decorate(block) {
 		return;
 	}
 	block.replaceChildren(spotlight);
-	await header;
-	await liftActions(block);
+	await liftActions(block, await header);
 }
 export { decorate as default };

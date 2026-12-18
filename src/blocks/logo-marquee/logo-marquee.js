@@ -11,9 +11,13 @@ const GAPS = {
   awards: '24',
 };
 
+/* The awards strip's logos fit an 80px box, as the 120px exports draw it: a
+   mark exported bigger is scaled down to it, keeping its shape. */
+const AWARD_BOX = 80;
+
 /* bd-logo-marquee clones its items into its shadow root, where block CSS does
    not reach, so anything the copies must share is set inline on the item. */
-const sizeLogo = (picture) => {
+const sizeLogo = (picture, box = Infinity) => {
   const img = picture.querySelector('img');
   if (!img) return null;
   const width = Number(img.getAttribute('width'));
@@ -21,8 +25,9 @@ const sizeLogo = (picture) => {
   img.style.display = 'block';
   img.style.maxWidth = 'none';
   if (width && height) {
-    img.style.width = `${Math.round(width / ASSET_SCALE)}px`;
-    img.style.height = `${Math.round(height / ASSET_SCALE)}px`;
+    const scale = Math.min(1 / ASSET_SCALE, box / width, box / height);
+    img.style.width = `${Math.round(width * scale)}px`;
+    img.style.height = `${Math.round(height * scale)}px`;
   }
   return picture;
 };
@@ -69,6 +74,7 @@ const getLabel = (block, textItem) => {
 export default async function decorate(block) {
   wrapSectionInDsSection(block);
 
+  const awards = block.classList.contains('awards');
   // Logos can be one per row or several in one cell; keep the authored order.
   const items = [];
   let textItem = null;
@@ -76,7 +82,7 @@ export default async function decorate(block) {
     const pictures = [...cell.querySelectorAll('picture')];
     if (pictures.length) {
       pictures.forEach((picture) => {
-        const logo = sizeLogo(picture);
+        const logo = sizeLogo(picture, awards ? AWARD_BOX : Infinity);
         if (logo) items.push(logo);
       });
       return;
@@ -94,7 +100,7 @@ export default async function decorate(block) {
   }
 
   const marquee = document.createElement('bd-logo-marquee');
-  marquee.setAttribute('gap', block.classList.contains('awards') ? GAPS.awards : GAPS.default);
+  marquee.setAttribute('gap', awards ? GAPS.awards : GAPS.default);
   /* No pause button on the strips, by request (2026-10-26): they still hold
      while the pointer or focus is on them, and stand still under reduced
      motion. */

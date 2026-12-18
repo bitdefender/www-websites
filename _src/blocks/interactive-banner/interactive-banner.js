@@ -97,6 +97,8 @@ async function initDotCloud(block, canvasId, isMobile, mobileBreakpoints, deskto
 	let cachedDotColor;
 	if (isReverted) cachedDotColor = getComputedStyle(document.documentElement).getPropertyValue("--reversed-dot-color").trim();
 	else cachedDotColor = getComputedStyle(document.documentElement).getPropertyValue("--dot-color").trim();
+	const fitText = !svgMode && block.classList.contains("fit-text");
+	if (fitText) title.replaceChildren(...state.text.split("\n").flatMap((line, i) => [...i ? [document.createElement("br")] : [], document.createTextNode(line)]));
 	let svgImage = null;
 	const linkCache = [];
 	function addOrRefreshLink(a, b, now) {
@@ -167,7 +169,34 @@ async function initDotCloud(block, canvasId, isMobile, mobileBreakpoints, deskto
 	* @param {number} targetH - Target canvas height
 	* @returns {void}
 	*/
+	/**
+	* fit-text: the title's own lines at its own type size, each on the
+	* baseline the page's line box gives it, so the dots fall where the
+	* (invisible) title's letters are.
+	* @returns {void}
+	*/
+	function renderFittedText() {
+		const lines = state.text.split("\n");
+		const style = getComputedStyle(title);
+		const fontSize = parseFloat(style.fontSize) * DPR;
+		const lineHeight = (parseFloat(style.lineHeight) || parseFloat(style.fontSize)) * DPR;
+		octx.font = `${FONT_WEIGHT} ${fontSize}px ${state.fontFamily}`;
+		octx.fillStyle = "#000";
+		octx.textBaseline = "alphabetic";
+		const metrics = octx.measureText(lines[0] || "");
+		const ascent = metrics.fontBoundingBoxAscent ?? fontSize * .8;
+		const baseline = (lineHeight - (ascent + (metrics.fontBoundingBoxDescent ?? fontSize * .2))) / 2 + ascent;
+		const box = title.getBoundingClientRect();
+		const frame = canvas.getBoundingClientRect();
+		const left = (box.left - frame.left) * DPR;
+		const top = (box.top - frame.top) * DPR;
+		lines.forEach((line, i) => octx.fillText(line, left, top + i * lineHeight + baseline));
+	}
 	function renderTextContent(targetW, targetH) {
+		if (fitText) {
+			renderFittedText();
+			return;
+		}
 		const lines = state.text.split("\n");
 		const lineCount = lines.length;
 		let fontSize = targetH / lineCount;
@@ -192,6 +221,11 @@ async function initDotCloud(block, canvasId, isMobile, mobileBreakpoints, deskto
 		for (let i = 0; i < lines.length; i++) {
 			const y = startY + i * lineHeight;
 			octx.fillText(lines[i], x, y);
+		}
+		const description = block.nextElementSibling;
+		if (description?.matches(".interactive-banner-description")) {
+			const below = (targetH - (startY + (lineCount - 1) * lineHeight)) / DPR;
+			description.style.marginTop = `${Math.round(40 - below)}px`;
 		}
 	}
 	/**
@@ -466,12 +500,35 @@ async function initDotCloud(block, canvasId, isMobile, mobileBreakpoints, deskto
 	});
 }
 /**
+* The paragraphs after the title are its description: they leave the block,
+* where every paragraph is the label pinned to the top, and follow it, under
+* the drawn title (the Omni hero's "The new Bitdefender intelligence…").
+* @param {HTMLElement} block
+*/
+function liftDescription(block) {
+	const title = block.querySelector("h1");
+	const paragraphs = [];
+	for (let el = title?.nextElementSibling; el; el = el.nextElementSibling) if (el.matches("p") && el.textContent.trim()) paragraphs.push(el);
+	if (!paragraphs.length) return;
+	const description = document.createElement("div");
+	description.className = "interactive-banner-description";
+	description.append(...paragraphs);
+	block.after(description);
+}
+/**
 * Decorate interactive banner block with dot cloud animation
-* Creates canvas, initializes animation with optional SVG mode, and handles responsive resizing
+* Creates canvas, initializes animation with optional SVG mode, and handles responsive resizing.
+* Authored as one cell: the label (a paragraph, pinned to the top), the title
+* (h1, drawn as the dot cloud) and, optionally, the description (the
+* paragraphs after the title, set under the drawing).
+* Variant `fit-text`: the banner is as tall as its title, which is set at its
+* own type size (in rem, so it follows the reader's text size) and drawn in
+* dots at that size, instead of filling a 2:1 box -- the Omni hero.
 * @param {HTMLElement} block - The banner block element to decorate
 * @returns {Promise<void>}
 */
 async function decorate(block) {
+	liftDescription(block);
 	const { mobileBreakpoints, desktopBreakpoints, svgMode } = block.closest(".section").dataset;
 	const isSvgMode = svgMode === "true" || svgMode === true;
 	if (isSvgMode) block.classList.add("svg-mode");

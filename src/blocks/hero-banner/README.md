@@ -50,6 +50,12 @@ The look follows the content. With a product name, or with one product code, it 
 it is the **card** look: a grey card, the signature as the eyebrow, the image fading into the
 card. Add `(product)` or `(card)` to the block name to choose.
 
+`(card, framed)` is the card as the Solutions Refresh hero draws it (Solutions-Refresh Figma,
+`0ACx77NZINl6Fr2rlgrJF0`, node `1179:4660`): the image in its own frame with rounded corners
+and no fade, 32px from the copy; the title at the display size (60px on desktop); the
+description larger (18px); and the footnote in body text (14px). A paragraph before the h1
+is the badge over the title.
+
 `hero-dropdown` metadata this block ignores, because the design fixes it:
 `backgroundColor`, `innerBackgroundColor`, `corners`, `contentSize`, `textColor`, `Label`.
 

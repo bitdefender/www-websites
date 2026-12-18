@@ -205,6 +205,32 @@
   width: 100%;
 }
 
+/* a disclaimer that opens on an icon is the Solutions hero's footnote (Figma 704:1534),
+   24 under the CTAs rather than the product hero's 8 */
+.hero-banner .hero-banner__disclaimer:has(> .hero-banner__note:first-child) {
+  margin-top: calc(var(--spacing-24, 24px) - var(--spacing-16, 16px));
+}
+
+/* a disclaimer line that opens on an icon, as Figma draws it: the icon 20 square, 8 before
+   the words, the words centred on it -- not the 50 by 56 the page's .icon rule gives a
+   block icon */
+.hero-banner .hero-banner__note {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8, 8px);
+}
+
+.hero-banner .hero-banner__note .icon {
+  flex: none;
+  width: var(--icon-md-size, 20px);
+  height: var(--icon-md-size, 20px);
+  margin: 0;
+}
+
+.hero-banner .hero-banner__note .icon svg {
+  display: block;
+}
+
 .hero-banner .hero-banner__marks {
   display: flex;
   flex-wrap: wrap;
@@ -259,6 +285,11 @@
   line-height: var(--typography-body-small-lineHeight, 1.45);
 }
 
+.hero-banner bd-p[appearance='large']:not(:defined) {
+  font-size: var(--typography-body-large-fontSize, 1.125rem);
+  line-height: var(--typography-body-large-lineHeight, 1.45);
+}
+
 .hero-banner bd-p[color='muted']:not(:defined) {
   color: var(--color-text-muted, #565e66);
 }
@@ -272,11 +303,21 @@
   gap: var(--spacing-4, 4px);
   padding: var(--spacing-8, 8px) var(--spacing-12, 12px);
   border-radius: var(--radius-full, 9999px);
-  background: var(--status-success-fill, #0e8532);
-  color: var(--status-success-on-fill, #fff);
   font-size: var(--typography-control-label-default-fontSize, 0.875rem);
   font-weight: var(--typography-fontWeight-medium, 500);
   line-height: var(--typography-lineHeight-tight, 1.25);
+}
+
+/* each placeholder in its own variant's fill, as the atom will draw it: the product
+   look's discount is success, the framed hero's badge brand */
+.hero-banner bd-badge[variant='success']:not(:defined) {
+  background: var(--status-success-fill, #0e8532);
+  color: var(--status-success-on-fill, #fff);
+}
+
+.hero-banner bd-badge[variant='brand']:not(:defined) {
+  background: var(--status-brand-fill, #006dff);
+  color: var(--status-brand-on-fill, #fff);
 }
 
 /* the dropdown shows its first option: the options are light-DOM data the rendered atom
@@ -386,4 +427,31 @@
   .hero-banner.hero-banner--card .hero-banner__media::after {
     background: linear-gradient(to left, transparent 40%, var(--color-surface-container, #fafafa));
   }
+}
+
+/* the badge over the title hugs its words */
+.hero-banner .hero-banner__tag {
+  align-self: flex-start;
+}
+
+/*
+ * The blue and framed cards are the design system's bd-hero-card, which draws the card,
+ * the image and every part's type through the type hooks. Until bd-h upgrades, its title
+ * is drawn here from the hooks the card has already set on it.
+ */
+.hero-banner.hero-banner--framed bd-h.hero-banner__title:not(:defined),
+.hero-banner.hero-banner--blue bd-h.hero-banner__title:not(:defined) {
+  font-size: var(--bd-heading-font-size);
+  font-weight: var(--bd-heading-font-weight);
+  line-height: var(--bd-heading-line-height);
+  letter-spacing: var(--bd-heading-letter-spacing);
+}
+
+/* and a paragraph in it, from the hooks the card sets on it */
+.hero-banner.hero-banner--framed bd-p:not(:defined),
+.hero-banner.hero-banner--blue bd-p:not(:defined) {
+  font-size: var(--bd-paragraph-font-size, var(--typography-body-regular-fontSize, 1rem));
+  font-weight: var(--bd-paragraph-font-weight, inherit);
+  line-height: var(--bd-paragraph-line-height, var(--typography-body-regular-lineHeight, 1.5));
+  letter-spacing: var(--bd-paragraph-letter-spacing, normal);
 }
