@@ -548,6 +548,12 @@ async function runDefaultHeaderLogic(block) {
       });
 
       shadowRoot.appendChild(contentDiv);
+      // the mega menu marks itself open (.mega-menu--active) inside the shadow
+      // root, where the page's CSS cannot see it: mirror it on the body, so
+      // what sticks over the page (sticky-navigation) can step under the menu
+      new MutationObserver(() => {
+        document.body.classList.toggle('mega-menu-open', !!shadowRoot.querySelector('.mega-menu--active'));
+      }).observe(shadowRoot, { subtree: true, attributes: true, attributeFilter: ['class'] });
       shadowRoot.addEventListener('click', (e) => {
         const btn = e.target.closest('button.language-banner__decline-button');
         if (btn) {

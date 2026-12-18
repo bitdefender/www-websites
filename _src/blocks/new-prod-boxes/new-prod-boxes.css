@@ -1006,7 +1006,6 @@
     line-height: var(--size-24);
     max-width: 600px;
     margin-bottom: var(--size-0);
-    text-transform: capitalize;
   }
 
   /* the section title, as the site's others are (styles.css) */
