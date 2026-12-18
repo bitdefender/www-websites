@@ -84,17 +84,27 @@ const buildHeader = (rows) => {
   if (!rows.length) return [];
   const cells = rows.flatMap((row) => [...row.children]);
   const headingEl = rows.map((row) => row.querySelector(HEADINGS)).find(Boolean);
-  const icon = rows.map((row) => row.querySelector('img')).find(Boolean);
+  // the icon is a picture, or an SVG icon (span.icon) the author put there instead
+  const iconSpan = rows.map((row) => row.querySelector('.icon')).find(Boolean);
+  const icon = rows.map((row) => row.querySelector('img:not(.icon img)')).find(Boolean);
   const titleCell = headingEl
     ? cells.find((cell) => cell.contains(headingEl))
-    : cells.find((cell) => cell.querySelector('img'));
+    : cells.find((cell) => cell.querySelector('img, .icon'));
   const copy = [...(titleCell?.querySelectorAll('p') || [])]
-    .filter((p) => text(p) && !p.querySelector('picture, img'));
-  const title = headingEl || copy.at(-1);
-  const before = headingEl ? splitAroundHeading(titleCell, copy).before : copy.slice(0, -1);
+    .filter((p) => text(p) && !p.querySelector('picture, img, .icon'));
+  // an emphasized paragraph is the blue eyebrow, never the title: without a heading it stays one
+  const isEyebrow = (p) => p.firstElementChild?.matches('em')
+    && text(p.firstElementChild) === text(p);
+  const title = headingEl || copy.filter((p) => !isEyebrow(p)).at(-1);
+  const before = headingEl
+    ? splitAroundHeading(titleCell, copy).before
+    : copy.filter((p) => p !== title);
 
   const parts = [];
-  if (icon) {
+  const svgIcon = iconSpan && slotIcon(iconSpan, { size: '3xl' });
+  if (svgIcon) {
+    parts.push(svgIcon);
+  } else if (icon) {
     const logo = document.createElement('bd-img');
     logo.slot = 'icon';
     logo.setAttribute('src', icon.currentSrc || icon.src);
@@ -114,7 +124,26 @@ const buildHeader = (rows) => {
   return parts;
 };
 
-/** A cell as a bd-card: its icon, its heading and its copy. */
+/** True for a link that is all its paragraph or cell holds: the author's button. */
+const isAction = (a) => text(a.closest('p, div')) === text(a);
+
+/** An authored link as a bd-button for a slot: bold is primary, italic secondary. */
+const buildAction = (link, slot) => {
+  const button = document.createElement('bd-button');
+  button.slot = slot;
+  button.setAttribute('appearance', link.closest('em') && !link.closest('strong') ? 'secondary' : 'primary');
+  button.setAttribute('href', link.getAttribute('href') || '');
+  button.textContent = text(link);
+  return button;
+};
+
+/** The paragraphs of a cell that are copy, not a button's link. */
+const copyOf = (root) => [...root.querySelectorAll('p')]
+  .filter((p) => text(p) && ![...p.querySelectorAll('a')].some(isAction))
+  .map(text)
+  .join(' ');
+
+/** A cell as a bd-card: its icon, its heading, its copy and its buttons. */
 const buildCard = (cell) => {
   const card = document.createElement('bd-card');
   const span = cell.querySelector('.icon');
@@ -122,19 +151,29 @@ const buildCard = (cell) => {
   if (icon) card.append(icon);
   const title = [...cell.querySelectorAll(HEADINGS)].find((h) => !h.querySelector('.icon') && text(h));
   if (title) card.append(slotted('bd-h', 'title', text(title), { as: 'h3' }));
-  const copy = [...cell.querySelectorAll('p')].map(text).filter(Boolean).join(' ');
-  if (copy) card.append(slotted('bd-p', 'description', copy));
+  const copy = copyOf(cell);
+  // the copy goes in the card's content row, not beside the title: the grid lines
+  // the rows up across cards, so titles of any length leave the copy on one line
+  if (copy) {
+    const description = document.createElement('bd-p');
+    description.textContent = copy;
+    card.append(description);
+  }
+  [...cell.querySelectorAll('a')].filter(isAction)
+    .forEach((link) => card.append(buildAction(link, 'actions')));
   return card;
 };
 
 /**
  * The rows after the marks as the footer: a row of one plain cell is the
  * heading and the paragraph over the cards, and a row with an icon or more
- * cells is a row of cards.
+ * cells is a row of cards. A link alone in a row's cell is a button under
+ * the cards.
  */
 const buildFooter = (rows) => {
   const parts = [];
   const cards = [];
+  const actions = [];
   rows.forEach((row) => {
     const cells = [...row.children];
     if (cells.length > 1 || row.querySelector('.icon')) {
@@ -143,16 +182,23 @@ const buildFooter = (rows) => {
     }
     const heading = row.querySelector(HEADINGS);
     if (text(heading)) parts.push(slotted('bd-h', 'footer', text(heading), { as: 'h3' }));
-    const copy = [...row.querySelectorAll('p')].map(text).filter(Boolean).join(' ');
+    const copy = copyOf(row);
     if (copy) parts.push(slotted('bd-p', 'footer', copy));
+    actions.push(...[...row.querySelectorAll('a')].filter(isAction)
+      .map((link) => buildAction(link, 'footer')));
   });
   if (cards.length) {
     const grid = document.createElement('bd-card-grid');
     grid.slot = 'footer';
-    grid.setAttribute('appearance', 'awards');
+    // the awards grid is two 420px columns by design; more cards go side by side
+    // across the panel, in the same awards card
+    if (cards.length > 2) cards.forEach((card) => card.setAttribute('appearance', 'awards'));
+    grid.setAttribute('appearance', cards.length > 2 ? 'fill' : 'awards');
     grid.append(...cards);
     parts.push(grid);
   }
+  // the buttons go under the cards, wherever their row was authored
+  parts.push(...actions);
   return parts;
 };
 
