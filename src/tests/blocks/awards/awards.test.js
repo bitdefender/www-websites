@@ -163,6 +163,21 @@ describe('awards block', () => {
     expect(block.querySelector(':scope > bd-awards')).not.toBeNull();
   });
 
+  it('takes the h4 under the title as the description, as the new design authors it', async () => {
+    const block = await render(`
+      <div>
+        <div class="awards awards-component">
+          <div><div>${picture()}<h3>Award-winning software</h3><h4><strong>Copy</strong></h4></div></div>
+          <div><div>${picture('PCMag')}${picture('AV-TEST')}</div></div>
+        </div>
+        <div class="section-metadata"><div><div>style</div><div>new-design</div></div></div>
+      </div>`);
+    const awards = block.querySelector(':scope > bd-awards');
+    expect(inSlot(awards, 'title').textContent).toBe('Award-winning software');
+    expect(inSlot(awards, 'description').textContent).toBe('Copy');
+    expect(awards.querySelectorAll(':scope > bd-award')).toHaveLength(2);
+  });
+
   it('keeps the authored table for the other variants, and for the SourceForge badges', async () => {
     const plain = await render(legacy);
     expect(plain.querySelector('bd-awards')).toBeNull();

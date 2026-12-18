@@ -13,9 +13,10 @@ import {
  *   row 3        the awards' marks, one picture each
  *   extended:    a row with the footer's heading and paragraph, then a row of
  *                cards, one cell each: [icon] [h3] [paragraph]
- * The plain block is the panel, quotes-cards too: its cards are the footer's.
- * The SourceForge badges, new-design and vsb variants keep the authored
- * table and awards.css.
+ * The plain block is the panel, quotes-cards and new-design too: the
+ * description may be the h4 under the title, and the cards are the footer's.
+ * The SourceForge badges and vsb variants keep the authored table and
+ * awards.css.
  * The block is authored the same with or without the `awards-component` class.
  */
 const APPEARANCES = { 'awards-compact': 'compact-panel', 'awards-extended': 'panel' };
@@ -103,6 +104,10 @@ const buildHeader = (rows) => {
   }
   if (before.length) parts.push(slotted('span', 'eyebrow', before.map(text).join(' ')));
   if (text(title)) parts.push(slotted('bd-h', 'title', text(title), { as: 'h3' }));
+  // a lower heading under the title, as the new design authors the description
+  [...(titleCell?.querySelectorAll(HEADINGS) || [])]
+    .filter((h) => h !== headingEl && text(h))
+    .forEach((h) => parts.push(slotted('bd-p', 'description', text(h))));
   cells
     .filter((cell) => cell !== titleCell && !cell.querySelector(`${HEADINGS}, img`))
     .forEach((cell) => parts.push(...buildDescription(cell)));
@@ -201,11 +206,10 @@ export default async function decorate(block) {
   const section = block.closest('.section');
   const { dynamicAwards, variantIds } = section.dataset;
 
-  // the SourceForge badges, the new design and the VSB have no design system
+  // the SourceForge badges and the VSB have no design system
   // counterpart: those variants keep the table
   const tableVariant = dynamicAwards
-    || block.matches('.vsb')
-    || section.classList.contains('new-design');
+    || block.matches('.vsb');
   if (!tableVariant) {
     const style = Object.keys(APPEARANCES).find((name) => section.classList.contains(name));
     await decorateDs(block, APPEARANCES[style] || 'panel');

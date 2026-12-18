@@ -80,6 +80,7 @@ var buildHeader = (rows) => {
 	}
 	if (before.length) parts.push(slotted("span", "eyebrow", before.map(text).join(" ")));
 	if (text(title)) parts.push(slotted("bd-h", "title", text(title), { as: "h3" }));
+	[...titleCell?.querySelectorAll(HEADINGS) || []].filter((h) => h !== headingEl && text(h)).forEach((h) => parts.push(slotted("bd-p", "description", text(h))));
 	cells.filter((cell) => cell !== titleCell && !cell.querySelector(`${HEADINGS}, img`)).forEach((cell) => parts.push(...buildDescription(cell)));
 	return parts;
 };
@@ -157,7 +158,7 @@ function loadSfBadgeScript(variant) {
 async function decorate(block) {
 	const section = block.closest(".section");
 	const { dynamicAwards, variantIds } = section.dataset;
-	if (!(dynamicAwards || block.matches(".vsb") || section.classList.contains("new-design"))) {
+	if (!(dynamicAwards || block.matches(".vsb"))) {
 		await decorateDs(block, APPEARANCES[Object.keys(APPEARANCES).find((name) => section.classList.contains(name))] || "panel");
 		return;
 	}
