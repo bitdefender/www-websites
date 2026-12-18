@@ -105,7 +105,7 @@
     <url>
         <loc>https://www.bitdefender.com/ro-ro/consumer/awards</loc>
         <priority>0.8</priority>
-        <lastmod>2026-09-23T18:29:24.000Z</lastmod>
+        <lastmod>2026-12-18T13:45:06.000Z</lastmod>
         <xhtml:link rel="alternate" hreflang="ro-ro" href="https://www.bitdefender.com/ro-ro/consumer/awards"/>
         <xhtml:link rel="alternate" hreflang="nl-nl" href="https://www.bitdefender.com/nl-nl/consumer/awards"/>
         <xhtml:link rel="alternate" hreflang="en-in" href="https://www.bitdefender.com/en-in/consumer/awards"/>
@@ -150,6 +150,7 @@
         <xhtml:link rel="alternate" hreflang="de-at" href="https://www.bitdefender.com/de-at/consumer/awards"/>
         <xhtml:link rel="alternate" hreflang="en-sg" href="https://www.bitdefender.com/en-sg/consumer/awards"/>
         <xhtml:link rel="alternate" hreflang="nl-be" href="https://www.bitdefender.com/nl-be/consumer/awards"/>
+        <xhtml:link rel="alternate" hreflang="ja-jp" href="https://www.bitdefender.com/ja-jp/consumer/awards"/>
         <xhtml:link rel="alternate" hreflang="fr-be" href="https://www.bitdefender.com/fr-be/consumer/awards"/>
     </url>
     <url>
@@ -814,7 +815,7 @@
     <url>
         <loc>https://www.bitdefender.com/ro-ro/consumer/premium-security</loc>
         <priority>0.8</priority>
-        <lastmod>2026-11-11T15:00:57.000Z</lastmod>
+        <lastmod>2026-12-15T19:00:19.000Z</lastmod>
         <xhtml:link rel="alternate" hreflang="ro-ro" href="https://www.bitdefender.com/ro-ro/consumer/premium-security"/>
         <xhtml:link rel="alternate" hreflang="nl-nl" href="https://www.bitdefender.com/nl-nl/consumer/premium-security"/>
         <xhtml:link rel="alternate" hreflang="en-in" href="https://www.bitdefender.com/en-in/consumer/premium-security"/>
@@ -879,7 +880,7 @@
     <url>
         <loc>https://www.bitdefender.com/ro-ro/consumer/total-security</loc>
         <priority>0.8</priority>
-        <lastmod>2026-11-10T10:44:09.000Z</lastmod>
+        <lastmod>2026-12-15T18:58:59.000Z</lastmod>
         <xhtml:link rel="alternate" hreflang="ro-ro" href="https://www.bitdefender.com/ro-ro/consumer/total-security"/>
         <xhtml:link rel="alternate" hreflang="nl-nl" href="https://www.bitdefender.com/nl-nl/consumer/total-security"/>
         <xhtml:link rel="alternate" hreflang="en-in" href="https://www.bitdefender.com/en-in/consumer/total-security"/>
@@ -981,7 +982,7 @@
     <url>
         <loc>https://www.bitdefender.com/ro-ro/consumer/ultimate-security</loc>
         <priority>0.8</priority>
-        <lastmod>2026-11-11T15:00:57.000Z</lastmod>
+        <lastmod>2026-12-15T19:03:00.000Z</lastmod>
         <xhtml:link rel="alternate" hreflang="ro-ro" href="https://www.bitdefender.com/ro-ro/consumer/ultimate-security"/>
         <xhtml:link rel="alternate" hreflang="nl-nl" href="https://www.bitdefender.com/nl-nl/consumer/ultimate-security"/>
         <xhtml:link rel="alternate" hreflang="en-in" href="https://www.bitdefender.com/en-in/consumer/ultimate-security"/>
@@ -1817,7 +1818,7 @@
     </url>
     <url>
         <loc>https://www.bitdefender.com/ro-ro/consumer/family-child-safety</loc>
-        <lastmod>2026-12-18T09:04:09.000Z</lastmod>
+        <lastmod>2026-12-18T10:22:54.000Z</lastmod>
         <xhtml:link rel="alternate" hreflang="ro-ro" href="https://www.bitdefender.com/ro-ro/consumer/family-child-safety"/>
         <xhtml:link rel="alternate" hreflang="nl-nl" href="https://www.bitdefender.com/nl-nl/consumer/family-child-safety"/>
         <xhtml:link rel="alternate" hreflang="en-in" href="https://www.bitdefender.com/en-in/consumer/family-child-safety"/>
