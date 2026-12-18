@@ -1,198 +1,198 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T09:36:24.956Z",
+  "generatedAt": "2026-12-18T10:35:12.715Z",
   "redirects": {
     "sha": "7d0bb45978188e1a321998fb64df18d4e2bd5df26dd1daac9729654590d7048d",
     "entries": 1
   },
   "locales": {
     "de-at": {
-      "sha": "41449f43ace512163eb335966491ba75275f861d3bc1eaa3a51433e9f5607328",
-      "rows": 43
+      "sha": "42df4b0b29d7d5fb13b5af633d72deed503c98bb9f2ff9454a5209ecd06f9054",
+      "rows": 44
     },
     "de-ch": {
-      "sha": "63645afa3b799c651aa8768270be9a451e8beccac1bf08ed7b15f996d32e9cb6",
-      "rows": 43
+      "sha": "ed7346b800225ff6b4d56ead372736c8f21added2c9adbd82cb4874a1ca758d8",
+      "rows": 44
     },
     "de-de": {
-      "sha": "265f9bd47d39ac1b51ed4d3730f23d3c805f1517e37b76c99520313d8a7e14de",
-      "rows": 43
+      "sha": "6cf3cd17fdc5dde4480b58e2af7d2943dc8791a4babfc454a863b02e779eaacb",
+      "rows": 44
     },
     "en-ae": {
-      "sha": "5d3f244a7b86ab6d87e97852ca7c9fa1a9c89c87a5df8c841bca1af5ace1e8fd",
-      "rows": 39
+      "sha": "ff9806b8397d2a83f09bd528d815f73010ea00c6080f5df81c78b188ccd961ee",
+      "rows": 40
     },
     "en-au": {
-      "sha": "1bd734746c0baf605f12341ca8adaf4a3e061353b2146b50a230de8fcb8cd25e",
-      "rows": 39
+      "sha": "f8d2b3be2e149d9ef3c4a820137496e0e46386384ac7258f9cb358ac83d4d608",
+      "rows": 40
     },
     "en-bg": {
-      "sha": "9221b314f9d0798746a8822a1a9b22277e7451bfdf2c550f60d4a8a6702755dd",
-      "rows": 39
+      "sha": "42dd93842a056550230ff9ce7e3808178ae8b9f62ba114d85972a5a275571988",
+      "rows": 40
     },
     "en-bz": {
-      "sha": "11f0bc42d5e4a5303af18e89926a6ca8bd0a0a155577e3c70d8e0868ad05650c",
-      "rows": 39
+      "sha": "03a340cdbc9860224983a0253eaed88b8aafc1f27966fca4ff527a7609e870aa",
+      "rows": 40
     },
     "en-ca": {
-      "sha": "0a621454aad9b4aea84843cf98771426d046737a8406948652a60778e8bd8792",
-      "rows": 39
+      "sha": "fd00c4ea44660059a14135690ffff0750342b53c7a2eda5a4550042c7645a1af",
+      "rows": 40
     },
     "en-cz": {
-      "sha": "9a212e7a18efd67dfd59b3c6e177ca67f5d60e2e8af2d9ac7fc4b9aababe91a1",
-      "rows": 39
+      "sha": "fa7341e24765e104fc4b1cff265c2894054ea4d69cdaa4a246a343adee93a962",
+      "rows": 40
     },
     "en-dk": {
-      "sha": "abb7bc9d79863a4a3c75de80139e2a6d64aaba4496326f3bd26d216cfb2aa98a",
-      "rows": 39
+      "sha": "299821af2bebbd98bfc90f11d14696e146332006315146722983a5830675f730",
+      "rows": 40
     },
     "en-gb": {
-      "sha": "10e83601f11d1dc97f9e2528e83920580d6b6787640bc0591d4671245103af92",
-      "rows": 39
+      "sha": "a7756adaefabffa626d1fcabe8a35321297470199ec409aede7e3c75924c0b25",
+      "rows": 40
     },
     "en-hu": {
-      "sha": "b3a3f47032be0a542a287a6ccc60e1c1346d9ea770ff33dffcc5cea494b662cb",
-      "rows": 39
+      "sha": "c18ca0b8daca5144410e196e95eccbdd3a882249755d93902aee79b79770ad12",
+      "rows": 40
     },
     "en-id": {
-      "sha": "c1445e4e16198f26d88217dcbc62e7870b6d369b66b6d93bf10726877a269d2f",
-      "rows": 39
+      "sha": "76ec2977d93ce1d5cc8262f94d255e3aeeca50e3b4c847cc21c40c627804de03",
+      "rows": 40
     },
     "en-il": {
-      "sha": "5687c175ea2fcb9ad9a95aa95148b2698749099346acc6b2ee75dd922054f03d",
-      "rows": 39
+      "sha": "5723ba65723bdc646266a1c87d69c14f708fcc479c8a7f6d0ac5560ef2d78979",
+      "rows": 40
     },
     "en-in": {
-      "sha": "1d6740ea2f69ffa237f9e101addd1d9531a78b98b852b1fc90f2ec4840192530",
-      "rows": 39
+      "sha": "174162b9f573b6321a080de47f239539e7102697860d594785a6648ad6a1dcd4",
+      "rows": 40
     },
     "en-jm": {
-      "sha": "f8a15867eb522d6c40dd7e201b9bf7bc52225786df410e7cd6124ee29075dbd3",
-      "rows": 39
+      "sha": "caa85c86a2832f30ee06547d10a1e218558299d5d45febd3eb66fe9ab4f84cfd",
+      "rows": 40
     },
     "en-kr": {
-      "sha": "5d4d14a6c447f7d2acd8ef2f66578d2b2c6c275a2e1f6f51c860485c53a21aa2",
-      "rows": 39
+      "sha": "2d732ab770c85f99b8e5b902ffbc154422eadc0158b38bb53b9b780b2a9cb73d",
+      "rows": 40
     },
     "en-lv": {
-      "sha": "36d3ec32e0f6b389e42e2d22a458d07c67590c6641c517923e10603ac69c30b8",
-      "rows": 39
+      "sha": "5f00c7ef20b7fc9d92da894a844b052a37287c1d120a018bc5614756980c1cd2",
+      "rows": 40
     },
     "en-mt": {
-      "sha": "be445bade03325bd507369721a1327dddaad91a8f11c94a727b8ebcf7b586300",
-      "rows": 39
+      "sha": "dd4d74b8fba7a5ad1743f282931de59a36883050439ae6a84f0d6ee5f79667e4",
+      "rows": 40
     },
     "en-my": {
-      "sha": "ed3442411c28b2a314e83daae2337644135d2c00c9c956d8783b83a9f410ac1e",
-      "rows": 39
+      "sha": "971d806609ee05f8f102bef94667e941177219cf7741a6ecd77aaecc8132b2fb",
+      "rows": 40
     },
     "en-no": {
-      "sha": "5fc01027ba3e1e8891f862b4b05cc16269d9926f5b542c80d9586e68029a34cf",
-      "rows": 39
+      "sha": "35da78349d414047e6526b5ca004cde25090623866594ad721513c77463a616d",
+      "rows": 40
     },
     "en-nz": {
-      "sha": "1151599834791dd58f85baab7f7e37627e89175ee44ead64753e84955af4111d",
-      "rows": 39
+      "sha": "9301353d6de8a7898664c5bdb093821acfca833082ddb4477c19632bdc483a37",
+      "rows": 40
     },
     "en-ph": {
-      "sha": "a7831366d2459580e0720535c0a1637758f27a032e975afffc903ad6964228f5",
-      "rows": 39
+      "sha": "5bfb5cf3b4e9317a425a9224ad1ff28a99bff6e74328777106fe30c45658325f",
+      "rows": 40
     },
     "en-pl": {
-      "sha": "4cf5fe72584503de4ef73c61991dbccf4cb9edc3f20bfa0cb04f809d5ede328b",
-      "rows": 39
+      "sha": "7f092fc5cd17ec4a32c70b0ef78b743213e3257a437e0794860cdf10671dfa5e",
+      "rows": 40
     },
     "en-sa": {
-      "sha": "fd07c2c9bb8bb01dcec691039d7d27f393f09fb969a3383303412cc36e1e2321",
-      "rows": 39
+      "sha": "013d286bb9e4fe40843f67af3fa2ed724bd185dab8f85f80676d8fad06626717",
+      "rows": 40
     },
     "en-sg": {
-      "sha": "d51ced070bd0d3bc02c6b163a01f4667d4a05ba89b54b64c399f71f2b0ca003b",
-      "rows": 39
+      "sha": "e85c9d77e248f2c1eb17928558cd872fc7557a1c928fc74d4e109849bfd1bdb7",
+      "rows": 40
     },
     "en-th": {
-      "sha": "dabc530c7ed0714ac54aa705cbcc5042dc924eddea2f8c5293ebcab6f86fba42",
-      "rows": 39
+      "sha": "a1b96d9d971e1caff5850807ffa26a06661313366279a2ad158813a9c31e7942",
+      "rows": 40
     },
     "en-us": {
-      "sha": "d51e1f1429e5e3b8a448a4af251e4733b5f369642eb178b5eea656ec34e87f2e",
+      "sha": "d5c77ab7bad258a1a1c41cb9d56caf4f9ddbcaa53eccb0353a30b4c5c58ec6bc",
       "rows": 123
     },
     "en-za": {
-      "sha": "54d49b3f66cc90656871bcbe242375ea5cc172fb6f64c75275d77024dc6537b5",
-      "rows": 39
+      "sha": "9487d16220a9846412e06c0e0594155a3dcd7296afea54d43a118f7c7a78d741",
+      "rows": 40
     },
     "es-bz": {
-      "sha": "11f0bc42d5e4a5303af18e89926a6ca8bd0a0a155577e3c70d8e0868ad05650c",
-      "rows": 39
+      "sha": "03a340cdbc9860224983a0253eaed88b8aafc1f27966fca4ff527a7609e870aa",
+      "rows": 40
     },
     "es-cl": {
-      "sha": "c24672d12a166ac75f427619d78fffcc497a8b4bef786b8e870bf1b71aff56ed",
-      "rows": 34
+      "sha": "900979c286b0960b7f27924bcf891e311defad5adbc09379de520a6c8821cc4d",
+      "rows": 35
     },
     "es-co": {
-      "sha": "d6694370d7bf69a1c852ea3bcd515169327fe2e8aac35439d765600c836c239b",
-      "rows": 34
+      "sha": "9e6de68a3fd189c3d773dc362300bf8061cb8be22899e90c4faa207f7490de2d",
+      "rows": 35
     },
     "es-es": {
-      "sha": "100f5d0c1eff10bf65b2717189b06f3655fee881464a689ea4912fbcf366e7d1",
-      "rows": 37
+      "sha": "a20b91273dd474714122808768160095b2318f3c88fb534341ed1396e64ce4cb",
+      "rows": 38
     },
     "es-mx": {
-      "sha": "1a3b0a4d592ad1ebcb3caf38325e5e4c02ecdada169761012ee9df37986fcfb1",
-      "rows": 34
+      "sha": "fe94af070223505742c99dfd9a17e22710a7f67464a1005825ffd7c2829163d0",
+      "rows": 35
     },
     "es-pe": {
-      "sha": "79c45a62638cf6972055caad26dec04e6d53c6130449f46a0251e56bac57f4e7",
-      "rows": 34
+      "sha": "44589ee3bc5bdb94668ca751ea478081e136cee6b001c629f1149a8ef3eff912",
+      "rows": 35
     },
     "fr-be": {
-      "sha": "aee72dc0be52d9190e1be45b2f2caa8611b5db06709695bf8b7497977ec50e8d",
-      "rows": 44
+      "sha": "f733297a722daec61a3311dd15401cada1a7ed6351af5bedd1d36c3b5694ace8",
+      "rows": 45
     },
     "fr-fr": {
-      "sha": "0ecae3bdc38d3c90e3055b21a1ea68a83733f1b54dc8015a3a2452d45e4a13d7",
-      "rows": 44
+      "sha": "000b7940a12c819ad1ed1e5be856b8827fb48c65567538b44ccf48e516f06b28",
+      "rows": 45
     },
     "it-it": {
-      "sha": "002e3e48ce307b005a61be36232e62cc31a3432bff61f45912472169af67fb22",
-      "rows": 41
+      "sha": "d938abbc0a2124294dc6cdfc19ad98e76f0c53447c789739e057e2928ba3027a",
+      "rows": 42
     },
     "ja-jp": {
-      "sha": "bb6e4fc921c8a621d6ff02dc68e8ad7dc570450839bdb563342e103c871beae9",
-      "rows": 79
+      "sha": "a02f0b4d00384fafc22a535c51189c2dc7396e6b761789e1af5b02851caedc29",
+      "rows": 80
     },
     "nl-be": {
-      "sha": "ef69141c8b63bb0bd9f9f94d1bb3711db8474836b0f1330885f40bb21deb0422",
-      "rows": 34
+      "sha": "f769b42ae6955ecc023d2cde16fbbbfb14a11ea5c01bd270ab969fa99f0a5c09",
+      "rows": 35
     },
     "nl-nl": {
-      "sha": "930b692de445585af86cb0c27abde4a43da0afa6233b2fc3fd62571699a75339",
-      "rows": 34
+      "sha": "9e50ea57771b3dba5417e76320b92e0e62554940e01e070f9e6762d166e3b08a",
+      "rows": 35
     },
     "pt-br": {
-      "sha": "07bd36db3881f3c2c3bdbc63ef281530400feaeca98cacabb6037070056564ac",
-      "rows": 36
+      "sha": "fef6ff4a76e9cba4a1400f2b61be578f70af35c76a0f387e3f8623ab26c622f5",
+      "rows": 37
     },
     "pt-pt": {
-      "sha": "20c80046f63f4473025ab1f08d6c0f1d1a2060a2de83952629cac8925ea33b83",
-      "rows": 36
+      "sha": "6bcc9274e854c9f98cf1b5585ab1f0e7f9881b2a7d3e70c5ec5ffae08c00a5ec",
+      "rows": 37
     },
     "ro-ro": {
-      "sha": "efe9d27943bff3411be43b69a2bb50c6bd9728d22c61d7e36aa30db464f745f2",
-      "rows": 46
+      "sha": "9f646341fa99c24475a682571be6facd1666b326d11a21ef302a505bb4d6d246",
+      "rows": 47
     },
     "sv-se": {
-      "sha": "84e6379f7136a3297633c43e86429688976afe857ffaa1d24741229f7bc25f33",
-      "rows": 33
+      "sha": "689c818c458c7919324c516fb68ef29b55c9eabbe778710501841db9467e7ce2",
+      "rows": 34
     },
     "zh-hk": {
-      "sha": "b2a6533de0cf60c7e23de8878cb6754bc6b8669254624783685ca18609696158",
-      "rows": 31
+      "sha": "eaa4d5524b4bb11a1a595ea7afb6fb37e8f527cff0480e4593b12b1745f0fdeb",
+      "rows": 32
     },
     "zh-tw": {
-      "sha": "e7882d45d2789573acddfcef033d9e897e8d2842d20c78ed9ef4e3bc00ed15be",
-      "rows": 31
+      "sha": "88551b8ba5c7de05b6aa51dda5f55f79d004ff8596ee991459fc7107b63eef06",
+      "rows": 32
     }
   }
 }
