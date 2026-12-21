@@ -461,6 +461,72 @@ describe('hero-banner', () => {
     });
   });
 
+  describe('blue and framed: the design system\'s bd-hero-card', () => {
+    const SOLUTIONS = `${PICTURE}
+      <p>Introducing a new approach to security</p>
+      <h1>Protection that thinks ahead.</h1>
+      <p>Attackers target you across apps and devices.</p>
+      <p>The app is free to download.</p>
+      <p><strong><a class="button primary" href="#how">See how it works</a></strong></p>
+      <p><a class="button" href="#app">Discover the app</a></p>
+      <p>{Dropdown}</p>
+      <p><span class="icon icon-app"></span>The new Bitdefender app.</p>`;
+
+    const slotted = (card) => [...card.children].map((el) => `${el.tagName.toLowerCase()}[${el.slot}]`);
+
+    it('hands the framed card\'s parts to bd-hero-card appearance="framed", in its slots', async () => {
+      const block = await setup(SOLUTIONS, { signature: 'Trusted. Always.' }, 'card framed');
+      const card = block.querySelector(':scope > bd-hero-card');
+      expect(card.getAttribute('appearance')).toBe('framed');
+      expect(card.hasAttribute('background')).toBe(false);
+      expect(block.querySelector('.hero-banner__panel')).toBeNull();
+      expect(block.classList.contains('ds-page-column')).toBe(false);
+      expect(slotted(card)).toEqual([
+        'span[eyebrow]', 'bd-badge[badge]', 'bd-h[title]', 'bd-p[description]', 'bd-p[description]',
+        'bd-button[actions]', 'bd-button[actions]', 'div[caption]', 'picture[media]',
+      ]);
+      // the card sizes the parts: the block sets no level look, appearance or ink on them
+      const title = card.querySelector('bd-h');
+      expect(title.getAttribute('as')).toBe('h1');
+      expect(title.hasAttribute('visual-level')).toBe(false);
+      card.querySelectorAll('bd-p').forEach((p) => {
+        expect(p.hasAttribute('appearance')).toBe(false);
+        expect(p.hasAttribute('color')).toBe(false);
+      });
+      // an icon-led footnote is a row of the icon and its words
+      const caption = card.querySelector('[slot="caption"]');
+      expect(caption.firstElementChild.matches('span.icon')).toBe(true);
+      expect(caption.querySelector('bd-p').textContent).toBe('The new Bitdefender app.');
+      expect(card.querySelector('picture img').getAttribute('fetchpriority')).toBe('high');
+    });
+
+    it('hands the blue card\'s parts to bd-hero-card background="brand": a kicker, facts and the signature last', async () => {
+      const block = await setup(SOLUTIONS, { signature: 'Trusted. Always.' }, 'card blue');
+      const card = block.querySelector(':scope > bd-hero-card');
+      expect(card.getAttribute('background')).toBe('brand');
+      expect(card.hasAttribute('appearance')).toBe(false);
+      expect(slotted(card)).toEqual([
+        'bd-p[badge]', 'bd-h[title]', 'bd-p[description]', 'bd-p[facts]',
+        'bd-button[actions]', 'bd-button[actions]', 'div[caption]', 'span[footer]', 'picture[media]',
+      ]);
+      expect(card.querySelector('[slot="footer"]').textContent).toBe('Trusted. Always.');
+      const [primary, secondary] = card.querySelectorAll('bd-button');
+      expect(primary.getAttribute('appearance')).toBe('accent');
+      // on the brand fill the outline button is the white one
+      expect(secondary.getAttribute('appearance')).toBe('white');
+    });
+
+    it('puts a price and its picker in the card\'s default slot', async () => {
+      const block = await setup(`${PICTURE}<h1>Title</h1><p>{Dropdown}</p>`, {
+        dropdown: 'ps_i/5/1, ps_i/10/1',
+        productnames: 'Premium Security | 5 Devices, Premium Security | 10 Devices',
+      }, 'card framed');
+      const card = block.querySelector('bd-hero-card');
+      expect(card.querySelector(':scope > .hero-banner__selector').slot).toBe('');
+      expect(card.querySelectorAll(':scope > .hero-banner__offer')).toHaveLength(2);
+    });
+  });
+
   describe('defensive decoration', () => {
     it('renders without a picture, as one column', async () => {
       const block = await setup('<h1>Title</h1><p>Text</p>', {});

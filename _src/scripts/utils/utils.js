@@ -1342,6 +1342,35 @@ var slotIcon = (span, { color, size = "2xl" } = {}) => {
 	return icon;
 };
 /**
+* The design system's own drawing for an icon a page names (`:phone:`), as a
+* bd-icon, or null when the design system draws no icon of that name.
+*
+* A name the design system draws is its drawing, in currentColor, whatever
+* the site's /common/icons holds under it: the Omni page's privacy rows and
+* cards name icons the design system draws (phone, chat, web, megaphone,
+* eye-slash, user-circle, user-edit). The caller falls back to the site's
+* file for any other name.
+*
+* @param {string} name the authored icon's name
+* @param {{ color?: string, size?: string }} [options] the icon's ink, else
+*   the brand's text ink; a step of the icon scale, else the drawing's own
+* @returns {Promise<HTMLElement|null>}
+*/
+var dsIconNames;
+var dsIcon = async (name, { color, size } = {}) => {
+	if (!name) return null;
+	dsIconNames ??= import("../../vendor/repobit/dex-system-design/icons.js").then(() => import("../../vendor/repobit/dex-system-design/icons/registry.js")).then(({ iconNames }) => new Set(iconNames())).catch((err) => {
+		console.warn("dsIcon: the design system's icons did not load", err);
+		return /* @__PURE__ */ new Set();
+	});
+	if (!(await dsIconNames).has(name)) return null;
+	const icon = document.createElement("bd-icon");
+	icon.setAttribute("name", name);
+	if (size) icon.setAttribute("size", size);
+	icon.style.color = color || "var(--color-text-brand)";
+	return icon;
+};
+/**
 * The element that holds a section's wrappers: the bd-section a page laid
 * out on the design system's rhythm puts them in, or else the section itself.
 * @param {HTMLElement} section
@@ -1435,13 +1464,84 @@ var toDescription = (p) => {
 	});
 	return lead;
 };
+/** An authored bold-italic run: <em><strong>…</strong></em>, or the two the other way round. */
+var isHighlightRun = (node) => {
+	if (!["EM", "STRONG"].includes(node?.nodeName)) return false;
+	const inner = [...node.childNodes].filter((n) => n.nodeType !== Node.TEXT_NODE || n.textContent.trim());
+	return inner.length === 1 && inner[0].nodeName === (node.nodeName === "EM" ? "STRONG" : "EM");
+};
+/**
+* A heading's words for a bd-h: its text and the line breaks the author put
+* between them, each bold-italic run (the AI pages' highlight) a
+* bd-highlight appearance="ink", the words set in the brand's ink.
+* @param {HTMLElement} heading
+* @returns {Node[]}
+*/
+var headingWords = (heading) => [...heading.childNodes].map((node) => {
+	if (node.nodeName === "BR") return document.createElement("br");
+	if (isHighlightRun(node)) {
+		const highlight = document.createElement("bd-highlight");
+		highlight.setAttribute("appearance", "ink");
+		highlight.textContent = node.textContent;
+		return highlight;
+	}
+	return document.createTextNode(node.textContent);
+});
+/**
+* A paragraph's bold-italic runs as bd-highlight appearance="ink", in place:
+* the AI pages' highlight, in a lead or a statement.
+* @param {HTMLElement} root
+*/
+var highlightRuns = (root) => {
+	root.querySelectorAll("em, strong").forEach((node) => {
+		if (!root.contains(node) || !isHighlightRun(node)) return;
+		const highlight = document.createElement("bd-highlight");
+		highlight.setAttribute("appearance", "ink");
+		highlight.textContent = node.textContent;
+		node.replaceWith(highlight);
+	});
+};
+/**
+* Section Metadata `Style: statement`: a section that says one thing, in
+* large type -- the Omni page's "Each protection sees its piece and stops it.
+* An attack that moves between them belongs to none of them." Its copy
+* paragraphs become bd-p, sized as the section titles are (styles.css), on
+* the design system's rhythm one inset under the section above (it closes
+* that section's thought), each bold-italic run the highlight in the brand's
+* ink.
+* @param {HTMLElement} main
+*/
+var decorateStatementSections = (main) => {
+	main.querySelectorAll(".section.statement").forEach((section) => {
+		const paragraphs = [...section.querySelectorAll(":scope > .default-content-wrapper > p")].filter((p) => !p.matches(".button-container") && p.textContent.trim());
+		if (!paragraphs.length) return;
+		paragraphs.forEach((p) => {
+			const statement = document.createElement("bd-p");
+			statement.className = "statement-copy";
+			statement.setAttribute("appearance", "large");
+			statement.append(...p.childNodes);
+			highlightRuns(statement);
+			p.replaceWith(statement);
+		});
+		wrapSectionInDsSection(section.querySelector("bd-p.statement-copy"))?.setAttribute("without-padding-top", "");
+		import("../../vendor/repobit/dex-system-design/loader.js").then(({ load }) => load(section)).catch((err) => {
+			console.warn("statement: DSN import failed, the statement keeps its authored type", err);
+		});
+	});
+};
+/** Section Metadata `Header Width: full`: the section's centred header drops its measure. */
+var hasFullWidthHeader = (section) => (section?.dataset.headerWidth || "").trim().toLowerCase() === "full";
 /**
 * Turns the default content that opens a block's section (an eyebrow p, an
 * h1-h3 and a lead p) into a bd-section-header, in place, so the wrapper keeps
-* its margins. Button links stay under it. One header per section: the first
+* its margins. A bold-italic run in the heading or the lead is the highlight,
+* set in the brand's ink (bd-highlight appearance="ink"); a split header's
+* lead is every copy paragraph straight after the heading. Button links stay under it. One header per section: the first
 * block to call this claims it. Layout comes from the section's Section
 * Metadata: a `section-header-<layout>` Style (Section-header-split) or a
-* `Header` key.
+* `Header` key. A `Header Width: full` key lets a centred header take the
+* column instead of its narrower measure (bd-section-header `full-width`),
+* for a title whose authored line break does not fit that measure.
 *
 * Until sections are re-authored, a `section-header` block table in the same
 * section is read too, its variant class giving the layout.
@@ -1477,23 +1577,38 @@ var liftSectionHeader = async (block, { layout, defaultLayout } = {}) => {
 	const styleLayout = HEADER_LAYOUTS.find((name) => section.classList.contains(`section-header-${name}`));
 	const legacyLayout = legacy && HEADER_LAYOUTS.find((name) => legacy.classList.contains(name));
 	const requested = (layout || styleLayout || section.dataset.header || legacyLayout || defaultLayout || "").trim().toLowerCase();
+	const leads = lead ? [lead] : [];
+	if (requested === "split") for (let p = lead?.nextElementSibling; isCopy(p); p = p.nextElementSibling) leads.push(p);
 	const header = document.createElement("bd-section-header");
 	if (heading) {
 		const title = document.createElement("bd-h");
 		title.slot = "title";
 		title.setAttribute("as", heading.tagName.toLowerCase());
-		title.textContent = heading.textContent.trim();
+		title.append(...headingWords(heading));
+		title.normalize();
+		const weight = getMetadata("header-weight").trim().toLowerCase();
+		const step = weight === "regular" ? "normal" : weight;
+		if ([
+			"light",
+			"normal",
+			"medium",
+			"semibold"
+		].includes(step)) title.setAttribute("font-weight", step);
 		header.append(title);
 		if (heading.id) header.id = heading.id;
 	}
 	header.setAttribute("layout", HEADER_LAYOUTS.includes(requested) ? requested : "stacked");
+	if (hasFullWidthHeader(section)) header.setAttribute("full-width", "");
 	if (eyebrow) {
 		const text = document.createElement("span");
 		text.slot = "eyebrow";
 		text.textContent = eyebrow.textContent.trim();
 		header.append(text);
 	}
-	if (lead) header.append(toDescription(lead));
+	leads.forEach((p) => {
+		highlightRuns(p);
+		header.append(toDescription(p));
+	});
 	try {
 		const { load } = await import("../../vendor/repobit/dex-system-design/loader.js");
 		await load(header);
@@ -1502,7 +1617,7 @@ var liftSectionHeader = async (block, { layout, defaultLayout } = {}) => {
 	}
 	(heading || eyebrow || lead).replaceWith(header);
 	eyebrow?.remove();
-	lead?.remove();
+	leads.forEach((p) => p.remove());
 	if (source === legacy) {
 		const legacyWrapper = legacy.parentElement;
 		legacyWrapper.classList.replace("section-header-wrapper", "default-content-wrapper");
@@ -1524,10 +1639,45 @@ var fullWidthOnPhone = (...buttons) => {
 	set();
 	tablet?.addEventListener("change", set);
 };
+/** The widths a re-rendered picture offers, each no wider than the upload. */
+var IMAGE_WIDTHS = [
+	750,
+	1200,
+	1600,
+	2e3,
+	2560
+];
+/**
+* Copies an authored picture onto a DS bd-img as a srcset.
+*
+* A block that hands the authored <img> to a bd-img cannot read currentSrc,
+* because the image is lazy and has not loaded when the block decorates. So
+* it used to get the <img>'s own src: the 750px fallback, which a full-width
+* band then stretched to 1292px (more on a 2x screen). This builds the same
+* media-bus URLs at every width up to the uploaded one, and lets the browser
+* pick. The URLs leave out `optimize=medium`, the extra compression that
+* smears small text and bands dark gradients. An SVG or GIF keeps its src.
+*
+* @param {HTMLImageElement} img the authored image
+* @param {HTMLElement} media the bd-img to set src, srcset and sizes on
+*/
+var setImageSources = (img, media) => {
+	const src = img.getAttribute("src") || img.src;
+	media.setAttribute("src", src);
+	const url = new URL(src, window.location.href);
+	if (!/\.(jpe?g|png|webp)$/i.test(url.pathname)) return;
+	const base = `${url.origin}${url.pathname}`;
+	const uploaded = Number(img.getAttribute("width")) || 0;
+	const widths = IMAGE_WIDTHS.filter((width) => !uploaded || width < uploaded);
+	if (uploaded) widths.push(uploaded);
+	media.setAttribute("src", `${base}?width=${widths.at(-1)}&format=webply`);
+	media.setAttribute("srcset", widths.map((width) => `${base}?width=${width}&format=webply ${width}w`).join(", "));
+	media.setAttribute("sizes", "auto, 100vw");
+};
 function onCookiesAccepted(callback) {
 	if (window.adobeDataLayer.getState("ucCategory.functional")) callback();
 	else window.adobeDataLayer.addEventListener("consent_status", () => {
 		if (window.adobeDataLayer.getState("ucCategory.functional")) callback();
 	});
 }
-export { GLOBAL_EVENTS, GLOBAL_V2_LOCALES, IANA_BY_REGION_MAP, addScript, adjustFontSizeUntilTargetHeight, checkIfNotProductPage, createBdContext, createBdOption, createBdProduct, createNanoBlock, createTag, decorateBlockWithRegionId, decorateIcons, decorateLinkWithLinkTrackingId, embedYoutube, fetchIndex, fixExcelFilterZeroes, formatPrice, fullWidthOnPhone, generateLDJsonSchema, generatePageLoadStartedName, generateProductBuyLink, getAemFragmentLocale, getBrowserName, getBuyLinkCountryPrefix, getBuyLinkRef, getCampaignBasedOnLocale, getDatasetFromSection, getDomain, getExperimentDetails, getMetadata, getNanoBlockText, getPageExperimentKey, getPidFromUrl, getPriceLocalMapByLocale, getProductFinding, getProductLinkCountryPrefix, getSectionContent, getUrlPromotion, isView, liftSectionHeader, makeImagePathsAbsolute, matchHeights, onCookiesAccepted, openUrlForOs, pushTrialDownloadToDataLayer, renderNanoBlocks, renderTurnstile, setDataOnBuyLinks, setSectionGround, setUrlParams, shouldABTestsBeDisabled, slotIcon, splitAroundHeading, submitWithTurnstile, trackProduct, wrapChildrenWithStoreContext, wrapSectionInDsSection };
+export { GLOBAL_EVENTS, GLOBAL_V2_LOCALES, IANA_BY_REGION_MAP, IMAGE_WIDTHS, addScript, adjustFontSizeUntilTargetHeight, checkIfNotProductPage, createBdContext, createBdOption, createBdProduct, createNanoBlock, createTag, decorateBlockWithRegionId, decorateIcons, decorateLinkWithLinkTrackingId, decorateStatementSections, dsIcon, embedYoutube, fetchIndex, fixExcelFilterZeroes, formatPrice, fullWidthOnPhone, generateLDJsonSchema, generatePageLoadStartedName, generateProductBuyLink, getAemFragmentLocale, getBrowserName, getBuyLinkCountryPrefix, getBuyLinkRef, getCampaignBasedOnLocale, getDatasetFromSection, getDomain, getExperimentDetails, getMetadata, getNanoBlockText, getPageExperimentKey, getPidFromUrl, getPriceLocalMapByLocale, getProductFinding, getProductLinkCountryPrefix, getSectionContent, getUrlPromotion, hasFullWidthHeader, headingWords, highlightRuns, isView, liftSectionHeader, makeImagePathsAbsolute, matchHeights, onCookiesAccepted, openUrlForOs, pushTrialDownloadToDataLayer, renderNanoBlocks, renderTurnstile, setDataOnBuyLinks, setImageSources, setSectionGround, setUrlParams, shouldABTestsBeDisabled, slotIcon, splitAroundHeading, submitWithTurnstile, trackProduct, wrapChildrenWithStoreContext, wrapSectionInDsSection };
