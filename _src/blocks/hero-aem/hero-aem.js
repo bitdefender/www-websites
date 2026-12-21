@@ -232,7 +232,7 @@ async function decorate(block, options) {
 		richTextCard.innerHTML = "";
 		columnsCardChildren.forEach((col) => col.remove());
 	}
-	if (block.querySelector(".hero-aem-container .hero-aem .hero-aem__card-text p:last-child")) {}
+	block.querySelector(".hero-aem-container .hero-aem .hero-aem__card-text p:last-child");
 	if (signature) {
 		const signatureElement = createTag("div", { class: "signature" });
 		signatureElement.textContent = signature;
