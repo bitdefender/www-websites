@@ -118,7 +118,12 @@ var YouTubeTracker = class {
 				const videoId = iframe.src.split("/embed/")[1].split("?")[0];
 				const player = new window.YT.Player(iframe.id, {
 					videoId,
-					events: { onStateChange: (event) => this.onPlayerStateChange(event, player) }
+					events: {
+						onReady: () => {
+							if (player.getPlayerState?.() === window.YT.PlayerState.PLAYING) this.handlePlayingState(player);
+						},
+						onStateChange: (event) => this.onPlayerStateChange(event, player)
+					}
 				});
 			}, 500);
 		});

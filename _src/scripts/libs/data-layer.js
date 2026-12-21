@@ -1,9 +1,9 @@
-import page_default from "../page.js";
 import user_default from "../user.js";
+import page_default from "../page.js";
+import { AdobeDataLayerService, ButtonClickEvent, PageErrorEvent, PageLoadStartedEvent, ProductLoadedEvent, UserDetectedEvent } from "../../vendor/repobit/dex-data-layer.js";
+import "../../vendor/repobit/dex-utils.js";
 import { generatePageLoadStartedName, getExperimentDetails, getProductFinding } from "../utils/utils.js";
 import { getTargetExperimentDetails } from "../target.js";
-import "../../vendor/repobit/dex-utils.js";
-import { AdobeDataLayerService, ButtonClickEvent, PageErrorEvent, PageLoadStartedEvent, ProductLoadedEvent, UserDetectedEvent } from "../../vendor/repobit/dex-data-layer.js";
 // src/scripts/libs/data-layer.js
 var FranklinProductsLoadedEvent = class extends ProductLoadedEvent {
 	getOptionInfo(option) {
@@ -105,16 +105,31 @@ var resolveUserDetectedEvent = async () => {
 		productFinding: getProductFinding()
 	}));
 };
+var FILE_DOWNLOAD_PATH = /\.(pdf|docx|xlsx)$/i;
+/**
+* The downloaded file's name, when an href points to a pdf, docx or xlsx; otherwise ''.
+* @param {string} href
+*/
+var downloadedFileName = (href) => {
+	try {
+		const { pathname } = new URL(href, window.location.href);
+		return FILE_DOWNLOAD_PATH.test(pathname) ? pathname.substring(pathname.lastIndexOf("/") + 1) : "";
+	} catch {
+		return "";
+	}
+};
 /**
 * for file download links, push a special buttonClick event
+*
+* One listener on the document, which reads the clicked link from the event's composed path:
+* it sees the <a> a design-system component renders in its shadow root (bd-link, bd-button,
+* bd-report-promo's cta-href …), and links added after the page loaded (modals, fragments).
 */
 var handleFileDownloadedEvents = () => {
-	document.querySelectorAll("[href*=\".pdf\"], [href*=\".docx\"], [href*=\".xlsx\"]").forEach((fileLink) => {
-		const hrefPathname = new URL(fileLink).pathname;
-		const filename = hrefPathname.substring(hrefPathname.lastIndexOf("/") + 1);
-		fileLink.addEventListener("click", () => {
-			AdobeDataLayerService.push(new ButtonClickEvent("file downloaded", { asset: filename }));
-		});
+	document.addEventListener("click", (event) => {
+		const link = event.composedPath().find((node) => node instanceof HTMLElement && node.hasAttribute("href"));
+		const filename = link ? downloadedFileName(link.getAttribute("href")) : "";
+		if (filename) AdobeDataLayerService.push(new ButtonClickEvent("file downloaded", { asset: filename }));
 	});
 };
 /**

@@ -1,5 +1,5 @@
-import { getDatasetFromSection, isView } from "../../scripts/utils/utils.js";
 import { debounce } from "../../vendor/repobit/dex-utils.js";
+import { getDatasetFromSection, isView } from "../../scripts/utils/utils.js";
 // src/blocks/marquee/marquee.js
 async function decorate(block) {
 	const defaultBackgroundColor = "#004299";

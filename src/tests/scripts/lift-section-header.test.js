@@ -6,11 +6,11 @@ import { liftSectionHeader, splitAroundHeading } from '../../scripts/utils/utils
 
 // a section as decorateSections leaves it: default content, then a block
 function setupSection({
-  content, header = '', style = '', blocks = 1,
+  content, header = '', headerWidth = '', style = '', blocks = 1,
 }) {
   document.body.innerHTML = `
     <main>
-      <div class="section ${style}" ${header ? `data-header="${header}"` : ''}>
+      <div class="section ${style}" ${header ? `data-header="${header}"` : ''} ${headerWidth ? `data-header-width="${headerWidth}"` : ''}>
         <div class="default-content-wrapper">${content}</div>
         ${Array.from({ length: blocks }, (_, i) => `
           <div class="demo-wrapper"><div class="demo block" data-index="${i}"></div></div>`).join('')}
@@ -86,6 +86,17 @@ describe('liftSectionHeader', () => {
 
     [block] = setupSection({ content: PROVEN, header: 'centered' });
     expect((await liftSectionHeader(block, { layout: 'split' })).getAttribute('layout')).toBe('split');
+  });
+
+  it('drops the measure with a Header Width: full Section Metadata key', async () => {
+    let [block] = setupSection({ content: PROVEN, header: 'centered', headerWidth: 'Full' });
+    expect((await liftSectionHeader(block)).hasAttribute('full-width')).toBe(true);
+
+    [block] = setupSection({ content: PROVEN, header: 'centered' });
+    expect((await liftSectionHeader(block)).hasAttribute('full-width')).toBe(false);
+
+    [block] = setupSection({ content: PROVEN, header: 'centered', headerWidth: 'narrow' });
+    expect((await liftSectionHeader(block)).hasAttribute('full-width')).toBe(false);
   });
 
   it('takes the layout from a section-header-<layout> Section Metadata style', async () => {

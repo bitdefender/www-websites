@@ -41,6 +41,7 @@ const getIcon = (row) => {
   if (name) {
     const icon = document.createElement('bd-img');
     icon.slot = 'icon';
+    icon.setAttribute('fit', 'contain');
     icon.setAttribute('src', `/common/icons/${name}.svg`);
     // the title beside it says what the card is about
     icon.setAttribute('alt', '');
@@ -49,7 +50,10 @@ const getIcon = (row) => {
 
   const picture = row.querySelector('picture');
   const icon = picture && toImg(picture);
-  if (icon) icon.slot = 'icon';
+  if (icon) {
+    icon.slot = 'icon';
+    icon.setAttribute('fit', 'contain');
+  }
   return { icon, picture };
 };
 

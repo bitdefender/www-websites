@@ -15,8 +15,9 @@ The generator requires `GITHUB_TOKEN` because it downloads `src/404-handling/404
 
 ## Change detection (`check-index.js`)
 
-`npm start` takes roughly **three hours**: `create.js` probes every hreflang alternate
-through `checkUrlExists`, which sleeps a random 1–3s per URL, sequentially. That is about
+`npm start` takes **12–15 minutes** in CI: `create.js` probes every hreflang alternate
+through `checkUrlExists`, which sleeps a random 1–3s per URL. Locales run one after another;
+within a locale every page is probed at once, each page's alternates in turn. That is about
 5,500 unique requests against production.
 
 `check-index.js` answers the cheap question first — *has anything that `create.js` actually
@@ -119,7 +120,7 @@ ping nobody.
 
 ### Failure behaviour
 
-Notifications are a nicety and are wired so they can never cost a three-hour regeneration:
+Notifications are a nicety and are wired so they can never cost a whole regeneration:
 
 - a missing `SLACK_WEBHOOK_URL` logs a warning and the run continues
 - a failed POST logs a warning; the PR is already open by then

@@ -1,5 +1,5 @@
-import page_default from "./page.js";
 import { UserAgent } from "../vendor/repobit/dex-utils.js";
+import page_default from "./page.js";
 // src/scripts/lib-franklin.js
 var STICKY_NAVIGATION_SECTION_METADATA_KEY = "sticky-navigation-item";
 var ALL_FRANKLIN_DEV_SUBDOMAINS = [

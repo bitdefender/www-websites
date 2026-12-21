@@ -147,7 +147,7 @@ function generatePassword(length, allowedCharacters) {
 	const randomBuffer = /* @__PURE__ */ new Uint32Array(1);
 	for (let i = 0; i < length; i++) {
 		window.crypto.getRandomValues(randomBuffer);
-		const pos = Math.floor(randomBuffer[0] / 4294967295 * allowed_characters_length);
+		const pos = Math.floor(randomBuffer[0] / 0xffffffff * allowed_characters_length);
 		password = password + allowedCharacters.charAt(pos);
 	}
 	return password;

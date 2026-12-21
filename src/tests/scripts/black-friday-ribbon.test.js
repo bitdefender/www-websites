@@ -10,14 +10,14 @@ vi.mock('../../scripts/lib-franklin.js', async (importOriginal) => ({
   loadCSS: vi.fn(async () => {}),
 }));
 
-const DURING = new Date('2026-11-20T12:00:00+02:00');
-
-// page.js reads the URL once, when it is imported, so each test loads a fresh copy
-const loadRibbon = async (path, now = DURING) => {
+// page.js reads the URL once, when it is imported, so each test loads a fresh copy. The ribbon
+// is switched off in the code; the tests turn it on unless they say otherwise.
+const loadRibbon = async (path, { enabled = true } = {}) => {
   window.history.replaceState({}, '', path);
-  vi.setSystemTime(now);
   vi.resetModules();
-  return import('../../scripts/black-friday/ribbon.js');
+  const ribbon = await import('../../scripts/black-friday/ribbon.js');
+  ribbon.ribbonSwitch.enabled = enabled;
+  return ribbon;
 };
 
 // a decorated main from authored sections, as scripts.js hands it to addBlackFridayRibbon
@@ -42,12 +42,7 @@ const topRibbon = async (path) => {
 };
 
 describe('getBlackFridayRibbon', () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-  });
-
   afterEach(() => {
-    vi.useRealTimers();
     window.history.replaceState({}, '', '/');
   });
 
@@ -71,20 +66,17 @@ describe('getBlackFridayRibbon', () => {
     expect((await loadRibbon('/ja-jp/consumer/vpn')).getBlackFridayRibbon()).toBeNull();
   });
 
-  it('keeps showing the ribbon after Black Friday, since CyberSales has no end date yet', async () => {
-    const path = '/en-us/consumer/vpn';
-    expect((await loadRibbon(path, new Date('2026-12-02T11:00:00+02:00'))).getBlackFridayRibbon()).not.toBeNull();
-    expect((await loadRibbon(path, new Date('2027-01-15T12:00:00+02:00'))).getBlackFridayRibbon()).not.toBeNull();
+  it('shows nothing anywhere while the ribbon is switched off', async () => {
+    vi.resetModules();
+    const { ribbonSwitch } = await import('../../scripts/black-friday/ribbon.js');
+    expect(ribbonSwitch.enabled).toBe(false);
+    expect((await loadRibbon('/en-us/consumer/vpn', { enabled: false })).getBlackFridayRibbon()).toBeNull();
+    expect((await loadRibbon('/de-de/consumer/antivirus', { enabled: false })).getBlackFridayRibbon()).toBeNull();
   });
 });
 
 describe('addBlackFridayRibbon', () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-  });
-
   afterEach(() => {
-    vi.useRealTimers();
     window.history.replaceState({}, '', '/');
   });
 
@@ -133,16 +125,24 @@ describe('addBlackFridayRibbon', () => {
     expect(main.querySelectorAll('.news-bar')).toHaveLength(1);
     expect(isBlackFridayRibbon(main.querySelector('.news-bar'))).toBe(false);
   });
+
+  it('leaves the campaign pages as they are while the ribbon is switched off', async () => {
+    const { addBlackFridayRibbon, isBlackFridayRibbon } = await loadRibbon('/en-us/consumer/vpn', { enabled: false });
+    const main = await decoratedMain(TOP_BLUE, NEWS_BAR);
+    addBlackFridayRibbon(main);
+
+    expect(main.querySelector('.top_blue')).not.toBeNull();
+    expect(main.querySelectorAll('.news-bar')).toHaveLength(1);
+    expect(isBlackFridayRibbon(main.querySelector('.news-bar'))).toBe(false);
+  });
 });
 
 describe('renderBlackFridayRibbon', () => {
   beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['Date'] });
     window.hlx = { codeBasePath: '/_src' };
   });
 
   afterEach(() => {
-    vi.useRealTimers();
     delete window.hlx;
     window.history.replaceState({}, '', '/');
   });

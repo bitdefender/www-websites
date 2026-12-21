@@ -1,9 +1,9 @@
-import page_default from "../../scripts/page.js";
-import { createTag, fullWidthOnPhone, generatePageLoadStartedName, wrapChildrenWithStoreContext, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
-import { openModal } from "../../scripts/scripts.js";
 import { UserAgent } from "../../vendor/repobit/dex-utils.js";
 import { AdobeDataLayerService, ButtonClickEvent } from "../../vendor/repobit/dex-data-layer.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import page_default from "../../scripts/page.js";
+import { createTag, fullWidthOnPhone, generatePageLoadStartedName, wrapChildrenWithStoreContext, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
+import { openModal } from "../../scripts/scripts.js";
 // src/blocks/hero-banner/hero-banner.js
 var DROPDOWN_MARKER = /^\{\s*dropdown\s*\}$/i;
 var whenRendered = (atom) => customElements.whenDefined(atom.localName).then(() => atom.updateComplete);
@@ -138,10 +138,12 @@ function buildSelector(products, names, accessibleName, boxes) {
 }
 function readContent(cell) {
 	const nodes = [...cell.children];
-	const h1 = cell.querySelector("h1");
+	const h1 = cell.querySelector("h1") || cell.querySelector(":scope > h2");
 	const picture = cell.querySelector("picture");
 	const h1Index = nodes.indexOf(h1);
-	const productName = h1Index > 0 ? nodes.slice(0, h1Index).reverse().find((el) => /^H[2-6]$/.test(el.tagName)) : null;
+	const before = h1Index > 0 ? nodes.slice(0, h1Index) : [];
+	const productName = before.reverse().find((el) => /^H[2-6]$/.test(el.tagName)) || null;
+	const badge = before.find((el) => el.tagName === "P" && el.textContent.trim() && !el.querySelector("picture") && !isButtonsOnly(el)) || null;
 	const after = h1Index >= 0 ? nodes.slice(h1Index + 1) : nodes;
 	const markerIndex = after.findIndex((el) => DROPDOWN_MARKER.test(el.textContent.trim()));
 	const body = markerIndex >= 0 ? after.slice(0, markerIndex) : after;
@@ -154,6 +156,7 @@ function readContent(cell) {
 		h1,
 		picture,
 		productName,
+		badge,
 		description: rest(body),
 		disclaimer: rest(tail),
 		marks,
@@ -195,28 +198,107 @@ function unbold(el) {
 	el.querySelectorAll("strong, b").forEach((bold) => bold.replaceWith(...bold.childNodes));
 	return el;
 }
-function decorate(block) {
-	wrapSectionInDsSection(block);
-	const settings = { ...block.closest(".section")?.dataset || {} };
-	const { signature, hardcodedLink, linksOpenInNewTab } = settings;
-	const content = readContent(block.querySelector(":scope > div > div") || block);
-	const products = parseProducts(settings.dropdown);
-	const names = parseProductNames(settings.productnames);
-	const isProductLook = block.classList.contains("product") || !block.classList.contains("card") && (!!content.productName || products.length === 1);
-	block.classList.add(isProductLook ? "hero-banner--product" : "hero-banner--card");
-	if (!content.picture) block.classList.add("hero-banner--no-media");
+function buildHeroCard(block, content, products, names, settings, { isBlue }) {
+	const { signature } = settings;
+	const card = createTag("bd-hero-card", isBlue ? { background: "brand" } : { appearance: "framed" });
+	if (!isBlue && signature) card.append(createTag("span", { slot: "eyebrow" }, signature));
+	if (content.badge) card.append(isBlue ? toAtom("bd-p", content.badge, {
+		slot: "badge",
+		class: "hero-banner__kicker"
+	}) : toAtom("bd-badge", content.badge, {
+		slot: "badge",
+		class: "hero-banner__tag",
+		variant: "brand",
+		appearance: "fill",
+		size: "lg"
+	}));
+	if (content.productName) card.append(toAtom("bd-h", content.productName, {
+		slot: "badge",
+		class: "hero-banner__product",
+		as: content.productName.tagName.toLowerCase(),
+		"visual-level": "h4",
+		color: "primary"
+	}));
+	if (content.h1) card.append(toAtom("bd-h", content.h1, {
+		slot: "title",
+		class: "hero-banner__title",
+		as: content.h1.tagName.toLowerCase()
+	}));
+	content.description.forEach((el, index) => card.append(toAtom("bd-p", /^H[1-6]$/.test(el.tagName) ? unbold(el) : el, { slot: isBlue && index > 0 ? "facts" : "description" })));
+	if (products.length) {
+		const boxes = products.map((product, index) => {
+			const box = buildPriceBox(product, names[index]?.details, settings);
+			box.hidden = index > 0;
+			return box;
+		});
+		if (products.length > 1) {
+			const accessibleName = (content.description[0] || content.h1)?.textContent.trim();
+			card.append(buildSelector(products, names, accessibleName, boxes));
+		}
+		card.append(...boxes);
+	} else card.append(...[...buildCtas({
+		...settings,
+		hasProduct: false
+	}).children]);
+	content.ctas.flatMap((paragraph) => [...paragraph.querySelectorAll("a")]).map(authoredCta).forEach((cta) => {
+		if (isBlue && cta.classList.contains("hero-banner__cta--secondary")) cta.setAttribute("appearance", "white");
+		card.append(cta);
+	});
+	card.querySelectorAll(":scope > bd-button").forEach((cta) => {
+		cta.slot = "actions";
+	});
+	content.disclaimer.forEach((el) => {
+		const line = toAtom("bd-p", el);
+		const icon = line.firstElementChild;
+		if (!(icon?.matches("span.icon") && ![...line.childNodes].slice(0, [...line.childNodes].indexOf(icon)).some((node) => node.textContent.trim()))) {
+			line.slot = "caption";
+			card.append(line);
+			return;
+		}
+		const row = createTag("div", { slot: "caption" });
+		row.append(icon, line);
+		card.append(row);
+	});
+	if (isBlue && signature) card.append(createTag("span", { slot: "footer" }, signature));
+	content.marks.forEach((paragraph) => paragraph.querySelectorAll("picture").forEach((picture) => {
+		picture.slot = "marks";
+		card.append(picture);
+	}));
+	if (content.picture) {
+		const img = content.picture.querySelector("img");
+		if (img) {
+			img.loading = "eager";
+			img.setAttribute("fetchpriority", "high");
+		}
+		content.picture.slot = "media";
+		card.append(content.picture);
+	}
+	block.replaceChildren(card);
+}
+function buildPanel(block, content, products, names, settings, isProductLook) {
+	const { signature } = settings;
 	const copy = createTag("div", { class: "hero-banner__content" });
 	if (!isProductLook && signature) copy.append(createTag("p", { class: "hero-banner__eyebrow" }, signature));
+	if (content.badge) copy.append(toAtom("bd-badge", content.badge, {
+		class: "hero-banner__tag",
+		variant: "brand",
+		appearance: "fill",
+		size: "lg"
+	}));
 	if (content.productName) copy.append(toAtom("bd-h", content.productName, {
 		class: "hero-banner__product",
 		as: content.productName.tagName.toLowerCase(),
 		"visual-level": "h4",
 		color: "primary"
 	}));
-	if (content.h1) copy.append(toAtom("bd-h", content.h1, {
-		class: "hero-banner__title",
-		as: "h1"
-	}));
+	if (content.h1) {
+		const level = content.h1.tagName.toLowerCase();
+		copy.append(toAtom("bd-h", content.h1, {
+			class: "hero-banner__title",
+			as: level,
+			...level !== "h1" ? { "visual-level": "h1" } : {}
+		}));
+	}
 	if (content.description.length) {
 		const description = createTag("div", { class: "hero-banner__description" });
 		description.append(...content.description.map((el) => toAtom("bd-p", /^H[1-6]$/.test(el.tagName) ? unbold(el) : el)));
@@ -247,10 +329,17 @@ function decorate(block) {
 	}
 	if (content.disclaimer.length) {
 		const disclaimer = createTag("div", { class: "hero-banner__disclaimer" });
-		disclaimer.append(...content.disclaimer.map((el) => toAtom("bd-p", el, {
-			appearance: "xsmall",
-			color: "muted"
-		})));
+		disclaimer.append(...content.disclaimer.map((el) => {
+			const line = toAtom("bd-p", el, {
+				appearance: "xsmall",
+				color: "muted"
+			});
+			const icon = line.firstElementChild;
+			if (!(icon?.matches("span.icon") && ![...line.childNodes].slice(0, [...line.childNodes].indexOf(icon)).some((node) => node.textContent.trim()))) return line;
+			const row = createTag("div", { class: "hero-banner__note" });
+			row.append(icon, line);
+			return row;
+		}));
 		copy.append(disclaimer);
 	}
 	if (content.marks.length) {
@@ -262,7 +351,26 @@ function decorate(block) {
 	const panel = createTag("div", { class: "hero-banner__panel" });
 	panel.append(copy, buildMedia(content.picture, signature, isProductLook));
 	block.replaceChildren(panel);
-	const img = block.querySelector(".hero-banner__media img");
+}
+async function decorate(block) {
+	wrapSectionInDsSection(block);
+	const settings = { ...block.closest(".section")?.dataset || {} };
+	const { hardcodedLink, linksOpenInNewTab } = settings;
+	const content = readContent(block.querySelector(":scope > div > div") || block);
+	const products = parseProducts(settings.dropdown);
+	const names = parseProductNames(settings.productnames);
+	const isProductLook = block.classList.contains("product") || !block.classList.contains("card") && (!!content.productName || products.length === 1);
+	block.classList.add(isProductLook ? "hero-banner--product" : "hero-banner--card");
+	if (!content.picture) block.classList.add("hero-banner--no-media");
+	const isBlue = !isProductLook && block.classList.contains("blue");
+	if (isBlue) block.classList.add("hero-banner--blue");
+	const isFramed = !isProductLook && !isBlue && block.classList.contains("framed");
+	if (isFramed) block.classList.add("hero-banner--framed");
+	if (isBlue || isFramed) {
+		await import("../../vendor/repobit/dex-system-design/hero-card.js");
+		buildHeroCard(block, content, products, names, settings, { isBlue });
+	} else buildPanel(block, content, products, names, settings, isProductLook);
+	const img = block.querySelector("img[fetchpriority=\"high\"]");
 	if (img && !img.complete) {
 		img.addEventListener("load", () => loadAtoms(block), { once: true });
 		img.addEventListener("error", () => loadAtoms(block), { once: true });

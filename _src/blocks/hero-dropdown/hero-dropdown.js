@@ -1,8 +1,8 @@
+import { UserAgent } from "../../vendor/repobit/dex-utils.js";
+import { AdobeDataLayerService, ButtonClickEvent } from "../../vendor/repobit/dex-data-layer.js";
 import page_default from "../../scripts/page.js";
 import { createNanoBlock, createTag, generatePageLoadStartedName, renderNanoBlocks, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
 import { detectModalButtons } from "../../scripts/scripts.js";
-import { UserAgent } from "../../vendor/repobit/dex-utils.js";
-import { AdobeDataLayerService, ButtonClickEvent } from "../../vendor/repobit/dex-data-layer.js";
 // src/blocks/hero-dropdown/hero-dropdown.js
 function buildHeroDropdownBlock(element) {
 	const picture = element.querySelector("picture");
@@ -44,8 +44,8 @@ function createPriceBox({ code, discounttext, buyButtonText, secondButtonText, s
       </strong>
     </div>
     <div class="buttons">
-      <a  ${hardcodedLink && UserAgent.browser === "edge" && microsoftEdgeLink ? `href="${microsoftEdgeLink}"` : `${hardcodedLink ? `href="${hardcodedLink}"` : `href="#" data-store-render data-store-buy-link="${trialDuration || ""}"`}`} class="button primary-button">
-        <span class="button-text">${buyButtonText}</span>
+      <a  ${hardcodedLink && UserAgent.browser === "edge" && microsoftEdgeLink ? `href="${microsoftEdgeLink}"` : `${hardcodedLink ? `href="${hardcodedLink}"` : `href="#" data-store-render data-store-buy-link="${buyButtonText.includes("skip_trial") ? "" : trialDuration || ""}"`}`} class="button primary-button">
+        <span class="button-text">${buyButtonText.replace(/skip_trial/g, "").trim()}</span>
       </a>
       ${secondButtonText && secondButtonLink ? `
         <a href="${secondButtonLink}" class="button secondary-button ${secondButtonLink.includes("fragments") ? "modal" : ""}">

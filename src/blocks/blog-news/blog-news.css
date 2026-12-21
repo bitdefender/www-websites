@@ -218,7 +218,7 @@
     }
 }
 
-@media (min-width: 1440px){
+@media (width >= 1400px) {
     .blog-news .blog-grid{
         grid-template-columns: repeat(3, 1fr)
     }

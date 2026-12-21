@@ -19,7 +19,10 @@ import { openModal } from '../../scripts/scripts.js';
  * Authored content, one cell:
  *   picture                  the media panel
  *   heading before the h1    the product name (e.g. "Bitdefender Ultimate Security")
- *   h1                       the value prop
+ *   paragraph before the h1  a badge over the title ("Introducing a new approach to
+ *                            security"); in the blue look, the eyebrow's words instead
+ *   h1                       the value prop. A hero further down the page, which may not
+ *                            take the page's one h1, has an h2 instead, drawn the same
  *   anything until {Dropdown} the description
  *   {Dropdown}               where the price and the CTAs go
  *   anything after it         the disclaimer
@@ -36,7 +39,11 @@ import { openModal } from '../../scripts/scripts.js';
  *
  * The look follows the content: a product name or a single product gives the product look
  * (white, the signature over the image), otherwise it is the card look (grey card, signature
- * as the eyebrow). The block classes `product` and `card` force one.
+ * as the eyebrow). The block classes `product` and `card` force one. `blue` and `framed`
+ * are the design system's bd-hero-card, which draws the card and sizes every part: `blue`
+ * is background="brand" (Figma 1179:4893), the card on the brand fill with the signature
+ * closing the copy; `framed` is appearance="framed" (Figma 1179:4660), the image in its own
+ * frame. This block only hands the authored parts to the card's slots.
  *
  * Text, controls and the badge are dex-system-design atoms (bd-h, bd-p, bd-select,
  * bd-button, bd-badge), each drawn by its own attributes; the layout around them is this
@@ -238,13 +245,16 @@ function buildSelector(products, names, accessibleName, boxes) {
 // The authored cell, split into the parts the design places
 function readContent(cell) {
   const nodes = [...cell.children];
-  const h1 = cell.querySelector('h1');
+  // the title: the page's h1, or an h2 in a hero lower down the page
+  const h1 = cell.querySelector('h1') || cell.querySelector(':scope > h2');
   const picture = cell.querySelector('picture');
   const h1Index = nodes.indexOf(h1);
 
-  const productName = h1Index > 0
-    ? nodes.slice(0, h1Index).reverse().find((el) => /^H[2-6]$/.test(el.tagName))
-    : null;
+  const before = h1Index > 0 ? nodes.slice(0, h1Index) : [];
+  const productName = before.reverse().find((el) => /^H[2-6]$/.test(el.tagName)) || null;
+  // a paragraph of words before the title, the badge over it
+  const badge = before.find((el) => el.tagName === 'P' && el.textContent.trim()
+    && !el.querySelector('picture') && !isButtonsOnly(el)) || null;
 
   const after = h1Index >= 0 ? nodes.slice(h1Index + 1) : nodes;
   const markerIndex = after.findIndex((el) => DROPDOWN_MARKER.test(el.textContent.trim()));
@@ -261,6 +271,7 @@ function readContent(cell) {
     h1,
     picture,
     productName,
+    badge,
     description: rest(body),
     disclaimer: rest(tail),
     marks,
@@ -316,33 +327,121 @@ function unbold(el) {
   return el;
 }
 
-export default function decorate(block) {
-  // the section on the design system's rhythm, both insets kept: neither look is a band
-  // that must meet the site menu (the card sits inside the page column, the product look
-  // has no ground), so the hero stands the section inset clear of it like any section
-  wrapSectionInDsSection(block);
+/*
+ * The blue and framed cards: the design system's bd-hero-card draws the card, the image
+ * and the type of every part; the block puts the authored parts in its slots.
+ */
+function buildHeroCard(block, content, products, names, settings, { isBlue }) {
+  const { signature } = settings;
+  const card = createTag('bd-hero-card', isBlue ? { background: 'brand' } : { appearance: 'framed' });
 
-  const section = block.closest('.section');
-  const settings = { ...(section?.dataset || {}) };
-  const {
-    signature, hardcodedLink, linksOpenInNewTab,
-  } = settings;
+  if (!isBlue && signature) card.append(createTag('span', { slot: 'eyebrow' }, signature));
+  if (content.badge) {
+    card.append(isBlue
+      ? toAtom('bd-p', content.badge, { slot: 'badge', class: 'hero-banner__kicker' })
+      : toAtom('bd-badge', content.badge, {
+        slot: 'badge', class: 'hero-banner__tag', variant: 'brand', appearance: 'fill', size: 'lg',
+      }));
+  }
+  if (content.productName) {
+    card.append(toAtom('bd-h', content.productName, {
+      slot: 'badge',
+      class: 'hero-banner__product',
+      as: content.productName.tagName.toLowerCase(),
+      'visual-level': 'h4',
+      color: 'primary',
+    }));
+  }
+  if (content.h1) {
+    // the card sets the title's size; the authored level stays
+    card.append(toAtom('bd-h', content.h1, {
+      slot: 'title', class: 'hero-banner__title', as: content.h1.tagName.toLowerCase(),
+    }));
+  }
 
-  const cell = block.querySelector(':scope > div > div') || block;
-  const content = readContent(cell);
-  const products = parseProducts(settings.dropdown);
-  const names = parseProductNames(settings.productnames);
+  // the blue card's first paragraph is its description, the rest its facts
+  content.description.forEach((el, index) => card.append(toAtom(
+    'bd-p',
+    /^H[1-6]$/.test(el.tagName) ? unbold(el) : el,
+    { slot: isBlue && index > 0 ? 'facts' : 'description' },
+  )));
 
-  // the single-product hero carries the signature on its image, with or without a name
-  const isProductLook = block.classList.contains('product')
-    || (!block.classList.contains('card') && (!!content.productName || products.length === 1));
-  block.classList.add(isProductLook ? 'hero-banner--product' : 'hero-banner--card');
-  if (!content.picture) block.classList.add('hero-banner--no-media');
+  if (products.length) {
+    const boxes = products.map((product, index) => {
+      const box = buildPriceBox(product, names[index]?.details, settings);
+      box.hidden = index > 0;
+      return box;
+    });
+    if (products.length > 1) {
+      const accessibleName = (content.description[0] || content.h1)?.textContent.trim();
+      card.append(buildSelector(products, names, accessibleName, boxes));
+    }
+    card.append(...boxes);
+  } else {
+    card.append(...[...buildCtas({ ...settings, hasProduct: false }).children]);
+  }
 
+  content.ctas.flatMap((paragraph) => [...paragraph.querySelectorAll('a')])
+    .map(authoredCta)
+    .forEach((cta) => {
+      // on the brand fill the outline button is the white one
+      if (isBlue && cta.classList.contains('hero-banner__cta--secondary')) cta.setAttribute('appearance', 'white');
+      card.append(cta);
+    });
+  // a CTA outside a price box is one of the card's actions
+  card.querySelectorAll(':scope > bd-button').forEach((cta) => { cta.slot = 'actions'; });
+
+  content.disclaimer.forEach((el) => {
+    const line = toAtom('bd-p', el);
+    // a line that opens on an icon is a row: the icon, then the words beside it
+    const icon = line.firstElementChild;
+    const leads = icon?.matches('span.icon') && ![...line.childNodes]
+      .slice(0, [...line.childNodes].indexOf(icon))
+      .some((node) => node.textContent.trim());
+    if (!leads) {
+      line.slot = 'caption';
+      card.append(line);
+      return;
+    }
+    const row = createTag('div', { slot: 'caption' });
+    row.append(icon, line);
+    card.append(row);
+  });
+
+  if (isBlue && signature) card.append(createTag('span', { slot: 'footer' }, signature));
+
+  content.marks.forEach((paragraph) => paragraph.querySelectorAll('picture')
+    .forEach((picture) => {
+      picture.slot = 'marks';
+      card.append(picture);
+    }));
+
+  if (content.picture) {
+    const img = content.picture.querySelector('img');
+    if (img) {
+      img.loading = 'eager';
+      img.setAttribute('fetchpriority', 'high');
+    }
+    content.picture.slot = 'media';
+    card.append(content.picture);
+  }
+
+  block.replaceChildren(card);
+}
+
+// The product and plain card looks: the block's own panel, the copy beside the media
+function buildPanel(block, content, products, names, settings, isProductLook) {
+  const { signature } = settings;
   const copy = createTag('div', { class: 'hero-banner__content' });
 
+  // the card's signature is its eyebrow
   if (!isProductLook && signature) {
     copy.append(createTag('p', { class: 'hero-banner__eyebrow' }, signature));
+  }
+  if (content.badge) {
+    copy.append(toAtom('bd-badge', content.badge, {
+      class: 'hero-banner__tag', variant: 'brand', appearance: 'fill', size: 'lg',
+    }));
   }
   if (content.productName) {
     // the authored level stays: the page owns the outline. The name is drawn at the h4 role
@@ -355,8 +454,13 @@ export default function decorate(block) {
     }));
   }
   if (content.h1) {
-    // the page's one h1, drawn at the h1 role its level gives it
-    copy.append(toAtom('bd-h', content.h1, { class: 'hero-banner__title', as: 'h1' }));
+    // the page's one h1, drawn at the h1 role; an h2 title keeps its level and that look
+    const level = content.h1.tagName.toLowerCase();
+    copy.append(toAtom('bd-h', content.h1, {
+      class: 'hero-banner__title',
+      as: level,
+      ...(level !== 'h1' ? { 'visual-level': 'h1' } : {}),
+    }));
   }
 
   if (content.description.length) {
@@ -398,7 +502,19 @@ export default function decorate(block) {
 
   if (content.disclaimer.length) {
     const disclaimer = createTag('div', { class: 'hero-banner__disclaimer' });
-    disclaimer.append(...content.disclaimer.map((el) => toAtom('bd-p', el, { appearance: 'xsmall', color: 'muted' })));
+    disclaimer.append(...content.disclaimer.map((el) => {
+      // the small print
+      const line = toAtom('bd-p', el, { appearance: 'xsmall', color: 'muted' });
+      // a line that opens on an icon is a row: the icon, then the words centred beside it
+      const icon = line.firstElementChild;
+      const leads = icon?.matches('span.icon') && ![...line.childNodes]
+        .slice(0, [...line.childNodes].indexOf(icon))
+        .some((node) => node.textContent.trim());
+      if (!leads) return line;
+      const row = createTag('div', { class: 'hero-banner__note' });
+      row.append(icon, line);
+      return row;
+    }));
     copy.append(disclaimer);
   }
 
@@ -414,10 +530,46 @@ export default function decorate(block) {
   const panel = createTag('div', { class: 'hero-banner__panel' });
   panel.append(copy, buildMedia(content.picture, signature, isProductLook));
   block.replaceChildren(panel);
+}
+
+export default async function decorate(block) {
+  // the section on the design system's rhythm, both insets kept: neither look is a band
+  // that must meet the site menu (the card sits inside the page column, the product look
+  // has no ground), so the hero stands the section inset clear of it like any section
+  wrapSectionInDsSection(block);
+
+  const section = block.closest('.section');
+  const settings = { ...(section?.dataset || {}) };
+  const { hardcodedLink, linksOpenInNewTab } = settings;
+
+  const cell = block.querySelector(':scope > div > div') || block;
+  const content = readContent(cell);
+  const products = parseProducts(settings.dropdown);
+  const names = parseProductNames(settings.productnames);
+
+  // the single-product hero carries the signature on its image, with or without a name
+  const isProductLook = block.classList.contains('product')
+    || (!block.classList.contains('card') && (!!content.productName || products.length === 1));
+  block.classList.add(isProductLook ? 'hero-banner--product' : 'hero-banner--card');
+  if (!content.picture) block.classList.add('hero-banner--no-media');
+
+  const isBlue = !isProductLook && block.classList.contains('blue');
+  if (isBlue) block.classList.add('hero-banner--blue');
+  const isFramed = !isProductLook && !isBlue && block.classList.contains('framed');
+  if (isFramed) block.classList.add('hero-banner--framed');
+
+  if (isBlue || isFramed) {
+    // the card draws the hero, so it is defined before the hero shows; its atoms wait
+    // for the image, as below
+    await import('@repobit/dex-system-design/hero-card');
+    buildHeroCard(block, content, products, names, settings, { isBlue });
+  } else {
+    buildPanel(block, content, products, names, settings, isProductLook);
+  }
 
   // the image is the LCP: on a slow connection the atoms would share its bandwidth, so they
   // load once it has, and until then the CSS draws them
-  const img = block.querySelector('.hero-banner__media img');
+  const img = block.querySelector('img[fetchpriority="high"]');
   if (img && !img.complete) {
     img.addEventListener('load', () => loadAtoms(block), { once: true });
     img.addEventListener('error', () => loadAtoms(block), { once: true });

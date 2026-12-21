@@ -1,5 +1,5 @@
-import { splitAroundHeading, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { splitAroundHeading, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/brand-hero/brand-hero.js
 var DS_ICONS = [
 	"home",
