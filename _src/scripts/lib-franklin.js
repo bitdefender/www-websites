@@ -369,11 +369,43 @@ function readBlockConfig(block) {
 	return config;
 }
 /**
+* Puts back the space after commas that server-side processing removes ("a, b" -> "a,b").
+* Leaves URLs alone and commas between digits (1,000 / 49,99).
+* @param {string} value
+* @returns {string}
+*/
+function restoreCommaSpaces(value) {
+	if (/^(https?:|\/)/.test(value)) return value;
+	return value.replace(/,(?=\S)/g, (comma, i, text) => /\d/.test(text[i - 1]) && /\d/.test(text[i + 1]) ? comma : ", ");
+}
+/**
+* Sites created on or after 2026-05-01 render with aem's rendering version 2, which applies
+* Section Metadata on the server (helix-html-pipeline extract-section-metadata.js): there is no
+* .section-metadata block; style becomes classes, id the section id, and every other row a
+* data-* attribute named with toMetaName (dashes not collapsed), its comma-separated parts
+* trimmed and joined with ','. da-www-websites is such a site, and only Adobe can change the
+* version. This maps that output onto what the block path in decorateSections produces, so
+* blocks see the same section on both sites. Call it before the section gets its own data-*.
+* @param {Element} section A section that has not been decorated yet
+*/
+function normalizeServerSectionMetadata(section) {
+	[...section.attributes].filter(({ name }) => name.startsWith("data-")).forEach(({ name, value }) => {
+		section.removeAttribute(name);
+		const key = toClassName(name.substring(5));
+		const text = restoreCommaSpaces(value);
+		if (key === STICKY_NAVIGATION_SECTION_METADATA_KEY) {
+			if (!section.id) section.id = `section-${toClassName(text)}`;
+			section.dataset[STICKY_NAVIGATION_DATASET_KEY] = text;
+		} else section.dataset[toCamelCase(key)] = text;
+	});
+}
+/**
 * Decorates all sections in a container element.
 * @param {Element} main The container element
 */
 function decorateSections(main) {
 	main.querySelectorAll(":scope > div").forEach((section) => {
+		normalizeServerSectionMetadata(section);
 		const wrappers = [];
 		let defaultContent = false;
 		[...section.children].forEach((e) => {
@@ -393,7 +425,7 @@ function decorateSections(main) {
 		if (sectionMeta) {
 			const meta = readBlockConfig(sectionMeta);
 			Object.keys(meta).forEach((key) => {
-				if (key === "style") meta.style.split(",").map((style) => toClassName(style.trim())).forEach((style) => section.classList.add(style));
+				if (key === "style") meta.style.split(",").map((style) => toClassName(style.trim()).replaceAll("_", "-")).forEach((style) => section.classList.add(style));
 				else if (key === STICKY_NAVIGATION_SECTION_METADATA_KEY) {
 					section.id = `section-${toClassName(meta[key])}`;
 					section.dataset[STICKY_NAVIGATION_DATASET_KEY] = meta[key];
@@ -864,4 +896,4 @@ function init() {
 	});
 }
 init();
-export { ALL_FRANKLIN_DEV_SUBDOMAINS, STICKY_NAVIGATION_DATASET_KEY, buildBlock, createOptimizedPicture, decorateBlock, decorateBlocks, decorateButtons, decorateIcons, decorateSections, decorateTags, decorateTemplateAndTheme, executionContext, getAllMetadata, getMetadata, loadBlock, loadBlocks, loadCSS, loadFooter, loadHeader, normalizeHeadings, readBlockConfig, sampleRUM, setImageDimensions, setup, toCamelCase, toClassName, updateSectionStatus, updateSectionsStatus, waitForLCP };
+export { ALL_FRANKLIN_DEV_SUBDOMAINS, STICKY_NAVIGATION_DATASET_KEY, buildBlock, createOptimizedPicture, decorateBlock, decorateBlocks, decorateButtons, decorateIcons, decorateSections, decorateTags, decorateTemplateAndTheme, executionContext, getAllMetadata, getMetadata, loadBlock, loadBlocks, loadCSS, loadFooter, loadHeader, normalizeHeadings, normalizeServerSectionMetadata, readBlockConfig, sampleRUM, setImageDimensions, setup, toCamelCase, toClassName, updateSectionStatus, updateSectionsStatus, waitForLCP };

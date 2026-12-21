@@ -99,7 +99,7 @@ function addBlackFridayRibbon(main) {
 		firstSection.classList.add(RIBBON_SECTION_CLASS);
 		return;
 	}
-	if (firstSection?.classList.contains("top_blue")) firstSection.remove();
+	if (firstSection?.classList.contains("top-blue")) firstSection.remove();
 	const container = document.createElement("div");
 	container.innerHTML = "<div><div class=\"news-bar\"><div><div></div></div></div></div>";
 	decorateSections(container);

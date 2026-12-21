@@ -430,11 +430,51 @@ export function readBlockConfig(block) {
 }
 
 /**
+ * Puts back the space after commas that server-side processing removes ("a, b" -> "a,b").
+ * Leaves URLs alone and commas between digits (1,000 / 49,99).
+ * @param {string} value
+ * @returns {string}
+ */
+function restoreCommaSpaces(value) {
+  if (/^(https?:|\/)/.test(value)) return value;
+  return value.replace(/,(?=\S)/g, (comma, i, text) => (
+    /\d/.test(text[i - 1]) && /\d/.test(text[i + 1]) ? comma : ', '));
+}
+
+/**
+ * Sites created on or after 2026-05-01 render with aem's rendering version 2, which applies
+ * Section Metadata on the server (helix-html-pipeline extract-section-metadata.js): there is no
+ * .section-metadata block; style becomes classes, id the section id, and every other row a
+ * data-* attribute named with toMetaName (dashes not collapsed), its comma-separated parts
+ * trimmed and joined with ','. da-www-websites is such a site, and only Adobe can change the
+ * version. This maps that output onto what the block path in decorateSections produces, so
+ * blocks see the same section on both sites. Call it before the section gets its own data-*.
+ * @param {Element} section A section that has not been decorated yet
+ */
+export function normalizeServerSectionMetadata(section) {
+  [...section.attributes]
+    .filter(({ name }) => name.startsWith('data-'))
+    .forEach(({ name, value }) => {
+      section.removeAttribute(name);
+      const key = toClassName(name.substring('data-'.length));
+      const text = restoreCommaSpaces(value);
+      if (key === STICKY_NAVIGATION_SECTION_METADATA_KEY) {
+        // an Id row wins: links point at it (#products)
+        if (!section.id) section.id = `section-${toClassName(text)}`;
+        section.dataset[STICKY_NAVIGATION_DATASET_KEY] = text;
+      } else {
+        section.dataset[toCamelCase(key)] = text;
+      }
+    });
+}
+
+/**
  * Decorates all sections in a container element.
  * @param {Element} main The container element
  */
 export function decorateSections(main) {
   main.querySelectorAll(':scope > div').forEach((section) => {
+    normalizeServerSectionMetadata(section);
     const wrappers = [];
     let defaultContent = false;
     [...section.children].forEach((e) => {
@@ -457,7 +497,8 @@ export function decorateSections(main) {
       const meta = readBlockConfig(sectionMeta);
       Object.keys(meta).forEach((key) => {
         if (key === 'style') {
-          const styles = meta.style.split(',').map((style) => toClassName(style.trim()));
+          // `top_blue` -> `top-blue`, as server-side section metadata (rendering v2) writes it
+          const styles = meta.style.split(',').map((style) => toClassName(style.trim()).replaceAll('_', '-'));
           styles.forEach((style) => section.classList.add(style));
         } else if (key === STICKY_NAVIGATION_SECTION_METADATA_KEY) {
           section.id = `section-${toClassName(meta[key])}`;
