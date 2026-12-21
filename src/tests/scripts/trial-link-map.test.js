@@ -88,6 +88,7 @@ describe('getTrialLinkMap', () => {
           '10-12': { 90: 'https://example.com/tsmd-10-90' },
         },
       },
+      usedComFallback: false,
     });
     expect(warn).not.toHaveBeenCalled();
 
