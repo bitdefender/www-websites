@@ -1,6 +1,0 @@
-/* The CTAs under the cards stand one card gap below them. */
-.four-cards {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-24);
-}

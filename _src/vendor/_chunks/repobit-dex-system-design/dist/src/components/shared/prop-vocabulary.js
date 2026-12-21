@@ -1,1 +1,0 @@
-var e=[`sm`,`md`,`lg`];function t(e,{allowed:t,fallback:r}){return n(t,e)?e:r}var n=(e,t)=>e.includes(t);export{e as n,t as r,n as t};

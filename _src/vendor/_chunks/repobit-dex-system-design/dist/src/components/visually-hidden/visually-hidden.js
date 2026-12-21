@@ -1,3 +1,0 @@
-import{n as e,t}from"../../_bundled/oxc-project_runtime/helpers/esm/decorate.js";import"../../tokens/tokens.js";import{a as n,t as r,u as i}from"../../../../../lit/index.js";var a=i`:host{clip-path:inset(50%);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}`,o=class extends r{static{this.styles=[a]}render(){return n`
-      <slot></slot>
-    `}};o=t([e(`bd-visually-hidden`)],o);export{o as BdVisuallyHidden};

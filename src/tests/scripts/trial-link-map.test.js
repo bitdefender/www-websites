@@ -82,10 +82,12 @@ describe('getTrialLinkMap', () => {
 
     expect(fetchMock).toHaveBeenCalledWith('https://www.bitdefender.com/common/triallinks.json');
     expect(map).toEqual({
-      tsmd: {
-        default: {
-          '5-12': { 30: 'https://example.com/tsmd-5-30' },
-          '10-12': { 90: 'https://example.com/tsmd-10-90' },
+      map: {
+        tsmd: {
+          default: {
+            '5-12': { 30: 'https://example.com/tsmd-5-30' },
+            '10-12': { 90: 'https://example.com/tsmd-10-90' },
+          },
         },
       },
       usedComFallback: false,
