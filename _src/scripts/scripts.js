@@ -1,18 +1,18 @@
-import page_default from "./page.js";
-import user_default from "./user.js";
-import { decorateBlocks, decorateButtons, decorateIcons, decorateSections, decorateTags, decorateTemplateAndTheme, getMetadata, loadBlocks, loadCSS, loadFooter, loadHeader, sampleRUM, waitForLCP } from "./lib-franklin.js";
-import { Constants } from "./libs/constants.js";
-import { GLOBAL_EVENTS, createTag, generateLDJsonSchema, getPageExperimentKey, pushTrialDownloadToDataLayer } from "./utils/utils.js";
-import { adobeMcAppendVisitorId, target } from "./target.js";
-import { StoreProductLoadedEvent, handleFileDownloadedEvents, resolveNonProductsDataLayer } from "./libs/data-layer.js";
-import store_default from "./store.js";
-import { addBlackFridayRibbon } from "./black-friday/ribbon.js";
-import probeBlocker from "./utils/blocker-probe.js";
-import { applyStructuralHooks, blockMboxNames, installBlockHooks, reportUnappliedHooks } from "./utils/block-hooks.js";
-import { AdobeDataLayerService, CdpEvent, FormEvent, PageLoadedEvent, WindowLoadStartedEvent, WindowLoadedEvent } from "../vendor/repobit/dex-data-layer.js";
-import { Cookies } from "../vendor/repobit/dex-utils.js";
 import Launch from "../vendor/repobit/dex-launch.js";
+import { AdobeDataLayerService, CdpEvent, FormEvent, PageLoadedEvent, WindowLoadStartedEvent, WindowLoadedEvent } from "../vendor/repobit/dex-data-layer.js";
 import { registerActionNodes, registerContextNodes, registerRenderNodes } from "../vendor/repobit/dex-store-elements.js";
+import { Cookies } from "../vendor/repobit/dex-utils.js";
+import store_default from "./store.js";
+import { adobeMcAppendVisitorId, target } from "./target.js";
+import page_default from "./page.js";
+import { decorateBlocks, decorateButtons, decorateIcons, decorateSections, decorateTags, decorateTemplateAndTheme, getMetadata, loadBlocks, loadCSS, loadFooter, loadHeader, sampleRUM, waitForLCP } from "./lib-franklin.js";
+import { StoreProductLoadedEvent, handleFileDownloadedEvents, resolveNonProductsDataLayer } from "./libs/data-layer.js";
+import user_default from "./user.js";
+import { addBlackFridayRibbon } from "./black-friday/ribbon.js";
+import { GLOBAL_EVENTS, createTag, decorateStatementSections, embedYoutube, generateLDJsonSchema, getPageExperimentKey, pushTrialDownloadToDataLayer } from "./utils/utils.js";
+import probeBlocker from "./utils/blocker-probe.js";
+import { Constants } from "./libs/constants.js";
+import { applyStructuralHooks, blockMboxNames, installBlockHooks, reportUnappliedHooks } from "./utils/block-hooks.js";
 // src/scripts/scripts.js
 var LCP_BLOCKS = [
 	".hero",
@@ -120,6 +120,7 @@ function decorateMain(main) {
 	decorateTags(main);
 	decorateLinkedPictures(main);
 	decorateSections(main);
+	decorateStatementSections(main);
 	decorateBlocks(main);
 }
 var modalsRoot;
@@ -201,6 +202,56 @@ async function openModal(href, stopAutomaticModalRefresh = false) {
 		element.classList.remove("await-loader");
 	});
 	adobeMcAppendVisitorId(".modal-container");
+}
+/**
+* Opens a YouTube video in the site's video modal, playing, as the button's click asks.
+* The link is the author's, so the film can change with the content.
+* Closing (the X, a click on the scrim or Esc) removes the modal, and the video with it.
+* The video is tracked like every other YouTube video on the site: play, pause, the
+* 25/50/75 milestones and completion go to the Adobe Data Layer (YouTubeTracker).
+* @param {string} href The YouTube URL (youtube.com/watch?v=…, youtu.be/…)
+*/
+function openVideoModal(href) {
+	const modalContainer = document.createElement("div");
+	modalContainer.classList.add("modal-container", "video-modal");
+	const modalContent = document.createElement("div");
+	modalContent.classList.add("modal-content");
+	modalContent.setAttribute("role", "dialog");
+	modalContent.setAttribute("aria-modal", "true");
+	const frame = document.createElement("div");
+	frame.classList.add("video-modal-frame");
+	const url = new URL(href);
+	frame.innerHTML = embedYoutube(url, true);
+	const iframeId = frame.querySelector("iframe").id;
+	let tracker;
+	const close = document.createElement("button");
+	close.type = "button";
+	close.classList.add("modal-close");
+	close.setAttribute("aria-label", "Close");
+	modalContent.append(frame, close);
+	modalContainer.append(modalContent);
+	const opener = document.activeElement;
+	const onKey = (e) => {
+		if (e.key === "Escape") closeModal();
+	};
+	const closeModal = () => {
+		clearInterval(tracker?.trackingState.progressInterval);
+		modalContainer.remove();
+		document.removeEventListener("keydown", onKey);
+		opener?.focus?.();
+	};
+	close.addEventListener("click", closeModal);
+	modalContainer.addEventListener("click", (e) => {
+		if (e.target === modalContainer) closeModal();
+	});
+	document.addEventListener("keydown", onKey);
+	appendModal(modalContainer);
+	close.focus();
+	import("./utils/youtube-tracker.js").then(({ default: YouTubeTracker }) => {
+		if (!modalContainer.isConnected) return;
+		tracker = new YouTubeTracker(modalContainer, href, url, iframeId);
+		tracker.initialize();
+	});
 }
 async function detectModalButtons(main) {
 	main.querySelectorAll("a.button.modal").forEach((link) => {
@@ -669,7 +720,7 @@ async function loadPage() {
 	storeRoot.store = store_default;
 	registerContextNodes();
 	await loadEager(document);
-	const newsBarSectionSelector = [".news-bar-container", ".section.top_blue"].find((selector) => document.querySelector(selector));
+	const newsBarSectionSelector = [".news-bar-container", ".section.top-blue"].find((selector) => document.querySelector(selector));
 	const newsBarSection = document.querySelector(newsBarSectionSelector);
 	if (newsBarSection) {
 		const { manualIcid } = newsBarSection.dataset || {};
@@ -705,4 +756,4 @@ initMobileDetector("desktop");
 pwaModulePromise?.then(({ initializeReversePhoneLookupPWA }) => initializeReversePhoneLookupPWA()).catch(() => {});
 loadPage();
 window.AdobeDataLayerService = AdobeDataLayerService;
-export { SUPPORTED_LANGUAGES, createMetadata, createModal, decorateMain, decorateLinkedPictures as default, detectModalButtons, getLanguageCountryFromPath, getLocalizedResourceUrl, loadTrackers, openModal };
+export { SUPPORTED_LANGUAGES, createMetadata, createModal, decorateMain, decorateLinkedPictures as default, detectModalButtons, getLanguageCountryFromPath, getLocalizedResourceUrl, loadTrackers, openModal, openVideoModal };

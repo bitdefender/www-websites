@@ -4,9 +4,20 @@ import page from './page.js';
 import {
   getUrlPromotion, getMetadata, getCampaignBasedOnLocale, getBuyLinkRef,
 } from './utils/utils.js';
-import getTrialLinkMap from './trialLinkMap.js';
+import getTrialLinkMap, { getCoupons } from './trialLinkMap.js';
 
-const trialLinkMap = await getTrialLinkMap();
+const trialLinkData = await getTrialLinkMap();
+
+const { map: trialLinkMap, usedComFallback } = trialLinkData;
+
+const coupons = usedComFallback
+  ? await getCoupons()
+  : [];
+
+const couponsMap = new Map(
+  (coupons?.bundleIds || []).map((item) => [item.bundleId, item.variations]),
+);
+
 export default new Store({
   campaign: async ({ campaign }) => (await target.configMbox)?.promotion || getUrlPromotion() || campaign || getMetadata('pid') || getCampaignBasedOnLocale(),
   locale: page.locale.includes('global') ? 'en-us' : page.locale,
@@ -33,7 +44,7 @@ export default new Store({
     },
     trialLink: async (param) => {
       const {
-        buyLink, option, trialLink,
+        buyLink, option, trialLink, product,
       } = param;
 
       if (!trialLink) {
@@ -41,14 +52,46 @@ export default new Store({
       }
 
       const optionBuyLink = new URL(buyLink);
+
       const pageCoupon = page.getParamValue('coupon') || getMetadata('coupon');
-      const coupon = pageCoupon || option.coupon;
+
+      const productVariations = usedComFallback
+        ? couponsMap.get(product.id)
+        : undefined;
+
+      const couponVariation = productVariations?.find((item) => (
+        item.slots === option.devices && item.months === option.subscription
+      ));
+
+      const apiCoupon = couponVariation?.coupon;
+
+      const coupon = apiCoupon || pageCoupon || option.coupon;
+
       const matchBuyLinkURL = new URL(trialLink);
+
       optionBuyLink.searchParams.forEach((value, key) => {
         if (['LANG', 'CURRENCY', 'DCURRENCY', 'COUPON'].includes(key)) {
           matchBuyLinkURL.searchParams.set(key, value);
         }
       });
+
+      if (!optionBuyLink.searchParams.has('LANG')) {
+        const locale = optionBuyLink.searchParams.get('locale');
+        const language = locale
+          ? locale.split('_')[0]
+          : page.locale.split('-')[0];
+
+        matchBuyLinkURL.searchParams.set('LANG', language);
+      }
+
+      if (usedComFallback) {
+        ['CURRENCY', 'DCURRENCY'].forEach((key) => {
+          if (!optionBuyLink.searchParams.has(key)) {
+            matchBuyLinkURL.searchParams.set(key, 'EUR');
+          }
+        });
+      }
+
       matchBuyLinkURL.searchParams.set('SRC', window.location.origin + window.location.pathname);
       if (coupon) matchBuyLinkURL.searchParams.set('COUPON', coupon);
 

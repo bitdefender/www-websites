@@ -55,6 +55,18 @@ var trialMapCache = null;
 *
 * @returns {Promise<Partial<Record<string, Record<string, Record<string, string>>>>>}
 */
+var couponsCache;
+async function getCoupons() {
+	if (couponsCache) return couponsCache;
+	try {
+		const response = await fetch("https://www.bitdefender.com/p-api/v1/campaigns/default/csg/coupons/locale/en-us");
+		if (!response.ok) throw new Error(`Failed to fetch coupons: ${response.status}`);
+		couponsCache = await response.json();
+		return couponsCache;
+	} catch (error) {
+		return null;
+	}
+}
 async function getTrialLinkMap() {
 	if (trialMapCache) return trialMapCache;
 	const trials = await getTrials();
@@ -63,9 +75,9 @@ async function getTrialLinkMap() {
 		return trialMapCache;
 	}
 	const locale = getLocale();
-	const map = trials.reduce((acc, { product, devices, buy_link: buyLink, locale: rowLocale, duration }) => {
+	const buildMap = (targetLocale) => trials.reduce((acc, { product, devices, buy_link: buyLink, locale: rowLocale, duration }) => {
 		if (!product || !devices || !buyLink) return acc;
-		if (rowLocale?.toUpperCase() !== locale) return acc;
+		if (rowLocale?.toUpperCase() !== targetLocale) return acc;
 		const variantKey = `${devices}-${SUBSCRIPTION_MONTHS}`;
 		acc[product] ??= {};
 		acc[product][DEFAULT_CAMPAIGN] ??= {};
@@ -73,7 +85,16 @@ async function getTrialLinkMap() {
 		acc[product][DEFAULT_CAMPAIGN][variantKey][duration] ??= buyLink;
 		return acc;
 	}, {});
-	trialMapCache = map;
-	return map;
+	let map = buildMap(locale);
+	let usedComFallback = false;
+	if (!Object.keys(map).length && locale !== "COM") {
+		map = buildMap("COM");
+		usedComFallback = true;
+	}
+	trialMapCache = {
+		map,
+		usedComFallback
+	};
+	return trialMapCache;
 }
-export { getTrialLinkMap as default };
+export { getTrialLinkMap as default, getCoupons };

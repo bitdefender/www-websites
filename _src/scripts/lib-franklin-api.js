@@ -101,8 +101,22 @@ function readBlockConfig(block) {
 	});
 	return config;
 }
+/**
+* Same as normalizeServerSectionMetadata in lib-franklin.js (kept standalone: this file is
+* loaded by other sites). Maps aem rendering version 2's server-side Section Metadata (data-*
+* named with toMetaName, comma-separated parts joined with ',') onto what the block path below
+* produces.
+*/
+function normalizeServerSectionMetadata(section) {
+	[...section.attributes].filter(({ name }) => name.startsWith("data-")).forEach(({ name, value }) => {
+		section.removeAttribute(name);
+		const text = /^(https?:|\/)/.test(value) ? value : value.replace(/,(?=\S)/g, (comma, i, all) => /\d/.test(all[i - 1]) && /\d/.test(all[i + 1]) ? comma : ", ");
+		section.dataset[toCamelCase(name.substring(5))] = text;
+	});
+}
 function decorateSections(main) {
 	main.querySelectorAll(":scope > div").forEach((section) => {
+		normalizeServerSectionMetadata(section);
 		const wrappers = [];
 		let defaultContent = false;
 		[...section.children].forEach((e) => {
@@ -120,7 +134,7 @@ function decorateSections(main) {
 		if (sectionMeta) {
 			const meta = readBlockConfig(sectionMeta);
 			Object.keys(meta).forEach((key) => {
-				if (key === "style") meta.style.split(",").map((style) => toClassName(style.trim())).forEach((style) => section.classList.add(style));
+				if (key === "style") meta.style.split(",").map((style) => toClassName(style.trim()).replaceAll("_", "-")).forEach((style) => section.classList.add(style));
 				else section.dataset[toCamelCase(key)] = meta[key];
 			});
 			sectionMeta.parentNode.remove();

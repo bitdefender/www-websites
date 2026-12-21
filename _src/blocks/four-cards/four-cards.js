@@ -1,5 +1,5 @@
-import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { getSectionContent, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/four-cards/four-cards.js
 var HEADINGS = "h1, h2, h3, h4, h5, h6";
 var iconName = (el) => [...el?.classList || []].find((cls) => cls.startsWith("icon-"))?.substring(5);
@@ -22,13 +22,17 @@ var getIcon = (row) => {
 	if (name) {
 		const icon = document.createElement("bd-img");
 		icon.slot = "icon";
+		icon.setAttribute("fit", "contain");
 		icon.setAttribute("src", `/common/icons/${name}.svg`);
 		icon.setAttribute("alt", "");
 		return { icon };
 	}
 	const picture = row.querySelector("picture");
 	const icon = picture && toImg(picture);
-	if (icon) icon.slot = "icon";
+	if (icon) {
+		icon.slot = "icon";
+		icon.setAttribute("fit", "contain");
+	}
 	return {
 		icon,
 		picture

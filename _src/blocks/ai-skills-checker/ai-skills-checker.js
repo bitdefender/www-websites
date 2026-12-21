@@ -1,5 +1,5 @@
-import { decorateIcons } from "../../scripts/lib-franklin.js";
 import { AdobeDataLayerService, UserDetectedEvent, WindowLoadStartedEvent, WindowLoadedEvent } from "../../vendor/repobit/dex-data-layer.js";
+import { decorateIcons } from "../../scripts/lib-franklin.js";
 // src/blocks/ai-skills-checker/ai-skills-checker.js
 function toggleUpsell(block, show) {
 	const upsell = block.querySelector(".upsell-container");
@@ -45,7 +45,7 @@ function buildScanResult({ skillName, statusMessage, llmSummary, findings, findi
 	return fragment;
 }
 async function checkSkillLink(block, input, result, statusMessages, statusTitles, fileInput, skillIndex) {
-	const maxArchiveSizeBytes = 10485760;
+	const maxArchiveSizeBytes = 0xa00000;
 	const inputUrl = input.value.trim();
 	const file = fileInput?.files && fileInput.files[0];
 	if (!inputUrl && !file) {

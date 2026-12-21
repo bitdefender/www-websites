@@ -1,5 +1,5 @@
-import { Constants } from "../../scripts/libs/constants.js";
 import { getAemFragmentLocale, makeImagePathsAbsolute } from "../../scripts/utils/utils.js";
+import { Constants } from "../../scripts/libs/constants.js";
 // src/blocks/brand-concierge/brand-concierge.js
 var AEM_COMPONENT = "brandConcierge";
 var SHARED_AEM_CHUNKS = [

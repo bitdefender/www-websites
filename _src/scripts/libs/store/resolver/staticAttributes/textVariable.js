@@ -125,8 +125,7 @@ var replaceTextVariables = (text, context) => {
 	const allTextVariables = [...new Set(text.match(/{.*?}/gi))];
 	for (const textVariable of allTextVariables) {
 		const variableParameters = textVariable.split(/{|}|\|\||;/).filter(Boolean);
-		const hideCondition = variableParameters.find((variableParameter) => variableParameter.includes("hide="))?.split("=")[1];
-		if (checkHidingCondition(hideCondition, context)) {
+		if (checkHidingCondition(variableParameters.find((variableParameter) => variableParameter.includes("hide="))?.split("=")[1], context)) {
 			text = text.replaceAll(textVariable, "");
 			continue;
 		}

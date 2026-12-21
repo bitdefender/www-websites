@@ -1,5 +1,5 @@
-import { fullWidthOnPhone, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { fullWidthOnPhone, liftSectionHeader, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/stat-tiles/stat-tiles.js
 var text = (el) => el?.textContent.replace(/\s+/g, " ").trim() || "";
 /** A value cell: the figure, and its spoken form from an <em> when there is one. */

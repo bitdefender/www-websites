@@ -178,6 +178,13 @@ export default class YouTubeTracker {
         const player = new window.YT.Player(iframe.id, {
           videoId,
           events: {
+            // an autoplaying video (a modal opened by a click) is already playing by the
+            // time the API attaches, and that state never changes again: count it here
+            onReady: () => {
+              if (player.getPlayerState?.() === window.YT.PlayerState.PLAYING) {
+                this.handlePlayingState(player);
+              }
+            },
             onStateChange: (event) => this.onPlayerStateChange(event, player),
           },
         });

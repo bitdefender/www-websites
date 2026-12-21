@@ -1,5 +1,5 @@
-import { wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/media-feature/media-feature.js
 var VIDEO_EXTS = /\.(mp4|webm|ogg)(\?.*)?$/i;
 var YOUTUBE_RE = /(?:youtube\.com|youtu\.be)/i;

@@ -1,3 +1,9 @@
+/* The canvas fills the app's 770x512 webview, so its section keeps none of the design
+   system's section padding: with it the H1 sat 32px lower and the webview scrolled. */
+main .section.mbox-canvas-container {
+    padding: 0;
+}
+
 .mbox-canvas-container {
     display: flex;
     justify-content: center;

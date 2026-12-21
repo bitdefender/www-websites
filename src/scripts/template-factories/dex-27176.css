@@ -59,7 +59,7 @@
 .dex-27176 {
 
     .section {
-        &:not(.hero_mobile, .gasa) {
+        &:not(.hero-mobile, .gasa) {
             .default-content-wrapper h2,
             .columns h2 {
                 font-size: var(--heading-font-size-l);
@@ -92,7 +92,7 @@
         }
     }
 
-    .what_about h2 {
+    .what-about h2 {
         font-size: var(--size-18);
         margin-bottom: var(--size-0);
         font-weight: 500;
@@ -100,7 +100,7 @@
         text-align: left;
     }
 
-    .hero_mobile h2 {
+    .hero-mobile h2 {
         color: #006DFF;
         font-size: var(--size-24);
         font-weight: 600;
@@ -108,14 +108,14 @@
         text-align: left;
     }
 
-    .hero_mobile ul li {
+    .hero-mobile ul li {
         font-size: var(--size-12);
         font-weight: 400;
         line-height: var(--size-14);
         text-align: left;
     }
 
-    .hero_mobile {
+    .hero-mobile {
         background-color: #F6F6F6;
 
         .default-content-wrapper {
@@ -322,7 +322,7 @@
             }
         }
 
-        .what_about {
+        .what-about {
             .default-content-wrapper {
                 padding-bottom: var(--size-24);
             }
@@ -330,7 +330,7 @@
 
 
 
-        .what_about h2 {
+        .what-about h2 {
             font-size: var(--size-34);
             font-weight: 700;
             line-height: var(--size-40);
@@ -372,12 +372,12 @@
             }
         }
 
-        .hero_mobile {
+        .hero-mobile {
             display: none;
         }
 
         .section {
-            &:not(.hero_mobile, .gasa) {
+            &:not(.hero-mobile, .gasa) {
                 .default-content-wrapper h2,
                 .columns h2 {
                     font-size: var(--heading-font-size-xl);
@@ -467,7 +467,7 @@
 
     .dex-27176 {
         .section {
-            &:not(.hero_mobile, .gasa) {
+            &:not(.hero-mobile, .gasa) {
                 .default-content-wrapper h2,
                 .columns h2 {
                     font-size: var(--heading-font-size-xxl);

@@ -11,3 +11,10 @@ main .section.sticky-navigation-container {
   overflow: visible;
   padding-block: 0;
 }
+
+/* While the header's mega menu is open (header.js marks the body), the bar
+   steps under it: the menu's root sits at 998. Only then, so the bar stays
+   over the page's own raised content (image-columns' 998) as it sticks. */
+body.mega-menu-open main .section.sticky-navigation-container {
+  z-index: 997;
+}

@@ -64,8 +64,8 @@ function createPriceBox({
       </strong>
     </div>
     <div class="buttons">
-      <a  ${hardcodedLink && UserAgent.browser === 'edge' && microsoftEdgeLink ? `href="${microsoftEdgeLink}"` : `${hardcodedLink ? `href="${hardcodedLink}"` : `href="#" data-store-render data-store-buy-link="${trialDuration || ''}"`}`} class="button primary-button">
-        <span class="button-text">${buyButtonText}</span>
+      <a  ${hardcodedLink && UserAgent.browser === 'edge' && microsoftEdgeLink ? `href="${microsoftEdgeLink}"` : `${hardcodedLink ? `href="${hardcodedLink}"` : `href="#" data-store-render data-store-buy-link="${buyButtonText.includes('skip_trial') ? '' : trialDuration || ''}"`}`} class="button primary-button">
+        <span class="button-text">${buyButtonText.replace(/skip_trial/g, '').trim()}</span>
       </a>
       ${secondButtonText && secondButtonLink ? `
         <a href="${secondButtonLink}" class="button secondary-button ${secondButtonLink.includes('fragments') ? 'modal' : ''}">

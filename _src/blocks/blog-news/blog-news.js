@@ -1,5 +1,5 @@
-import { liftSectionHeader, matchHeights, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 import { load } from "../../vendor/repobit/dex-system-design/loader.js";
+import { liftSectionHeader, matchHeights, wrapSectionInDsSection } from "../../scripts/utils/utils.js";
 // src/blocks/blog-news/blog-news.js
 var READ_MORE = "Read more";
 var slotted = (tag, slot, words) => {

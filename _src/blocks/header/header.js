@@ -1,8 +1,8 @@
 import user_default from "../../scripts/user.js";
-import { decorateButtons, decorateIcons, decorateTags, getMetadata } from "../../scripts/lib-franklin.js";
-import { Constants } from "../../scripts/libs/constants.js";
-import { decorateBlockWithRegionId, decorateLinkWithLinkTrackingId, getAemFragmentLocale, makeImagePathsAbsolute } from "../../scripts/utils/utils.js";
 import { adobeMcAppendVisitorId, target } from "../../scripts/target.js";
+import { decorateButtons, decorateIcons, decorateTags, getMetadata } from "../../scripts/lib-franklin.js";
+import { decorateBlockWithRegionId, decorateLinkWithLinkTrackingId, getAemFragmentLocale, makeImagePathsAbsolute } from "../../scripts/utils/utils.js";
+import { Constants } from "../../scripts/libs/constants.js";
 // src/blocks/header/header.js
 /**
 * @param {string} username
@@ -361,6 +361,13 @@ async function runDefaultHeaderLogic(block) {
 				}
 			});
 			shadowRoot.appendChild(contentDiv);
+			new MutationObserver(() => {
+				document.body.classList.toggle("mega-menu-open", !!shadowRoot.querySelector(".mega-menu--active"));
+			}).observe(shadowRoot, {
+				subtree: true,
+				attributes: true,
+				attributeFilter: ["class"]
+			});
 			shadowRoot.addEventListener("click", (e) => {
 				if (e.target.closest("button.language-banner__decline-button")) document.body.classList.remove("with-language-bar");
 			});
