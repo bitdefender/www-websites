@@ -1,0 +1,139 @@
+/* the section rhythm spaces the section and its title is the site's section
+   title (styles.css), centred over the cards */
+.accordion-to-cards-container {
+  .default-content-wrapper h2 {
+    text-align: center;
+  }
+
+  .accordion-to-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-12);
+
+    .accordion-to-cards-item {
+      padding: var(--size-20) var(--size-24);
+      border-radius: var(--size-20);
+      background-color: var(--color-dex-gray, #fafafa);
+    }
+
+    /* the cards' type is the consumer page's cards': the title at the
+       card-title size (as the bar chart's), the text body regular */
+    .accordion-to-cards-title {
+      margin: 0;
+      font-size: var(--ds-heading-h5-size);
+      line-height: 1.4;
+    }
+
+    .accordion-to-cards-title button {
+      display: flex;
+      align-items: center;
+      gap: var(--size-8);
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-weight: var(--font-weight-bolder, 700);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-to-cards-icon {
+      flex: none;
+      display: flex;
+
+      img {
+        margin-top: var(--size-6);
+        width: var(--size-20);
+        height: var(--size-20);
+        object-fit: contain;
+      }
+    }
+
+    .accordion-to-cards-chevron {
+      flex: none;
+      width: var(--size-8);
+      height: var(--size-8);
+      margin-left: auto;
+      margin-right: var(--size-4);
+      border-right: var(--size-2) solid currentcolor;
+      border-bottom: var(--size-2) solid currentcolor;
+      transform: translateY(-25%) rotate(45deg);
+      transition: transform .2s;
+    }
+
+    button[aria-expanded="false"] .accordion-to-cards-chevron {
+      transform: translateY(25%) rotate(-135deg);
+    }
+
+    .accordion-to-cards-panel {
+      margin-top: var(--size-12);
+
+      p {
+        margin: 0;
+        font-size: var(--body-font-size-s);
+        line-height: 1.5;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-to-cards-container .accordion-to-cards .accordion-to-cards-chevron {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .accordion-to-cards-container {
+    .accordion-to-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--size-16);
+
+      .accordion-to-cards-item {
+        padding: var(--size-24);
+        border-radius: var(--size-16);
+      }
+
+      .accordion-to-cards-title button {
+        display: block;
+        cursor: default;
+      }
+
+      .accordion-to-cards-icon {
+        margin-bottom: var(--size-16);
+
+        img {
+          width: var(--size-32);
+          height: var(--size-32);
+        }
+      }
+
+      .accordion-to-cards-chevron {
+        display: none;
+      }
+
+      .accordion-to-cards-panel {
+        margin-top: var(--size-8);
+      }
+
+      .accordion-to-cards-panel[hidden] {
+        display: block;
+      }
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .accordion-to-cards-container .accordion-to-cards {
+    grid-template-columns: repeat(var(--accordion-to-cards-columns, 4), 1fr);
+  }
+}
+
+
+.accordion-container-new-design {
+  --grid-padding-xs: var(--size-24);
+}

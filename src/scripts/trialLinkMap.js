@@ -126,10 +126,10 @@ export default async function getTrialLinkMap() {
     usedComFallback = true;
   }
 
-  trialMapCache = map;
-
-  return {
+  trialMapCache = {
     map,
     usedComFallback,
   };
+
+  return trialMapCache;
 }

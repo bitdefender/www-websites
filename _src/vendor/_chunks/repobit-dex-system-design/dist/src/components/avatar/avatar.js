@@ -1,0 +1,10 @@
+import{n as e,t}from"../../_bundled/oxc-project_runtime/helpers/esm/decorate.js";import"../../tokens/tokens.js";import{n,t as r}from"../shared/prop-vocabulary.js";import{a as i,n as a,t as o,u as s}from"../../../../../lit/index.js";import{n as c,t as l}from"../../../../../lit/decorators.js";var u=s`:host{display:inline-flex}.avatar{width:var(--dimension-40);height:var(--dimension-40);border-radius:var(--radius-full);background:var(--status-brand-surface);color:var(--color-text-brand);font-family:var(--typography-fontFamily-sans);font-size:var(--typography-fontSize-sm);font-weight:var(--typography-fontWeight-semibold);line-height:var(--typography-lineHeight-none);flex:none;justify-content:center;align-items:center;display:inline-flex;overflow:hidden}:host([size=sm]) .avatar{width:var(--dimension-24);height:var(--dimension-24);font-size:var(--typography-fontSize-xxs)}:host([size=lg]) .avatar{width:var(--dimension-64);height:var(--dimension-64);font-size:var(--typography-fontSize-lg)}img{object-fit:cover;width:100%;height:100%;display:block}`,d=class extends o{constructor(...e){super(...e),this.src=``,this.name=``,this.size=`md`}static{this.styles=[u]}willUpdate(e){e.has(`size`)&&!r(n,this.size)&&(this.size=`md`),e.has(`src`)&&(this._failed=!1)}get _initials(){return(this.name??``).trim().split(/\s+/).map(e=>e[0]||``).join(``).slice(0,2).toUpperCase()}render(){let e=(this.name??``).trim(),t=this.src&&!this._failed;return i`
+      <span
+        class="avatar"
+        role=${e?`img`:a}
+        aria-label=${e||a}
+        aria-hidden=${e?a:`true`}
+      >
+        ${t?i`<img src=${this.src} alt="" @error=${()=>{this._failed=!0}} />`:this._initials}
+      </span>
+    `}};t([c({type:String})],d.prototype,`src`,void 0),t([c({type:String})],d.prototype,`name`,void 0),t([c({type:String,reflect:!0})],d.prototype,`size`,void 0),t([l()],d.prototype,`_failed`,void 0),d=t([e(`bd-avatar`)],d);export{d as BdAvatar};

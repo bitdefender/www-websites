@@ -1,0 +1,14 @@
+import{n as e,t}from"../../_bundled/oxc-project_runtime/helpers/esm/decorate.js";import"../../tokens/tokens.js";import{t as n}from"../shared/prop-vocabulary.js";import{t as r}from"../shared/controller.slot.js";import{a as i,n as a,t as o,u as s}from"../../../../../lit/index.js";import{n as c}from"../../../../../lit/decorators.js";var l=s`:host{--bd-progress-fill:var(--status-info-accent);display:block}.track{width:100%;height:var(--spacing-8);appearance:none;background:var(--color-surface-muted);border-radius:var(--radius-full);border:none;display:block;overflow:clip}.track::-webkit-progress-bar{background:0 0}.track::-webkit-progress-value{background:var(--bd-progress-fill);border-radius:var(--radius-full);transition:inline-size var(--transition-duration-slow) var(--transition-easing-smooth)}.track::-moz-progress-bar{background:var(--bd-progress-fill);border-radius:var(--radius-full)}:host([variant=info]){--bd-progress-fill:var(--status-info-accent)}:host([variant=success]){--bd-progress-fill:var(--status-success-accent)}:host([variant=error]){--bd-progress-fill:var(--status-error-accent)}.label{margin-bottom:var(--spacing-4);font-family:var(--typography-caption-default-fontFamily);font-size:var(--typography-caption-default-fontSize);font-weight:var(--typography-caption-default-fontWeight);line-height:var(--typography-caption-default-lineHeight);letter-spacing:var(--typography-caption-default-letterSpacing);color:var(--typography-caption-default-color);justify-content:space-between;display:flex}.label[hidden]{display:none}@media (prefers-reduced-motion:reduce){.track::-webkit-progress-value{transition:none}}@media (forced-colors:active){.track{forced-color-adjust:none;border:var(--border-width-1) solid CanvasText;background:canvas}.track::-webkit-progress-value{background:highlight}.track::-moz-progress-bar{background:highlight}}`,u=[`info`,`success`,`error`],d=class extends o{constructor(...e){super(...e),this.value=0,this.max=100,this._slots=new r(this,{slots:[`label`]})}static{this.styles=[l]}willUpdate(e){e.has(`variant`)&&this.variant!=null&&!n(u,this.variant)&&(this.variant=void 0)}render(){let e=Number.isFinite(this.max)&&this.max>0?this.max:100,t=Number.isFinite(this.value)?Math.min(Math.max(this.value,0),e):0,n=t/e*100,r=this._slots.has(`label`);return i`
+      <span class="label" ?hidden=${!r}>
+        <span id="label"><slot name="label"></slot></span>
+        <span>${Math.round(n)}%</span>
+      </span>
+      <progress
+        id="bar"
+        class="track"
+        value=${t}
+        max=${e}
+        aria-labelledby=${r?`label`:a}
+        aria-label=${r?a:`Progress`}
+      ></progress>
+    `}};t([c({type:Number})],d.prototype,`value`,void 0),t([c({type:Number})],d.prototype,`max`,void 0),t([c({type:String,reflect:!0})],d.prototype,`variant`,void 0),d=t([e(`bd-progress-bar`)],d);export{d as BdProgressBar};

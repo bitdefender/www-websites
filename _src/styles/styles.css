@@ -1,0 +1,2402 @@
+/*
+ * Copyright 2020 Adobe. All rights reserved.
+ * This file is licensed to you under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License. You may obtain a copy
+ * of the License at http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
+ * OF ANY KIND, either express or implied. See the License for the specific language
+ * governing permissions and limitations under the License.
+ */
+
+:root, :host {
+  /* colors */
+  --dark-background-color: #000;
+  --black-color: #000;
+  --white-color: #fff;
+  --background-color: #fff;
+  --link-color: #005ed9;
+  --link-hover-color: #00439c;
+  --button-link-color: #fff;
+  --button-background-color: #eb0000;
+  --button-hover-background-color: #d80000;
+  --button-primary-background-color: #000;
+  --button-primary-hover-background-color: #000;
+  --button-secondary-color: #000;
+  --button-secondary-hover-background-color: #000;
+  --overlay-background-color: #eee;
+  --highlight-background-color: #ccc;
+  --text-color: #000;
+  --text-error-color: #f00;
+  --color-highlight-blue: #006dff;
+  --color-dark-gray: #616161;
+  --checkbox-label: #3c3c3c;
+  --highlight-light-blue: #f3f7fe;
+  --text-dark-color: #fff;
+  --horizontal-separator-color: #dedede;
+  --modal-background-color: rgb(0 0 0 / 50%);
+  --background-color-light-sky-blue: #e4f2ff;
+  --icon-color: #205fff;
+  --background-light-blue: #d9eeff;
+  --background-blue: #005ed9;
+  --dark-blue-tag: #005eff;
+  --light-blue-tag: #13b0a7;
+  --green-tag: #0E8532;
+  --green-tag2: #0E8532;
+  --dark-shadow: #0000001a;
+  --gray-color: #fafafa;
+  --background-checkmark: #61AF53;
+
+  /* fonts */
+  --body-font-family: "IBM Plex Sans", "IBM Plex Sans Fallback", sans-serif;
+  --heading-font-family: var(--body-font-family);
+  --fixed-font-family: var(--body-font-family);
+
+  /* font weights */
+  --font-weight-thin: 300;
+  --font-weight-regular: 400;
+  --font-weight-bold: 500;
+  --font-weight-bolder: 600;
+  --font-weight-boldest: 700;
+  --font-weight-heavy: 900;
+
+  /* body sizes */
+  --body-font-size-xl: 24px;
+  --body-font-size-l: 22px;
+  --body-font-size-m: 18px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 14px;
+  --body-font-size-xxs: 12px;
+  --body-font-size-xxxs: 10px;
+
+  /* heading sizes */
+  --heading-font-size-xxxl: 60px;
+  --heading-font-size-xxl2: 56px;
+  --heading-font-size-xxl1: 50px;
+  --heading-font-size-xxl: 48px;
+  --heading-font-size-xl1: 42px;
+  --heading-font-size-xl: 40px;
+  --heading-font-size-l2: 38px;
+  --heading-font-size-l: 32px;
+  --heading-font-size-m: 24px;
+  --heading-font-size-s: 20px;
+  --heading-font-size-xs: 18px;
+  --heading-font-size-xxs: 16px;
+
+  /* nav height */
+  --nav-height: 63px;
+  --nav-height-desktop: 40px;
+
+  /* body width */
+  --body-max-width: 1920px;
+  --body-padding: 20px;
+  --section-desktop-smaller-max-width: 920px;
+  --section-desktop-max-width: 1290px;
+  --section-desktop-padding: 20px;
+  --section-large-desktop-max-width: 1332px;
+  --section-large-desktop-padding: 50px;
+  --section-desktop-padding-vertical: 48px;
+  --section-mobile-padding-vertical: 32px;
+  --section-mobile-padding: 16px;
+  --section-mobile-margin: 48px;
+
+  /* PADDING VALUES */
+  --size-0: 0;
+  --size-1: 1px;
+  --size-2: 2px;
+  --size-4: 4px;
+  --size-6: 6px;
+  --size-8: 8px;
+  --size-10: 10px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-16: 16px;
+  --size-18: 18px;
+  --size-20: 20px;
+  --size-22: 22px;
+  --size-24: 24px;
+  --size-30: 32px;
+  --size-32: 32px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-44: 44px;
+  --size-48: 48px;
+  --size-52: 52px;
+  --size-64: 64px;
+  --size-full: 99999999999999999999;
+
+  /* cta styles */
+  --cta-background-light-blue: var(--background-light-blue);
+
+  /* the page column, below 576 (its steps are after this block) */
+  --page-column-max: 100%;
+  --page-column-gutter: 16px;
+  --page-section-padding: 24px;
+
+  /* The column's distance from the edge of a box as wide as the page, for a
+     block whose wrapper runs full width (a band) and pads its content in:
+     padding-inline: var(--page-column-inset). Its % is the box's own
+     containing block, as any padding's is. */
+  --page-column-inset: max(var(--page-column-gutter), calc((100% - var(--page-column-max)) / 2 + var(--page-column-gutter)));
+
+  /* The design system's type scale (its --typography-heading-hN-fontSize
+     tokens), written out so pages without the DS tokens get the same sizes;
+     fluid from phone to desktop. Roles: h1 page title, h2 section title, h3
+     banner headline, h4 panel title, h5 card title.
+     src/tests/styles/type-scale.test.js holds them to the package's tokens,
+     digit for digit. */
+  /* stylelint-disable number-max-precision */
+  --ds-heading-h1-size: clamp(1.875rem, calc(1.33929rem + 2.6786vw), 3rem);
+  --ds-heading-h2-size: clamp(1.6875rem, calc(1.41964rem + 1.3393vw), 2.25rem);
+  --ds-heading-h3-size: clamp(1.5rem, calc(1.2619rem + 1.1905vw), 2rem);
+  --ds-heading-h4-size: clamp(1.3125rem, calc(1.22321rem + 0.4464vw), 1.5rem);
+  --ds-heading-h5-size: clamp(1.125rem, calc(1.06548rem + 0.2976vw), 1.25rem);
+  /* stylelint-enable number-max-precision */
+}
+
+/* The page column every section's content sits on: the design system's (its
+   ensembleCSS, from the grid tokens --grid-container-max-* and
+   --grid-padding-*), so the site's own sections and the design system's
+   components share one pair of edges. The values are written out because a
+   page with no design system component on it never installs those tokens;
+   src/tests/styles/page-column.test.js holds them to the package's tokens.
+   --page-column-max includes the gutters, as the design system's does.
+   --page-section-padding is a section's inset above and below its content,
+   bd-section's (--spacing-24, --spacing-32 from md). The base values are in
+   the first :root, :host block; each step is on :host too, as the site's other
+   variables are, for a block embedded in a shadow root with this stylesheet. */
+@media (width >= 576px) {
+  :root, :host {
+    --page-column-max: 540px;
+    --page-column-gutter: 24px;
+  }
+}
+
+@media (width >= 768px) {
+  :root, :host {
+    --page-column-max: 720px;
+    --page-column-gutter: 32px;
+    --page-section-padding: 32px;
+  }
+}
+
+@media (width >= 992px) {
+  :root, :host {
+    --page-column-max: 960px;
+    --page-column-gutter: 40px;
+  }
+}
+
+@media (width >= 1200px) {
+  :root, :host {
+    --page-column-max: 1140px;
+  }
+}
+
+@media (width >= 1400px) {
+  :root, :host {
+    --page-column-max: 1280px;
+  }
+}
+
+@media (width >= 1600px) {
+  :root, :host {
+    --page-column-max: 1372px;
+  }
+}
+
+/* The site's older container, which many blocks size their content with
+   (max-width: --section-desktop-max-width, padding: 0 --section-desktop-padding,
+   and the large-desktop pair from 1600), is the page column inside main. The
+   header and footer, outside it, keep theirs. */
+main {
+  --section-desktop-max-width: var(--page-column-max);
+  --section-desktop-padding: var(--page-column-gutter);
+  --section-large-desktop-max-width: var(--page-column-max);
+  --section-large-desktop-padding: var(--page-column-gutter);
+}
+
+header,
+body > div:first-child {
+  min-height: 64px;
+}
+
+body.with-language-bar > div:first-child, body.with-language-bar header {
+  min-height: 196px;
+}
+
+/* header-type: hidden */
+body.header-hidden header {
+  display: none;
+}
+
+.section.ibm-plex-sans {
+  * {
+    font-family: var(--body-font-family);
+  }
+}
+
+.w-full {
+  width: 100%;
+}
+
+.global-display-none {
+  display: none !important;
+}
+
+.global-visibility-hidden {
+  visibility: hidden !important;
+}
+
+.font-arial {
+  font-family: Arial, sans-serif;
+}
+
+body [data-mobile-detector] {
+  display: block;
+}
+
+body [data-tablet-detector] {
+  display: none;
+}
+
+body [data-desktop-detector] {
+  display: none;
+}
+
+body.dark-mode {
+  background-color: #141517;
+}
+
+
+@media (min-width: 992px) {
+  body [data-desktop-detector] {
+    display: block;
+  }
+}
+
+/* metric-matched fallback for IBM Plex Sans, shown until fonts.css loads */
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial");
+  size-adjust: 101.67%;
+  ascent-override: 100.82%;
+  descent-override: 27.05%;
+  line-gap-override: 0%;
+}
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+}
+
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  line-height: 1.5;
+}
+
+body {
+  font-size: var(--body-font-size-s);
+  font-family: var(--body-font-family);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-color);
+  background-color: var(--background-color);
+  line-height: 1.5;
+  display: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* form controls don't inherit the page font by default */
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+h1, h2, h3,
+h4, h5, h6 {
+  font-family: var(--heading-font-family);
+  font-weight: var(--font-weight-bolder); /* headings are 600 at every size */
+  line-height: 1.25;
+  text-wrap: balance; /* lines of even length: no word left alone on the last line */
+  scroll-margin: calc(var(--nav-height) + 1em);
+}
+
+h1 { /* page title: the design system's h1 */
+  font-size: var(--ds-heading-h1-size);
+  line-height: 1.25;
+  margin-bottom: 25px;
+}
+
+h2 { /* section title: the design system's h2 */
+  font-size: var(--ds-heading-h2-size);
+  line-height: 1.25;
+  margin-bottom: 15px;
+}
+
+h3 {
+  font-size: var(--heading-font-size-s);
+  line-height: 1.15;
+  margin-bottom: 15px;
+}
+
+h4 {
+  font-size: var(--heading-font-size-xs);
+  line-height: 1.25;
+  margin-bottom: 9px;
+}
+
+h5 {
+  font-size: var(--heading-font-size-xxs);
+  line-height: 1.5;
+}
+
+h6 {
+  font-size: var(--heading-font-size-xxs);
+}
+
+hr {
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  border: 0;
+  border-bottom: 1px solid var(--horizontal-separator-color);
+}
+
+.my-0 {
+  margin-top: 0!important;
+  margin-bottom: 0!important;
+}
+
+.my-4 {
+  margin-top: 24px!important;
+  margin-bottom: 24px!important;
+}
+
+.py-0:not(.section) { /* sections follow the design system's rhythm, not padding utilities */
+  padding-top: 0!important;
+  padding-bottom: 0!important;
+}
+
+.py-md-0:not(.section) {
+  @media (max-width: 768px) {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+code, pre, samp {
+  font-family: var(--fixed-font-family);
+  font-size: var(--body-font-size-s);
+}
+
+code, samp {
+  padding: .125em;
+}
+
+pre {
+  overflow: scroll;
+}
+
+p, dl, ol, ul, pre, blockquote {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+p {
+  font-size: var(--body-font-size-xs);
+  line-height: 1.31;
+  letter-spacing: 0.006em;
+  padding: 0;
+  font-weight: var(--font-weight-regular);
+}
+
+b, strong {
+  font-weight: var(--font-weight-boldest);
+}
+
+:is(h1, h2, h3, h4, h5, h6) :is(b, strong) { /* authored bold in a heading keeps the heading's 600 */
+  font-weight: inherit;
+}
+
+main input {
+  font-size: 1.25rem;
+  width: 100%;
+  max-width: 50rem;
+  display: block;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.6rem;
+  border-radius: 0.25rem;
+  box-sizing: border-box;
+  border: 1px solid var(--text-color);
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+main input:hover {
+  border: 1px solid var(--text-color);
+}
+
+div[class*="error"] p {
+  color: var(--text-error-color);
+}
+
+main blockquote {
+  font-style: italic;
+  margin: 3rem;
+  text-indent: -1rem;
+  hanging-punctuation: first;
+}
+
+main blockquote p::before {
+  content: "“";
+  line-height: 0;
+}
+
+main blockquote p::after {
+  content: "”";
+  line-height: 0;
+}
+
+main img {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+.top_blue {
+  text-align: center;
+  background-color: rgb(228 242 255);
+  color: rgb(0 69 173);
+  padding: 8px 0!important;
+}
+
+.top_blue .default-content-wrapper {
+  padding: 0;
+}
+
+.top_blue p {
+  font-size: var(--body-font-size-s);
+  margin: 0;
+}
+
+.top_blue p a {
+  text-decoration: underline;
+}
+
+body.appear {
+  display: block;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* The design system's section rhythm (bd-section) for authored sections: every
+   section's inset above and below its content is the design system's
+   (--page-section-padding, at :root) and its parts sit two paddings apart.
+   A section holding only a default content wrapper is a section heading
+   authored on its own, and this formula puts it exactly where a bd-section
+   header would sit: its padding plus the next section's equals the
+   header-to-content gap. Padding utility classes no longer touch sections. */
+main .section {
+  width: 100%;
+  position: relative;
+  padding: var(--page-section-padding) 0;
+  overflow: hidden;
+}
+
+/* Two dark sections in a row (Section Metadata `Theme: dark`) are one band, but
+   a section can end on a fraction of a pixel, and the page's ground then shows
+   through as a 1px line where the two grounds meet. The second paints its
+   ground over that seam. */
+main .section[data-theme="dark"] + .section[data-theme="dark"] {
+  box-shadow: 0 -1px 0 var(--color-surface-default);
+}
+
+/* Where the ground changes from one section to the next (a dark section
+   beside one that is not), that edge pads twice the inset on both sides of
+   it, as bd-section does between grounds of its own: the eye measures to the
+   band's edge there, not to the content beyond it. The ground here is the
+   section's (Section Metadata `Theme`), which bd-section cannot see. An edge
+   turned off stays off. */
+main .section:not([data-theme="dark"]) + .section[data-theme="dark"] > bd-section:defined:not([without-padding-top]),
+main .section[data-theme="dark"] + .section:not([data-theme="dark"]) > bd-section:defined:not([without-padding-top]) {
+  padding-block-start: calc(var(--bd-section-padding) * 2);
+}
+
+main .section:not([data-theme="dark"]):has(+ .section[data-theme="dark"]) > bd-section:defined:not([without-padding-bottom]),
+main .section[data-theme="dark"]:has(+ .section:not([data-theme="dark"])) > bd-section:defined:not([without-padding-bottom]) {
+  padding-block-end: calc(var(--bd-section-padding) * 2);
+}
+
+/* a .wide section's parts are the pieces of one card (rounded top and bottom), so they join.
+   Exception pages (the trusted-new template) keep their own spacing: :where() leaves them out
+   of this rule and the rhythm rules below without changing the rules' specificity. */
+:where(body:not(.trusted-new)) main .section:not(.wide) > :not(:last-child, .default-content-wrapper:not(:has(*))),
+:where(body:not(.trusted-new)) main .section:not(.wide) > .store-section-context > :not(:last-child, .default-content-wrapper:not(:has(*))) {
+  margin-bottom: calc(var(--page-section-padding) * 2);
+}
+
+:where(body:not(.trusted-new)) main .section:last-child { /* as bd-section: the last section pads twice before the footer */
+  padding-bottom: calc(var(--page-section-padding) * 2);
+}
+
+/* a full-bleed band (the news bar) pads inside its own background: the section
+   adds none, so it meets the header, and its neighbours' padding spaces it. An
+   accordion's section is a bd-section, which spaces it (no-padding-top and
+   no-padding-bottom take its edges off). */
+main .section.news-bar-container {
+  padding-block: 0;
+}
+
+/* a part is only as tall as its content: no edge margins from authored paragraphs, and an empty
+   default content wrapper (left over from authoring) is not a part. Except a part that follows
+   another in a wide section: the parts join into one panel, so its top margin is what spaces it
+   from the part above (a store badge under a product card). */
+:where(body:not(.trusted-new)) main .section .default-content-wrapper:where(:not(.section.wide > * + *, .section.wide > .store-section-context > * + *)) > :first-child {
+  margin-top: 0;
+}
+
+/* except in a .margin-0 section that a .margin-0 section continues (see .margin-0 below): the
+   last paragraph's margin is the gap to the part in the next section (a title's lead over its
+   row of award logos) */
+:where(body:not(.trusted-new)) main .section:where(:not(.margin-0:has(+ .section.margin-0))) .default-content-wrapper > :last-child {
+  margin-bottom: 0;
+}
+
+main .section > .default-content-wrapper:not(:has(*)) {
+  display: none;
+}
+
+/* A section on the design system's rhythm: the bd-section inside pads it and
+   spaces its blocks, so the section adds no padding, and it does not clip
+   what a block spills past its edge (the hero's glow). Only once bd-section
+   is defined: if the design system fails to load, the section keeps its own
+   padding rather than the page losing all of its spacing. */
+main .section:has(> bd-section:defined) {
+  padding: 0;
+  overflow: visible;
+}
+
+/* unless that edge is off: a band that meets the footer (without-padding-bottom) */
+main .section:last-child > bd-section:defined:not([without-padding-bottom]) {
+  padding-block-end: calc(var(--bd-section-padding) * 2);
+}
+
+/* Grounds. A section's ground is the page's own, or a colour of its own: a
+   section style that paints one (.blue, .light-gray-wide, .grey-background,
+   .light-sky-blue-parent, a black backgroundcolor) or one a block names on
+   its section as data-ground (setSectionGround in utils.js: the tabs' brand
+   wash on their bd-section, the terms band bd-accordion paints across a
+   section that pads nothing).
+
+   Two sections on one ground stand two insets apart, one from each, and the
+   eye measures content to content. Where the ground changes, the eye
+   measures to the edge instead, from either side, so every edge where the
+   ground changes pads twice the inset on both sides of it: the band inside
+   its paint and its neighbour on that side. Two neighbours on one ground keep
+   one inset each and read as one band. An edge turned off stays off. A
+   section holding nothing (one left empty from authoring) stands between no
+   two sections. The design system's bd-section does the same for sibling
+   bd-sections; here every bd-section is in a section of its own, so the
+   site's sections are compared; bd-section paints its own ground. The .blue
+   style keeps its own insets (64, 96 from 992), already past twice the
+   inset, and the news bar is a strip, not a band, and keeps single insets
+   beside it. */
+
+/* the neighbour on the page's ground, on its side facing the band: its own
+   div pads it, or its bd-section does */
+main .section:not(.blue, .light-gray-wide, .grey-background, .light-sky-blue-parent, [data-backgroundcolor="black"], [data-ground]) {
+  &:not(.margin-0, .no-padding-top-bottom, .news-bar-container, .sticky-navigation-container, .full-width, :has(> bd-section:defined)):has(+ .section:is(.blue, .light-gray-wide, .grey-background, .light-sky-blue-parent, [data-backgroundcolor="black"], [data-ground])) {
+    padding-bottom: calc(var(--page-section-padding) * 2);
+  }
+
+  &:has(+ .section:is(.blue, .light-gray-wide, .grey-background, .light-sky-blue-parent, [data-backgroundcolor="black"], [data-ground])) > bd-section:defined:not([without-padding-bottom]) {
+    padding-block-end: calc(var(--bd-section-padding) * 2);
+  }
+
+  :is(.blue, .light-gray-wide, .grey-background, .light-sky-blue-parent, [data-backgroundcolor="black"], [data-ground]) + &:not(.margin-0, .no-padding-top-bottom, .news-bar-container, .sticky-navigation-container, .full-width, :has(> bd-section:defined)),
+  :is(.blue, .light-gray-wide, .grey-background, .light-sky-blue-parent, [data-backgroundcolor="black"], [data-ground]) + .section:not(:has(*)) + &:not(.margin-0, .no-padding-top-bottom, .news-bar-container, .sticky-navigation-container, .full-width, :has(> bd-section:defined)) {
+    padding-top: calc(var(--page-section-padding) * 2);
+  }
+
+  :is(.blue, .light-gray-wide, .grey-background, .light-sky-blue-parent, [data-backgroundcolor="black"], [data-ground]) + & > bd-section:defined:not([without-padding-top]),
+  :is(.blue, .light-gray-wide, .grey-background, .light-sky-blue-parent, [data-backgroundcolor="black"], [data-ground]) + .section:not(:has(*)) + & > bd-section:defined:not([without-padding-top]) {
+    padding-block-start: calc(var(--bd-section-padding) * 2);
+  }
+}
+
+/* an empty section just above a band takes the inset its upper neighbour
+   would add, as it stands between them (the selector cannot look two
+   sections ahead) */
+main .section:not(:has(*)):has(+ .section:is(.blue, .light-gray-wide, .grey-background, .light-sky-blue-parent, [data-backgroundcolor="black"], [data-ground])) {
+  padding-block: 0 var(--page-section-padding);
+}
+
+/* the band, inside its paint, wherever its neighbour is not on its ground */
+main .section[data-ground] {
+  &[data-ground="tint"]:not([data-ground="tint"] + *),
+  &[data-ground="container"]:not([data-ground="container"] + *) {
+    > bd-section:defined:not([without-padding-top]) {
+      padding-block-start: calc(var(--bd-section-padding) * 2);
+    }
+  }
+
+  &[data-ground="tint"]:not(:has(+ [data-ground="tint"])),
+  &[data-ground="container"]:not(:has(+ [data-ground="container"])) {
+    > bd-section:defined:not([without-padding-bottom]) {
+      padding-block-end: calc(var(--bd-section-padding) * 2);
+    }
+  }
+}
+
+main .section:is(.light-gray-wide, .grey-background, .light-sky-blue-parent, [data-backgroundcolor="black"]):not(.margin-0, .no-padding-top-bottom, .news-bar-container, .sticky-navigation-container, .full-width, :has(> bd-section:defined)) {
+  &.light-gray-wide:not(.light-gray-wide + *),
+  &.grey-background:not(.grey-background + *),
+  &.light-sky-blue-parent:not(.light-sky-blue-parent + *),
+  &[data-backgroundcolor="black"]:not([data-backgroundcolor="black"] + *) {
+    padding-top: calc(var(--page-section-padding) * 2);
+  }
+
+  &.light-gray-wide:not(:has(+ .light-gray-wide)),
+  &.grey-background:not(:has(+ .grey-background)),
+  &.light-sky-blue-parent:not(:has(+ .light-sky-blue-parent)),
+  &[data-backgroundcolor="black"]:not(:has(+ [data-backgroundcolor="black"])) {
+    padding-bottom: calc(var(--page-section-padding) * 2);
+  }
+}
+
+/* the terms band pads inside bd-accordion's paint, its section padding nothing */
+main .section[data-ground] bd-accordion[appearance="terms"] {
+  --bd-acc-section-padding-v: calc(var(--page-section-padding) * 2);
+}
+
+main .section.margin-0 {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Consecutive .margin-0 sections are one part split across sections (a section title, then the
+   images-floated row of award logos): they join each other with no padding, but the group's
+   outer edges keep the section rhythm, as a single section's would, so it stands as far from its
+   neighbours as any section. A lone .margin-0 section keeps no padding at all. */
+:where(body:not(.trusted-new)) main .section.margin-0:has(+ .section.margin-0):not(.section.margin-0 + *) {
+  padding-top: var(--page-section-padding);
+}
+
+:where(body:not(.trusted-new)) main .section.margin-0 + .section.margin-0:not(:has(+ .section.margin-0)) {
+  padding-bottom: var(--page-section-padding);
+}
+
+main .section.link-right a {
+  float: right;
+  display: flex;
+}
+
+main .section.images-floated .default-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+main .section.images-floated .default-content-wrapper p {
+  max-width: 140px;
+  margin: 0 5px;
+}
+
+main .section.images-floated .default-content-wrapper p.button-container {
+  width: 100%;
+}
+
+/* the page column (at :root), like the blocks; the section rhythm spaces it,
+   not its own padding */
+.default-content-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto;
+  max-width: var(--page-column-max);
+  padding: 0 var(--page-column-gutter);
+  position: relative;
+}
+
+/* a section title authored one level down (an h3 leading default content that has no h1 or h2)
+   is still the section title: the design system's h2 */
+main .section > .default-content-wrapper:not(:has(h1, h2)) > h3:first-child {
+  font-size: var(--ds-heading-h2-size);
+  line-height: 1.25;
+}
+
+/* section lead (the paragraph right under a section title): the design system's section header
+   lead, body regular (16px, 150%), body large (18px, 145%) from 992px, spacing/16 under the title */
+main .default-content-wrapper > h2:has(+ p) {
+  margin-bottom: var(--spacing-16, 16px);
+}
+
+main .default-content-wrapper > h2 + p {
+  margin-top: 0;
+}
+
+/* every paragraph of the lead, not only the first, so they share one size */
+/* stylelint-disable-next-line no-descending-specificity */
+main .default-content-wrapper > h2 ~ p:where(:not(.button-container)) {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (width >= 992px) {
+  /* stylelint-disable-next-line no-descending-specificity */
+  main .default-content-wrapper > h2 ~ p:where(:not(.button-container)) {
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+}
+
+/* bd-section-header sets its own measure and gutters, as the blocks under it do */
+.default-content-wrapper:has(> bd-section-header) {
+  max-width: none;
+  padding: 0;
+}
+
+/* a lead of several paragraphs (a split header's): one blank line between them,
+   the lead's own line height (body-large, 1.45) */
+bd-section-header > bd-p[slot="description"] + bd-p[slot="description"] {
+  margin-block-start: var(--spacing-24);
+}
+
+.img-container img {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: inherit;
+}
+
+/* section metadata */
+main .section.highlight > :not(:where(.store-section-context)),
+main .section.highlight :where(.store-section-content) { /* apply to authored content wrappers */
+  background-color: var(--highlight-background-color);
+}
+
+main .section.light-sky-blue-parent { /* apply parent wrapper */
+  background-color: var(--background-color-light-sky-blue);
+}
+
+main .section.rounded-corners { /* apply parent wrapper */
+  border-radius: 20px;
+}
+
+/* a panel on the page column's content edges (see the painted wrappers below) */
+main .section.light-gray .default-content-wrapper {
+  background-color: #fafafa;
+  width: calc(min(100%, var(--page-column-max)) - 2 * var(--page-column-gutter));
+  max-width: none;
+  margin-inline: auto;
+}
+
+main .section.light-gray-wide {
+  background-color: #fafafa;
+}
+
+main .section.light-sky-blue > :not(:where(.store-section-context)),
+main .section.light-sky-blue :where(.store-section-content) { /* apply to authored content wrappers */
+  background-color: var(--background-color-light-sky-blue);
+}
+
+/* A painted wrapper (these section styles paint the wrapper itself) is a panel
+   on the page column's content edges, as a wide section's are; the wrapper's
+   gutter is its inner inset. */
+main .section:is(.highlight, .light-sky-blue) > :not(:where(.store-section-context)),
+main .section:is(.highlight, .light-sky-blue) :where(.store-section-content) {
+  width: calc(min(100%, var(--page-column-max)) - 2 * var(--page-column-gutter));
+  max-width: none;
+  margin-inline: auto;
+}
+
+/* a linked image opening a painted wrapper: its paragraph's top margin would collapse through
+   the wrapper and show as an unpainted strip above it, so keep that space inside as padding */
+main .section:is(.highlight, .light-sky-blue) .linked-image-container:first-child {
+  margin-top: 0;
+  padding-top: 1em;
+}
+
+/* A wide section's panels stand on the page column's content edges, centred;
+   the content inside a panel keeps its own inset. */
+main .section.wide {
+  padding-inline: 0;
+}
+
+main div.section.wide > :not(:where(.store-section-context)),
+main div.section.wide :where(.store-section-content) {
+  box-sizing: border-box;
+  width: calc(min(100%, var(--page-column-max)) - 2 * var(--page-column-gutter));
+  max-width: none;
+  margin-inline: auto;
+}
+
+main .section.no-padding-top-bottom {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.products-container h2 {
+  font-weight: var(--font-weight-bolder);
+  font-size: var(--ds-heading-h2-size);
+}
+
+main .section.wide h2 {
+  font-size: var(--ds-heading-h2-size);
+  font-weight: var(--font-weight-bolder);
+}
+
+main .section.table-align-top table {
+  vertical-align: top;
+}
+
+main .section.table-align-top table tr {
+  display: flex;
+  text-align: left;
+  align-items: center;
+}
+
+main .section.gap-2em table tr {
+  gap: 2em;
+}
+
+main .section.migration .carousel img {
+  height: 56px!important;
+}
+
+main .section.wide img {
+  height: 56px;
+  width: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+main .section.wide > :first-child:not(:where(.store-section-context)),
+main .section.wide :where(.store-section-content):first-child {
+  border-radius: 1.5rem 1.5rem 0 0;
+  padding-top: 56px;
+}
+
+main .section.wide > :last-child:not(:where(.store-section-context)),
+main .section.wide :where(.store-section-content):last-child {
+  border-radius: 0 0 1.5rem 1.5rem;
+  padding-bottom: 56px;
+}
+
+main .section.wide > :only-child:not(:where(.store-section-context)),
+main .section.wide :where(.store-section-content):only-child {
+  border-radius: 8px;
+}
+
+main .section.wide .default-content-wrapper {
+  text-align: center;
+  padding-bottom: 15px;
+}
+
+main .section.wide-v2 > :first-child:not(:where(.store-section-context)),
+main .section.wide-v2 :where(.store-section-content):first-child {
+  border-radius: 8px 8px 0 0;
+  padding-top: 56px;
+}
+
+main .section.wide-v2 > :last-child:not(:where(.store-section-context)),
+main .section.wide-v2 :where(.store-section-content):last-child {
+  border-radius: 0 0 8px 8px;
+  padding-bottom: 56px;
+}
+
+main .section.no-padding-top-bottom .default-content-wrapper {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+main .section.center .products {
+  grid-template-columns: none;
+}
+
+main .section.center .products .product-card {
+  justify-self: center;
+}
+
+main .section.bitdefender-ferrari {
+  padding-bottom: 0;
+}
+
+main .section.bitdefender-ferrari .default-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  max-width: var(--section-large-desktop-max-width);
+}
+
+main .section.bitdefender-ferrari .default-content-wrapper p {
+  margin: 0;
+  padding: 10px;
+  background-color: #e4f2ff;
+  align-self: stretch;
+}
+
+main .section.bitdefender-ferrari .default-content-wrapper p:nth-of-type(1) {
+  width: 100%;
+  order: 3;
+  overflow: hidden;
+}
+
+main .section.bitdefender-ferrari .default-content-wrapper img {
+  width: 100%;
+  align-self: stretch;
+}
+
+main .section.bitdefender-ferrari .default-content-wrapper h2 {
+  order: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e4f2ff;
+  margin-bottom: 0;
+  padding: 10px;
+  font-size: 19px;
+}
+
+main .section.bitdefender-ferrari .default-content-wrapper h2 em {
+  font-style: normal;
+  font-weight: normal;
+  font-size: var(--body-font-size-s);
+  margin-top: 12px;
+  display: block;
+}
+
+main .section.bitdefender-ferrari .default-content-wrapper .button-container {
+  width: 100%;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: right;
+  order: 2;
+  background-color: #e4f2ff;
+  margin-bottom: 0;
+  overflow: hidden;
+}
+
+main .section.bitdefender-ferrari .default-content-wrapper .button-container a {
+  background-color: transparent;
+  color: black;
+  border-color: black;
+}
+
+main .section.bitdefender-ferrari .default-content-wrapper .button-container a.button::after {
+  background-color: black;
+}
+
+.centered .block, .centered .default-content-wrapper  {
+  text-align: center;
+}
+
+header, main, footer {
+  max-width: var(--body-max-width);
+  margin: 0 auto;
+}
+
+.creators * {
+  font-family: var(--body-font-family);
+}
+
+.creators .default-content-wrapper h2 {
+  font-weight: 300;
+}
+
+.creators .no-space-top .default-content-wrapper {
+  padding-top: 0;
+}
+
+.creators .no-space-top .default-content-wrapper h2 {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.creators .no-space-bottom .default-content-wrapper {
+  padding-bottom: 0;
+}
+
+.creators .no-space-bottom .default-content-wrapper h2 {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+main .section.blue-heading h2 {
+  color: #006eff;
+  font-size: 60px;
+  font-weight: bold;
+}
+
+main .section.blue-heading h3{
+  color: #006EFF;
+}
+
+main .section.blue-heading-4 h4 {
+  color: var(--color-highlight-blue);
+}
+
+main .section.blue-title {
+  text-align: left;
+  
+  h3 {
+    color: #006DFF;
+    font-size: 18px;
+  }
+
+  .columns p {
+    font-size: 16px;
+  }
+}
+
+main .grey-background {
+  background-color: #F6F6F6 !important;
+}
+
+/* The v2 sections (the product pages' design) are spaced and titled as the
+   rest of the site is: the section rhythm (main .section) spaces them and their
+   titles are the design system's h2, as on the consumer page. Their wrappers
+   hold the page column (at :root) for the design system components inside
+   them, except a wide section's, which its panels already stand on. A section
+   a design system block has put on bd-section takes all of it from the design
+   system instead, so these leave it alone; :where() keeps the specificity. */
+main div.section:is(
+  .hero-aem-v2, .new-prod-boxes-container-v2, .tabs-container-v2, .accordion-to-cards-container,
+  .awards-v2, .columns-container-v2, .quote-carousel-container-v2, .gasa-v2, .responsible-ai-v2,
+  .money-back-container-v2, .barchart-container-v2, .container-v2,
+  .copilot-benefits-v2.columns-container
+):not(:where(:has(> bd-section:defined))) {
+  --v2-subtitle-gap: var(--spacing-16, 16px);
+
+  &:not(.wide) > div {
+    --bd-ensemble-max-width: none;
+    --bd-ensemble-inline-padding: 0;
+
+    box-sizing: border-box;
+    max-width: var(--page-column-max);
+    margin-inline: auto;
+    padding-inline: var(--page-column-gutter);
+  }
+
+  /* a full-width band pads inside its own paint, twice the rhythm, and meets the
+     band below it (no strip of the .blue style's mobile margin between them) */
+  &.full-width {
+    padding-block: calc(var(--page-section-padding) * 2);
+    margin-block-end: 0;
+  }
+}
+
+@media (max-width: 991px) {
+  main .section.hide-on-mobile {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  body [data-mobile-detector] {
+    display: none;
+  }
+
+  body [data-tablet-detector] {
+    display: block;
+  }
+
+  main .section.blue-title h3 {
+    font-size: 24px;
+    margin: 0;
+  }
+
+  main .section.rounded > :not(:where(.store-section-context)),
+  main .section.rounded :where(.store-section-content) {
+    border-radius: 20px;
+    padding: 50px;
+  }
+
+  main .section.center .products .product-card {
+    min-width: 380px;
+  }
+
+  main .section.images-floated .default-content-wrapper {
+    flex-direction: row;
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper {
+    flex-direction: row;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper p {
+    padding: 0;
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper p:nth-of-type(1) {
+    width: 200px;
+    order: 0;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper p:nth-of-type(1) img {
+    margin-right: 10px;
+    margin-bottom: -10px;
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper h2 {
+    width: 435px;
+    font-size: var(--heading-font-size-s);
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper .button-container {
+    width: 250px;
+    margin-right: 15px;
+    padding: 0;
+    text-align: center;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+}
+
+@media screen and (min-width: 992px) { /* desktop */
+  main .section.wide h2 {
+    font-size: var(--ds-heading-h2-size);
+    font-weight: var(--font-weight-bolder);
+  }
+
+  main div.section.wide > :not(:where(.store-section-context)),
+  main div.section.wide :where(.store-section-content) { /* apply to authored content wrappers */
+    padding-top: 1px; /* hack to handle margin of child paragraphs */
+  }
+
+  .default-content-wrapper {
+    border-radius: 0;
+  }
+
+  .header.quiz.default-content-wrapper {
+    padding: 0 60px;
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper p:nth-of-type(1) {
+    width: 200px;
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper h2 {
+    width: 540px;
+    font-size: 19px;
+  }
+
+  main .section.width-medium .block, main .section.width-medium .default-content-wrapper {
+    max-width: 940px;
+    margin-inline: auto;
+  }
+
+  /* the block's vertical margins off; a section title's are the section
+     rhythm's, which keeps the gap under it */
+  main .section.width-medium .block {
+    margin-block: 0;
+  }
+
+  main .section.width-medium-percent .block, main .section.width-medium-percent .default-content-wrapper {
+    width: 90%;
+    margin-inline: auto;
+  }
+
+  /* the block's vertical margins off; a section title's are the section
+     rhythm's, which keeps the gap under it */
+  main .section.width-medium-percent .block {
+    margin-block: 0;
+  }
+
+  main .section.width-medium-p .block p, main .section.width-medium-p .default-content-wrapper p {
+    max-width: 940px;
+    margin: 0 auto;
+  }
+
+  main .section.width-smaller .block, main .section.width-smaller .default-content-wrapper {
+    width: 750px;
+    margin-inline: auto;
+  }
+
+  /* the block's vertical margins off; a section title's are the section
+     rhythm's, which keeps the gap under it */
+  main .section.width-smaller .block {
+    margin-block: 0;
+  }
+
+  main .section.width-smallest .block, main .section.width-smallest .default-content-wrapper {
+    width: 640px;
+    margin: 0 auto;
+  }
+
+  main .section.width-smaller .block {
+    width: 750px;
+    margin: 0;
+  }
+
+  main .section.width-smallest-left .block {
+    width: 640px;
+    margin: 0;
+  }
+
+  /* the width-* block is already the column: a dex-system-design section inside it
+     (bd-ensemble) must not add its own gutter or cap on top */
+  main .section:is(.width-medium, .width-medium-percent, .width-smaller, .width-smallest, .width-smallest-left) .block {
+    --bd-ensemble-max-width: none;
+    --bd-ensemble-inline-padding: 0;
+  }
+
+  .creators .section .default-content-wrapper h2 {
+    font: 600 40px/48px var(--body-font-family);
+  }
+}
+
+@media (min-width: 1065px) {
+  main .section.bitdefender-ferrari .default-content-wrapper p:nth-of-type(1) {
+    width: 350px;
+  }
+}
+
+main .section.migration h2 {
+  font-size: var(--heading-font-size-m);
+}
+
+.d-none {
+  display: none;
+}
+
+.fade-out {
+  opacity: 0;
+  display: none;
+  height: 0;
+}
+
+.fade-in {
+  opacity: 1;
+  display: block;
+}
+
+@starting-style {
+  .fade-in {
+    opacity: 0;
+    height: 0;
+  }
+}
+
+.pb-0:not(.section) {
+  padding-bottom: 0!important;
+}
+
+main .section.mt-0, .mt-0 {
+  margin-top: 0!important;
+}
+
+main .section.mb-0, .mb-0 {
+  margin-bottom: 0!important;
+}
+
+@media (min-width: 596px) {
+  h3 { font-size: 22px }
+}
+
+@media (min-width: 768px) {
+  h3 { font-size: 24px; }
+  h4 { font-size: var(--heading-font-size-s) }
+  h5 { font-size: var(--heading-font-size-xs) }
+}
+
+@media (min-width: 992px) {
+  h2 {
+    margin-bottom: 22px;
+  }
+
+  h3 {
+    font-size: var(--heading-font-size-m);
+    margin-bottom: 24px;
+  }
+
+  h4 { font-size: var(--heading-font-size-s) }
+}
+
+@media (min-width: 1200px) {
+  h3 { font-size: 30px }
+
+  main .section.migration h2 {
+    font-size: var(--heading-font-size-l);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+}
+
+@media (min-width: 1400px) {
+  h3 { font-size: var(--heading-font-size-l) }
+  h4 { font-size: var(--heading-font-size-m) }
+}
+
+@media (min-width: 1600px) { /* large desktop */
+  h1 {
+    letter-spacing: normal;
+  }
+
+}
+
+ul {
+  padding-left: 15px;
+  list-style: none;
+}
+
+li {
+  font-size: var(--body-font-size-s);
+  font-weight: var(--font-weight-regular);
+  line-height: 26px;
+  letter-spacing: normal;
+  font-stretch: normal;
+  padding-left: 20px;
+  margin: 15px 0;
+}
+
+@media (min-width: 992px) {
+  li {
+    font-size: var(--body-font-size-m);
+  }
+}
+
+main pre {
+  background-color: var(--overlay-background-color);
+  padding: 1em;
+  border-radius: .25em;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+@media (min-width: 1400px) {
+  p {
+    font-size: var(--body-font-size-m);
+  }
+
+  .section.migration p {
+    font-size: var(--heading-font-size-xxs);
+  }
+}
+
+main .single-blue-quote .default-content-wrapper {
+  color: #006dff;
+}
+
+main .single-blue-quote .default-content-wrapper p:nth-of-type(1) {
+  line-height: 55px;
+  font-size: 40px;
+  font-weight: 300;
+}
+
+a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--link-hover-color);
+}
+
+/* buttons */
+a.button, a.button:any-link, input[type="submit"] {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-style: normal;
+  font-weight: var(--font-weight-bold);
+  -webkit-font-smoothing: antialiased;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  text-decoration: none;
+  padding: 10px 26px 8px 30px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--button-link-color);
+  background-color: var(--button-background-color);
+  border: 2px solid var(--button-background-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 8px;
+  height: fit-content;
+}
+
+a.info-button.modal {
+  color: var(--link-color);
+}
+
+a.info-button.modal::before {
+  content: url('/_src/icons/user-guide.svg');
+  display: flex;
+}
+
+p.info-button-container {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--body-font-size-s);
+  line-height: 1.5;
+}
+
+p.info-button-container a.info-button.modal:hover {
+  text-decoration: none;
+  color: var(--link-color);
+}
+
+a.button::after, input[type="submit"]::after, main .section.link-right a::after {
+  content: '';
+  min-width: 24px;
+  min-height: 24px;
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-mask:url('/_src/icons/arrow-right.svg') no-repeat;
+  mask: url('/_src/icons/arrow-right.svg') no-repeat;
+  background-color: var(--button-link-color);
+  display: inline-block;
+  transition: all .2s cubic-bezier(.4,0,.2,1);
+  transform: translateX(0);
+  opacity: 0;
+  margin-left: -10px;
+}
+
+a.button:hover, a.button:focus, input[type="submit"]:hover, input[type="submit"]:focus {
+  background-color: var(--button-hover-background-color);
+  border: 2px solid var(--button-hover-background-color);
+  cursor: pointer;
+}
+
+a.button:hover::after, input[type="submit"]:hover::after {
+  transform: translateX(5px);
+  opacity: 1;
+}
+
+main .section.blue-btn {
+  padding: 0 0 30px;
+}
+
+.blue-btn a.button, .blue-btn a.button.primary {
+  background-color: transparent;
+  color: #006DFF;
+  border-color: #006DFF;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 18.4px;
+  padding: 10px 19px;
+}
+
+.blue-btn a::after {
+  opacity: 1;
+  background-color: #006DFF;
+  margin-left: 0;
+  transform: rotate(90deg);
+}
+
+.blue-btn a.button:hover, .blue-btn a.button.primary:hover {
+  background-color: #006DFF;
+  color: white;
+  border-color: #006DFF;
+  transform: unset;
+}
+
+.blue-btn a.button:hover span.button-text, .blue-btn a.button.primary:hover span.button-text {
+  transform: unset;
+}
+
+.blue-btn a:hover::after {
+  background-color: white;
+  transform: rotate(90deg);
+  margin-left: 0;
+}
+
+a.button span.icon {
+  padding: 0 5px;
+}
+
+a.button span.button-text {
+  transition: transform .2s cubic-bezier(.4,0,.2,1);
+  transform: translate(0, 0);
+  white-space: normal;
+}
+
+a.button:hover span.button-text {
+  transform: translate(-10px, 0);
+}
+
+a.button.primary, button.primary {
+  background-color: unset;
+  border: 2px solid var(--button-primary-background-color);
+  color: var(--text-color)
+}
+
+a.button:hover.primary {
+  background-color: var(--button-primary-background-color);
+  border: 2px solid var(--button-primary-background-color);
+  color: var(--text-dark-color)
+}
+
+a.button.secondary, button.secondary {
+  background-color: unset;
+  border: 2px solid var(--button-secondary-color);
+  color: var(--button-secondary-color)
+}
+
+a.button:hover.secondary {
+  background-color: var(--button-secondary-hover-background-color);
+  color: var(--white-color)
+}
+
+p a.button.modal, a.button.link-arrow-right, a.button.central, main .section.link-right a {
+  color: var(--link-color);
+  font-weight: var(--font-weight-bold);
+  background-color: transparent;
+  border: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+p a.button.modal::after, a.button.link-arrow-right::after, a.button.central::after, main .section.link-right a::after {
+  background-color: var(--link-color);
+  opacity: 1;
+  margin: 0;
+}
+
+/* when buttons contain custom icons, disable the arrow and animation */
+a.button:has(.icon):hover .button-text {
+  transform: none;
+}
+
+a.button:has(.icon)::after {
+  opacity: 0;
+}
+
+p a.button.modal:hover, a.button.link-arrow-right:hover, a.button.central:hover, main .section.link-right a:hover {
+  color: var(--link-hover-color);
+  text-decoration: none;
+  transform: none;
+}
+
+p a.button.modal:hover::after, a.button.link-arrow-right:hover::after, a.button.central:hover::after, main .section.link-right a:hover::after {
+  transform: translateX(3px);
+  background-color: var(--link-hover-color);
+}
+
+/* An authored icon in the page's own content. One slotted into a design
+   system component is that component's to size and space, so the site's
+   size and margin stay off it; :where() keeps the specificity of .icon. */
+.icon:not(:where([slot], [slot] *)) {
+  display: inline-block;
+  height: 56px;
+  width: 50px;
+  margin-bottom: 14px;
+  color: var(--icon-color);
+}
+
+.icon svg {
+  height: 100%;
+  width: 100%;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.red_logo_svg p {
+  color: transparent;
+  background: url('../../_src/icons/b-logo-red.svg') no-repeat center transparent;
+  font-size: 120px;
+  margin: 0 auto 0.5em;
+}
+
+main .section[data-backgroundcolor='black'] {
+  background-color: black;
+}
+
+main .section.bblue, main .section .block.bblue {
+  background-color: #F1F5F8;
+}
+
+main .section[data-textcolor='white'] * {
+  color: white;
+}
+
+
+/* linked pictures with video button overlay */
+main a.video-placeholder {
+  position: relative;
+  display: inline-block;
+  color: var(--button-link-color);
+}
+
+main .video-placeholder .video-placeholder-play {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(50% - 1.1375rem);
+  left: 50%;
+  display: block;
+  transform: scale(3);
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 0.125rem solid;
+  border-radius: 1.25rem;
+  padding: 0;
+  background-color: #2020e0;
+  border-color: #2020e0;
+  opacity: 0.8;
+  transition: opacity .3s ease-in-out;
+}
+
+main .video-placeholder:hover .video-placeholder-play {
+  opacity: 1;
+}
+
+main .video-placeholder .video-placeholder-play::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  width: 0;
+  height: 0.625rem;
+  border-top: 0.3125rem solid transparent;
+  border-bottom: 0.3125rem solid transparent;
+  border-left: 0.375rem solid;
+  top: 0.25rem;
+  left: 0.4375rem;
+}
+
+@media(min-width: 990px) {
+  main .video-placeholder .video-placeholder-play {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  main .video-placeholder .video-placeholder-play::before {
+    height: 1rem;
+    top: 0.39rem;
+    left: 0.625rem;
+    border-top: 0.5rem solid transparent;
+    border-bottom: 0.5rem solid transparent;
+    border-left: 0.7rem solid;
+  }
+
+  main .section.small-width .default-content-wrapper {
+    width: 990px;
+  }
+}
+
+/* Cta section */
+main .section.cta {
+  padding: 0;
+  overflow: hidden;
+}
+
+.cta .left-col {
+  flex: 0 1 60%;
+}
+
+.cta .right-col {
+  flex: 0 1 55%;
+}
+
+.cta .full-width {
+  padding-top: 80px;
+  margin-top: 40px;
+  background-color: #e4f2ff;
+}
+
+.cta .columns {
+  width: 100%;
+}
+
+.cta .columns > div > .columns-img-col {
+  order: 1;
+  margin-bottom: 0;
+}
+
+.cta .columns-img-col picture {
+  width: 270px;
+}
+
+.has_user_guide .info-button-container a {
+  display: flex;
+}
+
+.has_user_guide .info-button-container a::before {
+  margin-right: 5px;
+}
+
+main .cta.bigger-text h2 {
+  font-size: var(--heading-font-size-l);
+  font-weight: var(--font-weight-regular);
+}
+
+main .section.cta p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+main .section.cta.bigger-text a.button {
+  margin-top: 25px;
+}
+
+main .section.cta .right-col {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 596px) {
+  main .section.cta.bigger-text h2 {
+    font-size: 38px;
+  }
+}
+
+@media (min-width: 768px) {
+  .cta .columns-img-col picture {
+    width: 370px;
+  }
+
+  .centered.narrow-content .default-content-wrapper p, .centered.narrow-content .default-content-wrapper h2{
+    max-width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main .section.cta.bigger-text h2 {
+    font-size: 42px;
+  }  
+}
+
+@media (min-width: 992px) {
+  .cta .columns-img-col picture {
+    width: 100%;
+  }
+
+  /* the wrapper keeps the page column's gutters (the columns block's) */
+  .cta .columns-wrapper {
+    display: flex;
+  }
+
+  main .section.cta.bigger-text h2 {
+    font-size: 54px;
+  }
+
+  main .section.cta.bigger-text p {
+    font-size: 18px;
+  }
+
+  main .section.cta .right-col {
+    align-self: flex-end;
+  }
+}
+
+@media (min-width: 1600px) {
+  .cta .columns-img-col picture {
+    width: 100%;
+  }
+
+  main .section.cta.bigger-text h2 {
+    font-size: 56px;
+  }
+}
+
+@media (min-width: 992px) {
+  .cta.bigger-text .full-width {
+    padding-top: 50px;
+    margin-top: 50px;
+  }
+}
+
+/* video presentation */
+
+main .section.full-width {
+  padding: 0;
+  overflow: hidden;
+}
+
+.products-container h5 {
+  font-size: var(--heading-font-size-m);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-dark-gray);
+  margin-bottom: 15px;
+}
+
+main .terms-of-use h5 {
+  display: inline-block;
+}
+
+main .terms-of-use ul {
+  list-style: disc;
+
+}
+
+main .terms-of-use ul li {
+  line-height: 1.67;
+  padding-left: 0;
+}
+
+main .section.blue {
+  background-color: #006eff;
+  color: white;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 992px) {
+  main .section.blue {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+main .section.checked-lists  ul li
+{
+  position: relative;
+  padding-left: 10px;
+}
+
+main .section.checked-lists ul li::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 5px;
+  width: 15px;
+  height: 15px;
+  background-color: var(--background-checkmark);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+main .section.checked-lists ul li::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  border-bottom: 2px solid var( --white-color);
+  border-right: 2px solid var( --white-color);
+  transform: rotate(45deg);
+  z-index: 2;
+}
+
+main .section.static-awards-small .default-content-wrapper {
+  padding: 0 24px;
+}
+
+main .section.static-awards-small .default-content-wrapper p {
+  max-height: 64px;
+  max-width: 400px;
+  margin: auto;
+  justify-self: center;
+}
+
+main .section.blue.checked-lists ul li::before {
+  background-color: var(--background-color);
+
+}
+
+main .section.blue.checked-lists ul li::after {
+  border-bottom: 2px solid var( --background-blue);
+  border-right: 2px solid var( --background-blue);
+}
+
+main .section.blue a.button:any-link {
+  background-color: var(--black-color);
+  border: 2px solid var(--black-color);
+}
+
+main .section.blue a.button.secondary, main .section.blue button.secondary {
+  border-color: var(--white-color);
+  color: var(--white-color);
+  background-color: unset;
+  border-width: 2px;
+  border-style: solid;
+}
+
+main .section.blue a.button.secondary:hover, main .section.blue a.button.secondary:focus,
+main .section.blue button.secondary:hover, main .section.blue button.secondary:focus {
+  background-color: var(--white-color);
+  color: var(--black-color);
+}
+
+main .section.blue a.button.secondary::after {
+  background-color: var(--link-color);
+}
+
+main .section.blue p a.button.modal {
+  background-color: transparent;
+  border: none;
+  color: var(--white-color);
+  font-weight: var(--font-weight-regular);
+}
+
+main .section.blue p a.button.modal:hover {
+  opacity: .8;
+}
+
+main .section.blue p a.button.modal::after {
+  content: none;
+}
+
+@media (min-width: 992px) {
+  main .section.circle {
+    background-image: url("/_src/icons/blue-circle.svg");
+    background-position: top 0 right 60%;
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  main .section.circle {
+    background-position: top right 50%;
+  }
+}
+
+@media (min-width: 1400px) {
+  main .section.circle {
+    background-position: top right;
+  }
+}
+
+.section.wide.light-sky-blue.columns-container {
+  height: 437px;
+}
+
+.section.wide.light-sky-blue.columns-container.awards {
+  height: auto;
+}
+
+.buttons-align-right {
+  text-align: right;
+}
+
+.buttons-align-right .default-content-wrapper {
+  padding: 1em 3em !important;
+}
+
+.buttons-align-right .default-content-wrapper p.button-container:last-of-type {
+  margin-left: 1em;
+}
+
+/* the heading and its buttons are one row: every button keeps the same margin
+   above and below, so neither the section lead rule (no margin above the first
+   paragraph under a title) nor the edge rule (none below the last part) moves
+   one button off the row */
+main .section.buttons-align-right .default-content-wrapper > p.button-container {
+  margin-block: 18px;
+}
+
+.buttons-align-right > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px !important;
+}
+
+.buttons-align-right > div > :nth-child(1) {
+  flex: 1;
+  margin: 0;
+  text-align: left;
+  font-size: var(--heading-font-size-m) !important;
+  font-weight: var(--font-weight-bold) !important;
+}
+
+.section .buttons-align-right > div p {
+  padding: 0 0.5rem;
+}
+
+.buttons-align-right > div p .button {
+  border-color: var(--black-color);
+  background-color: transparent;
+  color: var(--black-color);
+}
+
+.buttons-align-right > div p .button::after {
+  background-color: var(--black-color);
+}
+
+.buttons-align-right > div p .button:hover {
+  background-color: var(--black-color);
+  color: var(--white-color)
+}
+
+.buttons-align-right > div p .button:hover::after {
+  background-color: var(--white-color);
+}
+
+.tag {
+  margin-left: 5px;
+  color: var(--background-color);
+  font-size: var(--body-font-size-xxxs);
+  font-weight: var(--font-weight-bolder);
+  line-height: 1;
+  border-radius: 75pt;
+  box-shadow: 0 2px 4px 0 rgb(0 0 0 / 4%);
+  font-style: normal;
+  letter-spacing: .8px;
+  padding: 5px 7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  align-content: center;
+}
+
+.tag-dark-blue {
+  background-color: var(--dark-blue-tag);
+}
+
+.tag-light-blue {
+  background-color: var(--light-blue-tag);
+}
+
+.tag-light-blue-round {
+  background-color: #026DFF;
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size:  var(--body-font-size-xxs);
+}
+
+.tag-green {
+  background-color: var(--green-tag2);
+}
+
+.green-pill:not(.section) {
+  background: #5cb85c;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tag-blue-pill {
+  background-color: #026DFF;
+  padding: 4.5px 5.7px;
+  border-radius: 20px;
+  color: white;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: bold;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: none;
+}
+
+.tag-blue-pill .icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 9px;
+  height: 9px;
+  margin: 0;
+}
+
+.tag.tag-blue-pill svg {
+  width: 9px;
+  height: 9px;
+  fill: #fff;
+}
+
+.ferrari-img img{
+  display: block;
+  position: relative;
+  margin: auto;
+  left: -3%;
+}
+
+.align-left {
+  text-align: left;
+}
+
+.icon-apple, .icon-android {
+  width: 18px;
+  transform: translateY(22px);
+}
+
+.section.wide.awards h2 {
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 0;
+}
+
+/* a lead under the title keeps the section lead's gap (spacing/16): the lead
+   rule takes the paragraph's top margin, so the title's must stay */
+.section.wide.awards h2:has(+ p) {
+  margin-bottom: var(--spacing-16, 16px);
+}
+
+.section.big-image {
+  height: 760px;
+  padding: 0;
+}
+
+.section.big-image .columns-wrapper {
+  padding: 0;
+}
+
+.section.no-padding {
+  padding: 0;
+  padding-bottom: 10px;
+}
+
+@keyframes place-holder-shimmer {
+  0% {
+    background-position: -800px 0;
+  }
+
+  100% {
+    background-position: 800px 0;
+  }
+}
+
+.await-loader {
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+  animation-iteration-count: infinite;
+  animation-name: place-holder-shimmer;
+  animation-timing-function: linear;
+  background: linear-gradient(to right, #eee 8%, #bbb 18%, #eee 33%);
+  background-size: 800px 104px;
+  position: relative;
+  opacity: 0.4;
+  cursor: default;
+  min-height: 2rem;
+  pointer-events: none;
+}
+
+.await-loader * {
+  visibility: hidden;
+}
+
+.loader-circle {
+  width: 48px !important;
+  height: 48px !important;
+  border: 5px solid #006EFF !important;
+  border-bottom-color: transparent !important;
+  border-radius: 50% !important;
+  position: relative !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  animation: rotation 1s linear infinite !important;
+}
+
+.loader-circle * {
+  visibility: hidden !important;
+  display: none !important;
+}
+
+.centered {
+  text-align: center;
+
+  .default-content-wrapper {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+  }
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 768px) {
+  .buttons-align-right > div {
+    flex-direction: row;
+  }
+
+  .buttons-align-right > div > :nth-child(1) {
+    font-size: var(--heading-font-size-l) !important;
+  }
+
+  .ferrari-img img{
+    max-width: 80%;
+  }
+
+  body.with-language-bar header, body.with-language-bar > div:first-child {
+    min-height: 128px;
+  }
+}
+
+@media (max-width: 1399px) {
+  main .section.checked-lists ul li {
+    font-size: var(--body-font-size-s);
+    margin: 8px 0;
+  }
+}
+
+
+@media (min-width: 1200px) {
+  header, body > div:first-child {
+    min-height: 131px;
+  }
+
+  .homepage header, body.homepage > div:first-child {
+    min-height: 64px;
+  }
+
+  body.with-language-bar header, body.with-language-bar > div:first-child {
+    min-height: 191px;
+  }
+
+  /* the homepage's 64px menu under the 60px language bar */
+  body.homepage.with-language-bar header, body.homepage.with-language-bar > div:first-child {
+    min-height: 124px;
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper p:nth-of-type(1) {
+    width: 350px;
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper h2 {
+    width: 700px;
+  }
+
+  main .section.bitdefender-ferrari .default-content-wrapper .button-container {
+    margin-right: var(--section-desktop-padding);
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+}
+
+body > div.header-with-language-banner {
+  height: auto;
+}
+
+.visibility-hidden {
+  visibility: hidden;
+}
+
+.d-flex {
+  display: flex;
+}
+
+@media (max-width: 992px) {
+  .cta .columns-img-col picture {
+    width: 444px;
+    margin: 0 auto;
+  }
+
+  .cta .full-width {
+    margin-top: 0;
+    padding: 40px 0 0;
+  }
+
+  .top_blue .default-content-wrapper p {
+    padding: 1px 0;
+    margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  main .section.blue {
+    padding-top: 2em;
+    padding-bottom: 2em;
+    margin-bottom: 1em;
+  }
+
+  .buttons-align-right .default-content-wrapper {
+    padding: 1em!important;
+    display: flex;
+    flex-flow: row wrap;
+  }
+
+  .buttons-align-right .default-content-wrapper h2 {
+    flex: 0 1 auto;
+    font-size: var(--heading-font-size-s)!important;
+  }
+
+  .buttons-align-right .default-content-wrapper p.button-container {
+    flex: 1;
+  }
+}
+
+@media (max-width: 500px) {
+  main .section.wide h2 {
+    font-size: var(--ds-heading-h2-size);
+  }
+
+  main .section.blue a.button:any-link {
+    padding: 10px 0 8px 13px;
+  }
+
+  
+  a.button:any-link, input[type="submit"] {
+    padding: 10px 13px 8px 20px;
+    font-size: 14px;
+  }
+}
+
+/* The page column (at :root) for a block's own light-DOM layout; inside a
+   column that already has its edges, the hooks a design system column sets
+   for its children collapse it, as they collapse a component's */
+.ds-page-column {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--bd-ensemble-max-width, var(--page-column-max));
+  margin-inline: auto;
+  padding-inline: var(--bd-ensemble-inline-padding, var(--page-column-gutter));
+}
+
+/* Section Metadata `Style: statement`: the statement at the section titles' size
+   (heading h2), in the body's weight, on the page column; its highlight is the
+   brand's ink (bd-highlight appearance="ink") */
+main .section.statement .default-content-wrapper:has(> bd-p.statement-copy) {
+  max-width: none;
+  padding: 0;
+}
+
+main .section.statement bd-p.statement-copy {
+  --bd-paragraph-font-size: var(--typography-heading-h2-fontSize);
+  --bd-paragraph-line-height: var(--typography-heading-h2-lineHeight);
+  --bd-paragraph-font-weight: var(--typography-fontWeight-normal);
+  --bd-paragraph-margin-bottom: 0;
+
+  box-sizing: border-box;
+  max-width: var(--page-column-max);
+  margin-inline: auto;
+  padding-inline: var(--page-column-gutter);
+}
