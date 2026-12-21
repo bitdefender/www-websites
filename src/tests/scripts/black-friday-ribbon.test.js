@@ -97,7 +97,7 @@ describe('addBlackFridayRibbon', () => {
     addBlackFridayRibbon(main);
 
     const sections = main.querySelectorAll(':scope > .section');
-    expect(main.querySelector('.top_blue')).toBeNull();
+    expect(main.querySelector('.top-blue')).toBeNull();
     expect(sections).toHaveLength(3);
     expect(sections[0].classList).toContain('news-bar-container');
     const [added, authored] = main.querySelectorAll('.news-bar');
@@ -121,7 +121,7 @@ describe('addBlackFridayRibbon', () => {
     const main = await decoratedMain(TOP_BLUE, NEWS_BAR);
     addBlackFridayRibbon(main);
 
-    expect(main.querySelector('.top_blue')).not.toBeNull();
+    expect(main.querySelector('.top-blue')).not.toBeNull();
     expect(main.querySelectorAll('.news-bar')).toHaveLength(1);
     expect(isBlackFridayRibbon(main.querySelector('.news-bar'))).toBe(false);
   });
@@ -131,7 +131,7 @@ describe('addBlackFridayRibbon', () => {
     const main = await decoratedMain(TOP_BLUE, NEWS_BAR);
     addBlackFridayRibbon(main);
 
-    expect(main.querySelector('.top_blue')).not.toBeNull();
+    expect(main.querySelector('.top-blue')).not.toBeNull();
     expect(main.querySelectorAll('.news-bar')).toHaveLength(1);
     expect(isBlackFridayRibbon(main.querySelector('.news-bar'))).toBe(false);
   });

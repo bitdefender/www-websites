@@ -152,8 +152,26 @@ export function readBlockConfig(block) {
   return config;
 }
 
+/**
+ * Same as normalizeServerSectionMetadata in lib-franklin.js (kept standalone: this file is
+ * loaded by other sites). Maps aem rendering version 2's server-side Section Metadata (data-*
+ * named with toMetaName, comma-separated parts joined with ',') onto what the block path below
+ * produces.
+ */
+function normalizeServerSectionMetadata(section) {
+  [...section.attributes]
+    .filter(({ name }) => name.startsWith('data-'))
+    .forEach(({ name, value }) => {
+      section.removeAttribute(name);
+      const text = /^(https?:|\/)/.test(value) ? value : value.replace(/,(?=\S)/g, (comma, i, all) => (
+        /\d/.test(all[i - 1]) && /\d/.test(all[i + 1]) ? comma : ', '));
+      section.dataset[toCamelCase(name.substring('data-'.length))] = text;
+    });
+}
+
 export function decorateSections(main) {
   main.querySelectorAll(':scope > div').forEach((section) => {
+    normalizeServerSectionMetadata(section);
     const wrappers = [];
     let defaultContent = false;
     [...section.children].forEach((e) => {
@@ -174,7 +192,8 @@ export function decorateSections(main) {
       const meta = readBlockConfig(sectionMeta);
       Object.keys(meta).forEach((key) => {
         if (key === 'style') {
-          const styles = meta.style.split(',').map((style) => toClassName(style.trim()));
+          // `top_blue` -> `top-blue`, as server-side section metadata (rendering v2) writes it
+          const styles = meta.style.split(',').map((style) => toClassName(style.trim()).replaceAll('_', '-'));
           styles.forEach((style) => section.classList.add(style));
         } else {
           section.dataset[toCamelCase(key)] = meta[key];
