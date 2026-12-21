@@ -12,7 +12,7 @@ function getParamByName(name, link = window.location.href) {
 }
 var getTrials = async () => {
 	const res = await fetch("https://www.bitdefender.com/common/triallinks.json");
-	if (!res.ok) {}
+	res.ok;
 	const { data = [] } = await res.json();
 	return data;
 };
