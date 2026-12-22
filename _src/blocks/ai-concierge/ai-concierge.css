@@ -15,7 +15,7 @@
   --ai-concierge-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
   --ai-concierge-icon-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5 12l7-7 7 7'/%3E%3C/svg%3E");
   --ai-concierge-icon-send: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5 12l7-7 7 7'/%3E%3C/svg%3E");
-  --ai-concierge-icon-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z'/%3E%3C/svg%3E");
+  --ai-concierge-icon-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='black' d='M667.1,492.5v-2c74.2-22.3,125-76.2,125-157.5,0-131.2-111.9-181-220.5-181H204v10.7l36.9,31.4c44.4,36.2,50.1,43.2,50.1,75.8v602.1h259.4c136.1,0,272.5-49,272.5-205.5.8-43.2-14.8-85.2-43.6-117.4-28.9-32.3-68.9-52.4-111.9-56.5h-.3ZM418.9,261.7h105.6c71.6,0,93.7,9.9,115.3,30.6,8.1,8.1,14.5,17.8,18.6,28.4,4.1,10.7,6,22.2,5.4,33.6.3,11.2-1.8,22.3-6,32.7-4.3,10.3-10.6,19.7-18.7,27.4-21.2,20.4-50.4,30.3-103.4,30.3h-116.8V261.7ZM536.9,762h-118v-207.3h123c103.7,0,152.5,26.4,152.5,101.7s-91.7,105.7-157.5,105.7h0Z'/%3E%3C/svg%3E");
   --ai-concierge-icon-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
 
   padding: 64px 0;
@@ -574,7 +574,7 @@ main .section.ai-concierge-container:has(.ai-concierge--floating):not(:has(> :no
   padding: 0;
 }
 
-/* The bar looks like the message box it opens: a sparkle, the text, the send button */
+/* The bar looks like the message box it opens: the Bitdefender mark, the text, the send button */
 .ai-concierge__launcher {
   position: fixed;
   z-index: 1000;
@@ -603,7 +603,7 @@ main .section.ai-concierge-container:has(.ai-concierge--floating):not(:has(> :no
     width: 20px;
     height: 20px;
     background-color: var(--ai-concierge-blue);
-    mask: var(--ai-concierge-icon-sparkle) center / contain no-repeat;
+    mask: var(--ai-concierge-icon-logo) center / contain no-repeat;
   }
 
   &::after {

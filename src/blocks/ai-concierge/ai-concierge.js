@@ -44,7 +44,7 @@ const LABELS = {
   close: 'Close the Bitdefender AI assistant',
   expand: 'Expand conversation',
   collapse: 'Collapse conversation',
-  bar: 'How can I help you today?',
+  bar: 'What do you want to protect today?',
 };
 
 let agentStarted = false;
