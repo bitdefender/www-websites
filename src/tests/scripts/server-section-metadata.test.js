@@ -150,6 +150,15 @@ describe('images in Section Metadata on a page served from a shared locale folde
     expect(v2.dataset.bgImage).toBe(v1.dataset.bgImage);
   });
 
+  // locale-router fetches the page for stage.bitdefender.com, which the pipeline then uses as
+  // the host: the folder is the only thing wrong
+  it('moves an image on the page host into the page folder', () => {
+    const page = new URL('https://stage.bitdefender.com/en-bg/consumer/virus-scanner-for-mac');
+
+    expect(toPageRelativeUrl(`https://stage.bitdefender.com/en-global/consumer/${MEDIA}`, page))
+      .toBe(`https://stage.bitdefender.com/en-bg/consumer/${MEDIA}`);
+  });
+
   it('maps every image of a row and the production hosts', () => {
     const page = new URL('https://stage.bitdefender.com/de-at/consumer/thank-you');
     const live = `https://main--da-www-websites--bitdefender.aem.live/de-de/consumer/${MEDIA}`;
