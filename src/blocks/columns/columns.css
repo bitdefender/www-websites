@@ -1843,6 +1843,12 @@ main .section.bordered-section {
   gap: 0;
 }
 
+/* the quote's source sits one line below the quote. SharePoint docs open that paragraph with a
+   <br>, which Document Authoring drops, so give the gap only when the <br> is not there */
+.columns-container .columns.benefits-cards.light-sky-blue.scam-protection p:has(> em:first-child > strong) {
+  padding-top: 1lh;
+}
+
 .narrow-section .columns-wrapper {
   max-width: min(1000px, var(--page-column-max));
 }
