@@ -1,5 +1,5 @@
 import { UserAgent } from "../../vendor/repobit/dex-utils.js";
-import { createNanoBlock, createTag, getBrowserName, renderNanoBlocks, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
+import { createNanoBlock, createTag, getBrowserName, renderNanoBlocks, splitMetadataList, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
 // src/blocks/hero/hero.js
 function detectAndRenderOSContent(osLinkMapping, androidTemplate, iosTemplate, mobileHide, block) {
 	const button = block.querySelector("a.button");
@@ -152,7 +152,7 @@ function decorate(block) {
 		}
 	}
 	if (percentProduct || discountedPrice) {
-		const [alias, variant] = percentProduct?.split(",") || discountedPrice.split(",");
+		const [alias, variant] = splitMetadataList(percentProduct ?? discountedPrice);
 		const [devices, subscription] = variant?.match(/\d+/g)?.map(Number) ?? [];
 		wrapChildrenWithStoreContext(block, {
 			productId: alias,

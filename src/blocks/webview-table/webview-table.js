@@ -1,6 +1,6 @@
 import { UserAgent, debounce } from '@repobit/dex-utils';
 import { getLanguageCountryFromPath } from '../../scripts/scripts.js';
-import { matchHeights, wrapChildrenWithStoreContext } from '../../scripts/utils/utils.js';
+import { matchHeights, splitMetadataList, wrapChildrenWithStoreContext } from '../../scripts/utils/utils.js';
 
 let COLUMNS_COUNT = 0;
 const REALCHECK_PRICES_URL = '/common/realcheck-prices.json';
@@ -270,8 +270,8 @@ function renderPrices(block, metadata) {
     trialDuration,
   } = metadata;
 
-  const productsAsList = products ? Array.from(products.split(',')) : [];
-  const secondaryProductsAsList = secondaryProducts ? Array.from(secondaryProducts.split(',')) : [];
+  const productsAsList = splitMetadataList(products);
+  const secondaryProductsAsList = splitMetadataList(secondaryProducts);
   const trialDurations = trialDuration?.split(',')?.map((t) => t.trim()) || [];
   const cells = block.querySelectorAll('div[role="cell"]');
   let index = 0; // Manual index increment
@@ -500,8 +500,8 @@ function buildTableHeader(block) {
 
   const metadata = block.closest('.section').dataset;
   const { products, secondaryProducts } = metadata;
-  const productsAsList = products ? Array.from(products.split(',')) : [];
-  const secondaryProductsAsList = secondaryProducts ? Array.from(secondaryProducts.split(',')) : [];
+  const productsAsList = splitMetadataList(products);
+  const secondaryProductsAsList = splitMetadataList(secondaryProducts);
 
   function toggleIconVisibility(selectedIndex) {
     const familyIcons = block.querySelectorAll('[class*="icon-family"]');

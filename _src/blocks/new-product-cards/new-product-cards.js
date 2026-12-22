@@ -1,5 +1,5 @@
 import { decorateIcons } from "../../scripts/lib-franklin.js";
-import { createNanoBlock, renderNanoBlocks, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
+import { createNanoBlock, renderNanoBlocks, splitMetadataList, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
 // src/blocks/new-product-cards/new-product-cards.js
 var productsList = [];
 function updateProductsList(product) {
@@ -32,7 +32,7 @@ function renderRadios(...radios) {
 	const root = document.createElement("div");
 	root.classList.add("radios-container");
 	const section = radios[radios.length - 1].closest(".section");
-	const products = section.dataset[`pricing${cardIndex + 1}`]?.split(",") || [];
+	const products = splitMetadataList(section.dataset[`pricing${cardIndex + 1}`]);
 	const { checkedRadio } = section.dataset;
 	radios.forEach((radio, idx) => {
 		if (typeof radio === "string") {
@@ -202,8 +202,8 @@ async function decorate(block) {
 	if (slider) {
 		limit = productCards.length / 2;
 		const switchBox = document.createElement("div");
-		const [partsIndividual, partsFamily] = slider ? slider.split(",") : ["", ""];
-		const [iconIndividual, iconFamily] = sliderIcons ? sliderIcons.split(",") : ["", ""];
+		const [partsIndividual, partsFamily] = slider ? slider.split(",").map((part) => part.trim()) : ["", ""];
+		const [iconIndividual, iconFamily] = sliderIcons ? sliderIcons.split(",").map((icon) => icon.trim()) : ["", ""];
 		switchBox.classList.add("switchBox");
 		switchBox.innerHTML = `  
             <label class="switch"> 
@@ -243,7 +243,7 @@ async function decorate(block) {
 		if (innerCard) {
 			innerCard.classList.add("inner_prod_box");
 			decorateLinkedProductName(innerCard);
-			const products = block.closest(".section").dataset[`pricing${idx + 1}`]?.split(",") || [];
+			const products = splitMetadataList(block.closest(".section").dataset[`pricing${idx + 1}`]);
 			const [activeProductName, activeProductUsers, activeProductYears] = (products[checkedRadio - 1] || products[0]).split("/");
 			wrapChildrenWithStoreContext(innerCard, {
 				productId: activeProductName,

@@ -6,6 +6,7 @@ import {
   createNanoBlock,
   renderNanoBlocks,
   getBrowserName,
+  splitMetadataList,
   wrapChildrenWithStoreContext,
 } from '../../scripts/utils/utils.js';
 
@@ -232,7 +233,7 @@ export default function decorate(block) {
 
   // make discount dynamic
   if (percentProduct || discountedPrice) {
-    const [alias, variant] = percentProduct?.split(',') || discountedPrice.split(',');
+    const [alias, variant] = splitMetadataList(percentProduct ?? discountedPrice);
     const [devices, subscription] = variant?.match(/\d+/g)?.map(Number) ?? [];
 
     wrapChildrenWithStoreContext(block, {

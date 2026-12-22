@@ -5,6 +5,7 @@ import {
   createBdOption,
   getDatasetFromSection,
   renderNanoBlocks,
+  splitMetadataList,
 } from '../../scripts/utils/utils.js';
 
 const state = {
@@ -199,7 +200,7 @@ function renderPrice(block) {
 
 function renderRadioGroup(block, monthlyLabel, yearlyLabel) {
   const { defaultSelection } = state.blockDataset;
-  const [firstProduct, secondProduct] = state.blockDataset.price.split(',');
+  const [firstProduct, secondProduct] = splitMetadataList(state.blockDataset.price);
   const el = document.createElement('DIV');
   el.classList.add('products-sideview-radio');
   el.innerHTML = `
@@ -239,6 +240,17 @@ function getBlueTagsAndListItems(block) {
   return { blueTags, listItems };
 }
 
+/**
+ * Reads the `Benefits` section metadata: one bracketed list per option of the members selector,
+ * `[6,1,6],,[10,2,10]` on SharePoint, `[6,1,6], [10,2,10]` with rendering v2, which keeps
+ * no empty parts, so a `,,` separator never reaches the page.
+ * @param {string} [value]
+ * @returns {string[]|undefined} the lists, brackets included
+ */
+export function parseBenefits(value) {
+  return value?.match(/\[[^\]]*]/g) ?? undefined;
+}
+
 function updateBenefits(block, selectEl, metadata) {
   if (!metadata) return;
   const { firstBenefitLabel, secondBenefitLabel, thirdBenefitLabel } = block.closest('.section').dataset;
@@ -249,6 +261,7 @@ function updateBenefits(block, selectEl, metadata) {
   const selectedOption = [...selectEl.options].find((option) => option.hasAttribute('selected'));
   const neededIndex = [...selectEl.options].indexOf(selectedOption);
   const rawMetadata = metadata[neededIndex];
+  if (!rawMetadata) return;
 
   const cleanedArray = rawMetadata
     .slice(1, -1)
@@ -291,7 +304,7 @@ function updateBenefits(block, selectEl, metadata) {
 
       // Update the benefits-placeholder span
       const placeholder = li.querySelector('.benefits-placeholder');
-      const [benefitsSingular, benefitsPlural] = benefits?.split(',') ?? [];
+      const [benefitsSingular, benefitsPlural] = splitMetadataList(benefits);
       const textNode = [...li.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
       if (textNode && benefits) {
         textNode.textContent = Number(displayValue) === 1 ? ` ${benefitsSingular}` : ` ${benefitsPlural}`;
@@ -305,7 +318,7 @@ function updateBenefits(block, selectEl, metadata) {
 
 function renderSelector(block, ...options) {
   const { labelText, membersText } = block.closest('.section').dataset;
-  const [singleMember, multipleMembers] = [...membersText.split(',')];
+  const [singleMember, multipleMembers] = splitMetadataList(membersText);
 
   const selectorOptions = options
     .filter((option) => option && !Number.isNaN(Number(option)))
@@ -336,10 +349,10 @@ function renderSelector(block, ...options) {
   selectEl.addEventListener('change', (e) => {
     [...selectEl.options].forEach((option) => option.removeAttribute('selected'));
     [...selectEl.options].find((option) => option.value === e.target.value)?.setAttribute('selected', '');
-    updateBenefits(block, selectEl, metadata.benefits.split(',,'));
+    updateBenefits(block, selectEl, parseBenefits(metadata.benefits));
   });
 
-  updateBenefits(block, selectEl, metadata.benefits?.split(',,'));
+  updateBenefits(block, selectEl, parseBenefits(metadata.benefits));
 
   return el;
 }
@@ -349,7 +362,7 @@ createNanoBlock('monthlyYearly', renderRadioGroup);
 createNanoBlock('selectMembers', renderSelector);
 
 function initMembersMap() {
-  const selectMembers = state.blockDataset.selectmembers.trim().split(',');
+  const selectMembers = splitMetadataList(state.blockDataset.selectmembers);
   selectMembers.forEach((member, index) => MEMBERS_MAP.set(index, Number(member)));
 }
 

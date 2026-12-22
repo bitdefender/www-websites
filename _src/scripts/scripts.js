@@ -379,7 +379,7 @@ var initializeHubspotModule = () => {
 		if (portalId && formId) initHubspotForm(portalId, formId, hubspotForm);
 		const firstForm = hubspotContainer.querySelector(".hubspot-form-container");
 		const popupContainer = hubspotContainer.querySelector(".download-popup__container");
-		document.querySelectorAll(".subscriber #heroColumn table tr td:nth-of-type(1), .subscriber .columnvideo2 > div.image-columns-wrapper table tr td:first-of-type, .subscriber .showBookingPopup > div.image-columns-wrapper table tr td:first-of-type, .subscriber .showbookingpopup > div.image-columns-wrapper table tr td:first-of-type").forEach((trigger) => {
+		document.querySelectorAll(".subscriber #herocolumn table tr td:nth-of-type(1), .subscriber .columnvideo2 > div.image-columns-wrapper table tr td:first-of-type, .subscriber .showBookingPopup > div.image-columns-wrapper table tr td:first-of-type, .subscriber .showbookingpopup > div.image-columns-wrapper table tr td:first-of-type").forEach((trigger) => {
 			trigger.addEventListener("click", (e) => {
 				e.preventDefault();
 				popupContainer.style.display = "block";

@@ -2,6 +2,7 @@ import { decorateIcons } from '../../scripts/lib-franklin.js';
 import {
   createNanoBlock,
   renderNanoBlocks,
+  splitMetadataList,
   wrapChildrenWithStoreContext,
 } from '../../scripts/utils/utils.js';
 
@@ -50,7 +51,7 @@ function renderRadios(...radios) {
   root.classList.add('radios-container');
   const productCard = radios[radios.length - 1];
   const section = productCard.closest('.section');
-  const products = section.dataset[`pricing${cardIndex + 1}`]?.split(',') || [];
+  const products = splitMetadataList(section.dataset[`pricing${cardIndex + 1}`]);
   const { checkedRadio } = section.dataset;
 
   radios.forEach((radio, idx) => {
@@ -279,8 +280,8 @@ export default async function decorate(block) {
     limit = productCards.length / 2;
     const switchBox = document.createElement('div');
 
-    const [partsIndividual, partsFamily] = slider ? slider.split(',') : ['', ''];
-    const [iconIndividual, iconFamily] = sliderIcons ? sliderIcons.split(',') : ['', ''];
+    const [partsIndividual, partsFamily] = slider ? slider.split(',').map((part) => part.trim()) : ['', ''];
+    const [iconIndividual, iconFamily] = sliderIcons ? sliderIcons.split(',').map((icon) => icon.trim()) : ['', ''];
 
     switchBox.classList.add('switchBox');
     switchBox.innerHTML = `  
@@ -331,7 +332,7 @@ export default async function decorate(block) {
     if (innerCard) {
       innerCard.classList.add('inner_prod_box');
       decorateLinkedProductName(innerCard);
-      const products = block.closest('.section').dataset[`pricing${idx + 1}`]?.split(',') || [];
+      const products = splitMetadataList(block.closest('.section').dataset[`pricing${idx + 1}`]);
       const activeProduct = products[checkedRadio - 1] || products[0];
       const [activeProductName, activeProductUsers, activeProductYears] = activeProduct.split('/');
       wrapChildrenWithStoreContext(innerCard, {

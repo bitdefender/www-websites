@@ -4,7 +4,7 @@ import { decorateIcons } from "../../scripts/lib-franklin.js";
 var SLIDE_PREFIX = "carousel-slide-";
 var CONTROL_PREFIX = "carousel-control-";
 function createSlide(item, index, parentSection) {
-	const isCustom = parentSection.id === "customQuoteCarousel" || null;
+	const isCustom = parentSection.id === "customquotecarousel" || null;
 	const quote = Array.from(item.querySelectorAll("p")).find((paragraph) => {
 		return !paragraph.querySelector("strong, em") && paragraph.innerHTML !== "";
 	});

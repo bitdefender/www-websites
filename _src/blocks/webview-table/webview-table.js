@@ -1,6 +1,6 @@
 import { UserAgent, debounce } from "../../vendor/repobit/dex-utils.js";
 import { getLanguageCountryFromPath } from "../../scripts/scripts.js";
-import { matchHeights, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
+import { matchHeights, splitMetadataList, wrapChildrenWithStoreContext } from "../../scripts/utils/utils.js";
 // src/blocks/webview-table/webview-table.js
 var COLUMNS_COUNT = 0;
 var REALCHECK_PRICES_URL = "/common/realcheck-prices.json";
@@ -192,8 +192,8 @@ function createPlanSwitcher(radioButtons, prodsNames, prodsUsers, prodsYears, bl
 */
 function renderPrices(block, metadata) {
 	const { products, secondaryProducts, firstYearText, featuredProduct, currentProduct, saveText, trialDuration } = metadata;
-	const productsAsList = products ? Array.from(products.split(",")) : [];
-	const secondaryProductsAsList = secondaryProducts ? Array.from(secondaryProducts.split(",")) : [];
+	const productsAsList = splitMetadataList(products);
+	const secondaryProductsAsList = splitMetadataList(secondaryProducts);
 	const trialDurations = trialDuration?.split(",")?.map((t) => t.trim()) || [];
 	const cells = block.querySelectorAll("div[role=\"cell\"]");
 	let index = 0;
@@ -352,8 +352,8 @@ function buildTableHeader(block) {
 	const header = block.querySelector("div:nth-of-type(2)");
 	if (!header) return;
 	const { products, secondaryProducts } = block.closest(".section").dataset;
-	const productsAsList = products ? Array.from(products.split(",")) : [];
-	const secondaryProductsAsList = secondaryProducts ? Array.from(secondaryProducts.split(",")) : [];
+	const productsAsList = splitMetadataList(products);
+	const secondaryProductsAsList = splitMetadataList(secondaryProducts);
 	function toggleIconVisibility(selectedIndex) {
 		const familyIcons = block.querySelectorAll("[class*=\"icon-family\"]");
 		const userIcons = block.querySelectorAll("[class*=\"icon-user\"]");

@@ -19,9 +19,9 @@ import { decorateIcons } from '../../scripts/lib-franklin.js';
  */
 function insertBreaks(text, isMobile, mobileBreakpoints, desktopBreakpoints) {
   const words = text.split(/\s+/); // split by 1+ spaces
-  const breakPositions = isMobile
-    ? mobileBreakpoints?.split(',')
-    : desktopBreakpoints?.split(',');
+  // trimmed: rendering v2 section metadata reads "3,5" as "3, 5"
+  const breakPositions = (isMobile ? mobileBreakpoints : desktopBreakpoints)
+    ?.split(',').map((position) => position.trim());
   const result = [];
   let wordCounter = 0;
   for (let i = 0; i < words.length; i++) {

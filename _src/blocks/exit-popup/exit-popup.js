@@ -5,7 +5,7 @@ async function decorate(block) {
 	const parentSelector = block.closest(".section");
 	const { product, custompid } = parentSelector.dataset;
 	if (product) {
-		const [alias, devices, years] = product.split(",");
+		const [alias, devices, years] = product.split(",").map((part) => part.trim());
 		const exitPopupPromotion = (await target.getOffers({ mboxNames: "exitPopupPid-mbox" }))?.promotion;
 		const productItem = (await Store.getProducts([new ProductInfo(alias, "consumer", exitPopupPromotion || custompid, true)]))[alias];
 		const productCurrency = productItem.currency;

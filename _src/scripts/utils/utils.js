@@ -633,6 +633,18 @@ function replaceDoubleCommas(str) {
 	for (let i = arr.length - 1; i > 0; i -= 1) if (arr[i] === "," && arr[i - 1] === ",") arr.splice(i, 1);
 	return arr.join("");
 }
+/**
+* Splits a list-valued section metadata value ("ts_i/5/1, ps_i/5/1") into trimmed, non-empty
+* items. Authors type lists with and without spaces, rendering v2 drops empty parts and
+* normalizeServerSectionMetadata puts a space after each comma, so the raw parts can start
+* with a space or be empty; ids such as " ps_i" then match nothing.
+* @param {string} [value]
+* @param {string} [separator]
+* @returns {string[]}
+*/
+function splitMetadataList(value, separator = ",") {
+	return String(value ?? "").split(separator).map((item) => item.trim()).filter(Boolean);
+}
 function getDatasetFromSection(block) {
 	return block.closest(".section").dataset;
 }
@@ -1680,4 +1692,4 @@ function onCookiesAccepted(callback) {
 		if (window.adobeDataLayer.getState("ucCategory.functional")) callback();
 	});
 }
-export { GLOBAL_EVENTS, GLOBAL_V2_LOCALES, IANA_BY_REGION_MAP, IMAGE_WIDTHS, addScript, adjustFontSizeUntilTargetHeight, checkIfNotProductPage, createBdContext, createBdOption, createBdProduct, createNanoBlock, createTag, decorateBlockWithRegionId, decorateIcons, decorateLinkWithLinkTrackingId, decorateStatementSections, dsIcon, embedYoutube, fetchIndex, fixExcelFilterZeroes, formatPrice, fullWidthOnPhone, generateLDJsonSchema, generatePageLoadStartedName, generateProductBuyLink, getAemFragmentLocale, getBrowserName, getBuyLinkCountryPrefix, getBuyLinkRef, getCampaignBasedOnLocale, getDatasetFromSection, getDomain, getExperimentDetails, getMetadata, getNanoBlockText, getPageExperimentKey, getPidFromUrl, getPriceLocalMapByLocale, getProductFinding, getProductLinkCountryPrefix, getSectionContent, getUrlPromotion, hasFullWidthHeader, headingWords, highlightRuns, isView, liftSectionHeader, makeImagePathsAbsolute, matchHeights, onCookiesAccepted, openUrlForOs, pushTrialDownloadToDataLayer, renderNanoBlocks, renderTurnstile, setDataOnBuyLinks, setImageSources, setSectionGround, setUrlParams, shouldABTestsBeDisabled, slotIcon, splitAroundHeading, submitWithTurnstile, trackProduct, wrapChildrenWithStoreContext, wrapSectionInDsSection };
+export { GLOBAL_EVENTS, GLOBAL_V2_LOCALES, IANA_BY_REGION_MAP, IMAGE_WIDTHS, addScript, adjustFontSizeUntilTargetHeight, checkIfNotProductPage, createBdContext, createBdOption, createBdProduct, createNanoBlock, createTag, decorateBlockWithRegionId, decorateIcons, decorateLinkWithLinkTrackingId, decorateStatementSections, dsIcon, embedYoutube, fetchIndex, fixExcelFilterZeroes, formatPrice, fullWidthOnPhone, generateLDJsonSchema, generatePageLoadStartedName, generateProductBuyLink, getAemFragmentLocale, getBrowserName, getBuyLinkCountryPrefix, getBuyLinkRef, getCampaignBasedOnLocale, getDatasetFromSection, getDomain, getExperimentDetails, getMetadata, getNanoBlockText, getPageExperimentKey, getPidFromUrl, getPriceLocalMapByLocale, getProductFinding, getProductLinkCountryPrefix, getSectionContent, getUrlPromotion, hasFullWidthHeader, headingWords, highlightRuns, isView, liftSectionHeader, makeImagePathsAbsolute, matchHeights, onCookiesAccepted, openUrlForOs, pushTrialDownloadToDataLayer, renderNanoBlocks, renderTurnstile, setDataOnBuyLinks, setImageSources, setSectionGround, setUrlParams, shouldABTestsBeDisabled, slotIcon, splitAroundHeading, splitMetadataList, submitWithTurnstile, trackProduct, wrapChildrenWithStoreContext, wrapSectionInDsSection };

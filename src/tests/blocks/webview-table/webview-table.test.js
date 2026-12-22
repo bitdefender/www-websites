@@ -13,8 +13,11 @@ vi.mock('../../../scripts/scripts.js', () => ({
   }),
 }));
 
+// same as splitMetadataList in utils.js, which is tested on its own (utils.js pulls in the store)
 vi.mock('../../../scripts/utils/utils.js', () => ({
   matchHeights: vi.fn(),
+  wrapChildrenWithStoreContext: vi.fn(),
+  splitMetadataList: (value) => String(value ?? '').split(',').map((item) => item.trim()).filter(Boolean),
 }));
 
 const PRICE_ROWS = [
@@ -205,5 +208,42 @@ describe('webview-table RealCheck prices', () => {
     expect(prices[0].hidden).toBe(false);
     expect(prices[0].textContent).toBe('4,99\u00a0€/month');
     expect(prices[1].hidden).toBe(true);
+  });
+});
+
+describe('webview-table products from Section Metadata', () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
+    document.body.innerHTML = '';
+    window.history.replaceState({}, '', '/nl-be/consumer/scam-protection');
+  });
+
+  // SharePoint (rendering v1) keeps the list as typed; rendering v2 joins the trimmed parts
+  // with ',' and normalizeServerSectionMetadata puts a space after each comma
+  it.each([
+    ['SharePoint, typed without spaces', 'ts_i/5/1,ps_i/5/1'],
+    ['SharePoint, typed with spaces', 'ts_i/5/1, ps_i/5/1'],
+    ['rendering v2, a trailing comma dropped', 'ts_i/5/1, ps_i/5/1,'],
+  ])('reads every product id without spaces (%s)', async (_, products) => {
+    const decorate = (await import('../../../blocks/webview-table/webview-table.js')).default;
+    const { wrapChildrenWithStoreContext } = await import('../../../scripts/utils/utils.js');
+    const section = document.createElement('div');
+    section.className = 'section';
+    section.dataset.products = products;
+    section.innerHTML = `
+      <div class="webview-table fixed-font-size">
+        <div><div></div></div>
+        <div><div></div><div><p>Total Security</p></div><div><p>Premium Security</p></div></div>
+        <div><div><p>Price</p></div><div><p>{PRICEBOX}</p></div><div><p>{PRICEBOX}</p></div></div>
+      </div>`;
+    document.body.append(section);
+
+    await decorate(section.querySelector('.webview-table'));
+
+    const ids = wrapChildrenWithStoreContext.mock.calls.map(([, { productId }]) => productId);
+    expect(ids).toContain('ts_i');
+    expect(ids).toContain('ps_i');
+    expect(ids.every((id) => id === id.trim())).toBe(true);
   });
 });
