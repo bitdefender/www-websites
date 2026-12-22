@@ -36,6 +36,8 @@ export default async function decorate(block, options) {
 
   const formattedVideoSettings = videoPlayerSettings
     .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean)
     .map((item) => {
       let newStr = item;
       if (newStr.includes('=')) {

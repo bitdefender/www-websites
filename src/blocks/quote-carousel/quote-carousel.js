@@ -5,7 +5,7 @@ const SLIDE_PREFIX = 'carousel-slide-';
 const CONTROL_PREFIX = 'carousel-control-';
 
 function createSlide(item, index, parentSection) {
-  const isCustom = parentSection.id === 'customQuoteCarousel' || null;
+  const isCustom = parentSection.id === 'customquotecarousel' || null;
   const paragraphs = Array.from(item.querySelectorAll('p'));
   const quote = paragraphs.find((paragraph) => {
     const strongOrEm = paragraph.querySelector('strong, em');

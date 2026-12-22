@@ -424,6 +424,22 @@ function replaceDoubleCommas(str) {
   return arr.join('');
 }
 
+/**
+ * Splits a list-valued section metadata value ("ts_i/5/1, ps_i/5/1") into trimmed, non-empty
+ * items. Authors type lists with and without spaces, rendering v2 drops empty parts and
+ * normalizeServerSectionMetadata puts a space after each comma, so the raw parts can start
+ * with a space or be empty; ids such as " ps_i" then match nothing.
+ * @param {string} [value]
+ * @param {string} [separator]
+ * @returns {string[]}
+ */
+export function splitMetadataList(value, separator = ',') {
+  return String(value ?? '')
+    .split(separator)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 export function getDatasetFromSection(block) {
   const parentSelector = block.closest('.section');
   return parentSelector.dataset;

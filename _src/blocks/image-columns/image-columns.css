@@ -492,7 +492,7 @@ main .image-columns.quotes > div > .image-columns-img-col img {
   }
 }
 
-.bundle-design#heroColumn {
+.bundle-design#herocolumn {
   background-color: #003385;
   padding: 0;
   min-height: 600px;
@@ -500,35 +500,35 @@ main .image-columns.quotes > div > .image-columns-img-col img {
   overflow: hidden;
 }
 
-.bundle-design#heroColumn * {
+.bundle-design#herocolumn * {
   color: white;
 }
 
-.bundle-design#heroColumn .block > div {
+.bundle-design#herocolumn .block > div {
   min-height: 600px;
 }
 
-.bundle-design#heroColumn .block > div h2 {
+.bundle-design#herocolumn .block > div h2 {
   font-size: 52px;
   line-height: 60px;
   font-style: normal;
   font-weight: 600;
 }
 
-.bundle-design#heroColumn .image-columns .image-columns-txt-col {
+.bundle-design#herocolumn .image-columns .image-columns-txt-col {
   flex: 0 0 681px;
 }
 
-.bundle-design#heroColumn .image-columns .image-columns-txt-col.mp4video {
+.bundle-design#herocolumn .image-columns .image-columns-txt-col.mp4video {
   mix-blend-mode: plus-lighter;
 }
 
-.bundle-design#heroColumn .image-columns > div >div:last-of-type > p {
+.bundle-design#herocolumn .image-columns > div >div:last-of-type > p {
   padding: 0;
   margin: 0;
 }
 
-.bundle-design#heroColumn .image-columns img {
+.bundle-design#herocolumn .image-columns img {
   width: auto;
   position: absolute;
   height: 600px;
@@ -536,7 +536,7 @@ main .image-columns.quotes > div > .image-columns-img-col img {
   right: -18em;
 }
 
-.bundle-design#heroColumn table tr td a {
+.bundle-design#herocolumn table tr td a {
   color: white;
   border-color: white;
   min-width: auto;
@@ -548,14 +548,14 @@ main .image-columns.quotes > div > .image-columns-img-col img {
   gap: 10px;
 }
 
-.bundle-design#heroColumn table tr td a .icon, .bundle-design#heroColumn table tr td a .icon svg {
+.bundle-design#herocolumn table tr td a .icon, .bundle-design#herocolumn table tr td a .icon svg {
   height: 6px;
   width: auto;
   margin: 0;
   display: block;
 }
 
-.bundle-design#heroColumn table tr td a:hover {
+.bundle-design#herocolumn table tr td a:hover {
   background-color: transparent;
   text-decoration: none;
   opacity: 0.9;
@@ -598,7 +598,7 @@ main .image-columns.quotes > div > .image-columns-img-col img {
   margin-top: 16px;
 }
 
-.subscriber #heroColumn table tr td:nth-of-type(1) {
+.subscriber #herocolumn table tr td:nth-of-type(1) {
   height: auto;
 }
 
@@ -785,15 +785,15 @@ main .image-columns.quotes > div > .image-columns-img-col img {
     visibility: hidden;
   }
 
-  .bundle-design#heroColumn, .bundle-design#heroColumn .block > div {
+  .bundle-design#herocolumn, .bundle-design#herocolumn .block > div {
     min-height: auto;
   }
 
-  .bundle-design#heroColumn .image-columns .image-columns-txt-col.mp4video {
+  .bundle-design#herocolumn .image-columns .image-columns-txt-col.mp4video {
     display: none;
   }
 
-  .bundle-design#heroColumn .image-columns .image-columns-txt-col {
+  .bundle-design#herocolumn .image-columns .image-columns-txt-col {
     flex: unset
   }
 }

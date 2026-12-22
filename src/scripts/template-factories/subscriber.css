@@ -12,7 +12,7 @@ main .subscriber .section {
     line-height: 25.6px;
 }
 
-.subscriber #heroColumn h1, .subscriber .columnvideo > div.image-columns-wrapper strong, .subscriber #blueBox .default-content-wrapper strong, .subscriber #has4columns .default-content-wrapper p strong, .subscriber #blueSlider .default-content-wrapper p strong, .subscriber #multiColumns .default-content-wrapper p strong, .subscriber .subscriber-content p strong, .subscriber #multiColumns .default-content-wrapper p strong, .subscriber #customQuoteCarousel .columns p strong, .subscriber .multicontentslider .default-content-wrapper h4 {
+.subscriber #herocolumn h1, .subscriber .columnvideo > div.image-columns-wrapper strong, .subscriber #bluebox .default-content-wrapper strong, .subscriber #has4columns .default-content-wrapper p strong, .subscriber #blueslider .default-content-wrapper p strong, .subscriber #multicolumns .default-content-wrapper p strong, .subscriber .subscriber-content p strong, .subscriber #multicolumns .default-content-wrapper p strong, .subscriber #customquotecarousel .columns p strong, .subscriber .multicontentslider .default-content-wrapper h4 {
     font-weight: 500;
     font-size: 18px;
     line-height: 18px;
@@ -28,13 +28,13 @@ main .subscriber .section {
     margin-bottom: 0;
 }
 
-.subscriber #heroColumn h2 {
+.subscriber #herocolumn h2 {
     font-weight: 600;
     font-size: 40px;
     line-height: 48px;
 }
 
-.subscriber #heroColumn h2 u {
+.subscriber #herocolumn h2 u {
     color: #1A7DFF;
     text-decoration: none;
 }
@@ -47,7 +47,7 @@ main .subscriber .section {
     margin: 0!important;
 }
 
-.subscriber #heroColumn p {
+.subscriber #herocolumn p {
     font-weight: 400;
     font-size: 20px;
     line-height: 28px;
@@ -83,7 +83,7 @@ main .subscriber .section {
     background-color: white;
 }
 
-.subscriber #heroColumn table tr td a {
+.subscriber #herocolumn table tr td a {
     height: 48px;
     width: 214px;
     border-radius: 8px;
@@ -101,11 +101,11 @@ main .subscriber .section {
     padding: 0 20px;
 }
 
-.subscriber #heroColumn table tr td a:hover {
+.subscriber #herocolumn table tr td a:hover {
     background-color: black;
 }
 
-.subscriber #heroColumn table tr td:nth-of-type(1) a {
+.subscriber #herocolumn table tr td:nth-of-type(1) a {
     margin-right: 16px;
     height: 49px;
     width: max-content;
@@ -147,7 +147,7 @@ main .subscriber .section {
     margin: 0;
 }
 
-.subscriber #heroColumn table tr td:hover, .subscriber #heroColumn table tr td a:hover {
+.subscriber #herocolumn table tr td:hover, .subscriber #herocolumn table tr td a:hover {
     opacity: 1;
     text-decoration: none;
     transition: all 0.3s ease;  
@@ -275,16 +275,16 @@ main .subscriber .section {
     box-shadow: unset;
 }
 
-.subscriber #multiColumns .columns > div {
+.subscriber #multicolumns .columns > div {
     margin-bottom: 32px;
 }
 
-.subscriber #tabSlide .content > div {
+.subscriber #tabslide .content > div {
     align-items: flex-start;
     margin-bottom: 32px;
 }
 
-.subscriber #tabSlide .slide > div {
+.subscriber #tabslide .slide > div {
     display: flex;
     width: 464px;
     background-color: white;
@@ -293,7 +293,7 @@ main .subscriber .section {
     margin: 64px auto 48px;
 }
 
-.subscriber #tabSlide .slide > div > div {
+.subscriber #tabslide .slide > div > div {
     flex: 1;
     display: flex;
     align-items: center;
@@ -301,7 +301,7 @@ main .subscriber .section {
     justify-content: center;
 }
 
-.subscriber #tabSlide .content > div > div {
+.subscriber #tabslide .content > div > div {
     height: 112px;
     flex: 0 0 400px;
     padding: 16px;
@@ -314,29 +314,29 @@ main .subscriber .section {
     gap: 16px;
 }
 
-.subscriber #multiColumns .columns > div > div {
+.subscriber #multicolumns .columns > div > div {
     height: 100%;
     background-color: #F1F5F8;
     border-radius: 16px;
     padding: 24px;
 }
 
-.subscriber #multiColumns.bundle-design .columns > div {
+.subscriber #multicolumns.bundle-design .columns > div {
     margin-bottom: 0;
     padding-bottom: 0;
 }
 
-.subscriber #multiColumns.intersected-cards .columns > div > div {
+.subscriber #multicolumns.intersected-cards .columns > div > div {
     padding: 32px 24px 100px;
     position: relative;
 }
 
-.subscriber #multiColumns.intersected-cards .columns > div > div h4 {
+.subscriber #multicolumns.intersected-cards .columns > div > div h4 {
     margin: 0;
     padding: 0;
 }
 
-.subscriber #multiColumns.intersected-cards .columns > div > div > p:last-of-type {
+.subscriber #multicolumns.intersected-cards .columns > div > div > p:last-of-type {
     position: absolute;
     bottom: 20px;
     padding: 0;
@@ -344,19 +344,19 @@ main .subscriber .section {
     display: block;
 }
 
-.subscriber #multiColumns.white-cards .columns > div > div {
+.subscriber #multicolumns.white-cards .columns > div > div {
     background-color: white;
 }
 
-.subscriber #tabSlide .slide > div > div:hover {
+.subscriber #tabslide .slide > div > div:hover {
     opacity: 0.9;
 }
 
-.subscriber #tabSlide .slide > div > div img {
+.subscriber #tabslide .slide > div > div img {
     height: 24px;
 }
 
-.subscriber #multiColumns.nobackground .columns > div > div {
+.subscriber #multicolumns.nobackground .columns > div > div {
     background-color: transparent;
     padding: 0;
 }
@@ -385,7 +385,7 @@ main .subscriber .section {
     padding: 20px 10px 10px;
 }
 
-.subscriber #blueSlider .default-content-wrapper p {
+.subscriber #blueslider .default-content-wrapper p {
     margin: 0;
     max-width: 767px;
     font-weight: 400;
@@ -394,7 +394,7 @@ main .subscriber .section {
     letter-spacing: 0;
 }
 
-.subscriber #blueSlider .carousel-item p {
+.subscriber #blueslider .carousel-item p {
     margin: 0;
     font-weight: 400;
     font-size: 15px;
@@ -402,12 +402,12 @@ main .subscriber .section {
     color: #F0F7FF;
 }
 
-.subscriber #blueSlider.animation .carousel-item {
+.subscriber #blueslider.animation .carousel-item {
     height: 552px;
     padding: 9em 2em 1em;
 }
 
-.subscriber #blueSlider.animation .carousel-item p {
+.subscriber #blueslider.animation .carousel-item p {
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
@@ -415,15 +415,15 @@ main .subscriber .section {
     letter-spacing: -0.08px;
 }
 
-.subscriber #blueSlider.animation .carousel-item table {
+.subscriber #blueslider.animation .carousel-item table {
     display: none;
 }
 
-.subscriber #blueSlider .centered .carousel-item * {
+.subscriber #blueslider .centered .carousel-item * {
     text-align: center;
 }
 
-.subscriber #blueSlider .carousel-item p u {
+.subscriber #blueslider .carousel-item p u {
     display: inline-flex;
     height: 28.102px;
     padding: 4px 8px;
@@ -443,7 +443,7 @@ main .subscriber .section {
     line-height: 12.499px;
 }
 
-.subscriber #blueSlider .carousel-item p strong {
+.subscriber #blueslider .carousel-item p strong {
     font-weight: 500;
     font-size: 22px;
     line-height: 22px;
@@ -451,7 +451,7 @@ main .subscriber .section {
     display: block;
 }
 
-.subscriber #blueSlider .carousel-item h3 {
+.subscriber #blueslider .carousel-item h3 {
     font-size: 28px;
     font-style: normal;
     font-weight: 600;
@@ -460,7 +460,7 @@ main .subscriber .section {
     margin: 16px 0 12px;
 }
 
-.subscriber #multiColumns .default-content-wrapper p, .subscriber .subscriber-content p {
+.subscriber #multicolumns .default-content-wrapper p, .subscriber .subscriber-content p {
     margin: 0;
     font-weight: 400;
     font-size: 18px;
@@ -469,11 +469,11 @@ main .subscriber .section {
     color: #525252;
 }
 
-.subscriber #multiColumns.align-left .default-content-wrapper {
+.subscriber #multicolumns.align-left .default-content-wrapper {
     text-align: left;
 }
 
-.subscriber #tabSlide .default-content-wrapper p {
+.subscriber #tabslide .default-content-wrapper p {
     width: 448px;
     margin: 0 auto;
     font-weight: 400;
@@ -483,7 +483,7 @@ main .subscriber .section {
     color: #525252;
 }
 
-.subscriber #multiColumns .columns > div > div p {
+.subscriber #multicolumns .columns > div > div p {
     margin: 0;
     font-weight: 400;
     font-size: 16px;
@@ -491,11 +491,11 @@ main .subscriber .section {
     color: #525252;
 }
 
-.subscriber #multiColumns .default-content-wrapper p strong {
+.subscriber #multicolumns .default-content-wrapper p strong {
     color: black;
 }
 
-.subscriber #tabSlide .default-content-wrapper p strong {
+.subscriber #tabslide .default-content-wrapper p strong {
     font-weight: 500;
     font-size: 18px;
     line-height: 27px;
@@ -510,13 +510,13 @@ main .subscriber .section {
     line-height: 25.6px;
 }
 
-.subscriber #tabSlide .content > div > div img {
+.subscriber #tabslide .content > div > div img {
     height: 80px;
     width: 80px;
     max-width: max-content;
 }
 
-.subscriber #tabSlide .slide > div > div strong {
+.subscriber #tabslide .slide > div > div strong {
     height: 46px;
     width: 180px;
     color: #667085;
@@ -538,64 +538,64 @@ main .subscriber .section {
     color: black;
 }
 
-.subscriber #blueSlider {
+.subscriber #blueslider {
     background-color: #003385;
     padding: 120px 0;
     margin-bottom: 4em;
 }
 
-.subscriber #blueSlider.animation {
+.subscriber #blueslider.animation {
     background: #00439C;
 }
 
 /* the slider runs full width; its first card starts on the page column */
-.subscriber #blueSlider .block .carousel-container {
+.subscriber #blueslider .block .carousel-container {
     max-width: none;
     padding: 0 var(--page-column-inset);
 }
 
-.subscriber #blueSlider.animation .block .carousel-container {
+.subscriber #blueslider.animation .block .carousel-container {
     overflow: visible;
 }
 
-.subscriber #blueSlider * {
+.subscriber #blueslider * {
     color: white;
 }
 
-.subscriber #blueSlider .carousel-arrows-container {
+.subscriber #blueslider .carousel-arrows-container {
     justify-content: right;
     margin-top: 2em;
     margin-right: 2em;
     display: none;
 }
 
-.subscriber #blueSlider .carousel-arrows-container button svg path {
+.subscriber #blueslider .carousel-arrows-container button svg path {
     stroke: white;
 }
 
-.subscriber #blueSlider .default-content-wrapper {
+.subscriber #blueslider .default-content-wrapper {
     flex-direction: column;
     align-items: self-start;
     padding-top: 0;
 }
 
-.subscriber #blueSlider .default-content-wrapper h3 {
+.subscriber #blueslider .default-content-wrapper h3 {
     font-weight: 600;
     font-size: 40px;
     line-height: 40px;
     margin: 16px 0;
 }
 
-.subscriber #blueSlider .default-content-wrapper h3 u {
+.subscriber #blueslider .default-content-wrapper h3 u {
     text-decoration: none;
     color: #6BABFF!important;
 }
 
-.subscriber #blueSlider .carousel-track {
+.subscriber #blueslider .carousel-track {
     gap: 24px;
 }
 
-.subscriber #blueSlider .carousel-item {
+.subscriber #blueslider .carousel-item {
     position: relative;
     border: 1px solid #338BFF;
     background-color: #0045AD;
@@ -605,7 +605,7 @@ main .subscriber .section {
     flex-direction: column;
 }
 
-.subscriber #blueSlider.animation .carousel-item {
+.subscriber #blueslider.animation .carousel-item {
     border-radius: 16px;
     border: 1px solid #ffffff14;
     background: #ffffff14;
@@ -613,7 +613,7 @@ main .subscriber .section {
     transition: background 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.subscriber #blueSlider.animation .carousel-item .carousel-content::before {
+.subscriber #blueslider.animation .carousel-item .carousel-content::before {
     content: '';
     width: 100%;
     height: 140%;
@@ -625,89 +625,89 @@ main .subscriber .section {
     opacity: 0.7;
 }
 
-.subscriber #blueSlider.animation .carousel-item .carousel-content > div {
+.subscriber #blueslider.animation .carousel-item .carousel-content > div {
     position: relative;
     z-index: 99;
 }
 
-.subscriber #blueSlider.animation .carousel-item:hover {
+.subscriber #blueslider.animation .carousel-item:hover {
     border-radius: 16px;
     background: #ffffff1a;
     border-color: #ffffff1a;
     transform: scale(1.02);
 }
 
-.subscriber #blueSlider .carousel-item:nth-of-type(2) {
+.subscriber #blueslider .carousel-item:nth-of-type(2) {
     padding-bottom: 0;
 }
 
-.subscriber #blueSlider .carousel-item p:last-of-type {
+.subscriber #blueslider .carousel-item p:last-of-type {
     margin-top: auto;
     margin-bottom: -7px;
 }
 
-.subscriber #multiColumns .columns > div > div img {
+.subscriber #multicolumns .columns > div > div img {
     height: 40px;
     max-width: unset;
     width: auto;
     margin: 0;
 }
 
-.subscriber #blueSlider .carousel-item p:last-of-type img {
+.subscriber #blueslider .carousel-item p:last-of-type img {
     padding-top: 4em;
 }
 
-.subscriber #multiColumns.nobackground {
+.subscriber #multicolumns.nobackground {
     padding-top: 120px;
 }
 
 /* a narrower intro: an 858px measure inside the column's gutters, centred */
-.subscriber #multiColumns .default-content-wrapper {
+.subscriber #multicolumns .default-content-wrapper {
     width: calc(858px + 2 * var(--page-column-gutter));
     text-align: center;
     margin-bottom: 64px;
 }
 
-.subscriber #multiColumns .default-content-wrapper h3, .subscriber .subscriber-content h3 {
+.subscriber #multicolumns .default-content-wrapper h3, .subscriber .subscriber-content h3 {
     font-weight: 600;
     font-size: 40px;
     line-height: 45px;
     margin: 16px 0;
 }
 
-.subscriber #multiColumns.bundle-design {
+.subscriber #multicolumns.bundle-design {
     margin-bottom: 0;
     padding-bottom: 0;
 }
 
-.subscriber #multiColumns .columns > div > div .icon {
+.subscriber #multicolumns .columns > div > div .icon {
     height: 40px;
     max-width: unset;
     width: auto;
     margin: 0;
 }
 
-.subscriber #multiColumns.intersected-cards .columns > div > div .icon {
+.subscriber #multicolumns.intersected-cards .columns > div > div .icon {
     height: 64px;
 }
 
-.subscriber #multiColumns .columns > div > div h4 {
+.subscriber #multicolumns .columns > div > div h4 {
     font-weight: 500;
     font-size: 18px;
     line-height: 30px;
     margin: 24px 0 8px;
 }
 
-.subscriber #tabSlide {
+.subscriber #tabslide {
     background-color: #F1F5F8;
     padding: 7em 0;
 }
 
-.subscriber #tabSlide .default-content-wrapper {
+.subscriber #tabslide .default-content-wrapper {
     text-align: center;
 }
 
-.subscriber #tabSlide .default-content-wrapper h3 {
+.subscriber #tabslide .default-content-wrapper h3 {
     width: 584px;
     font-weight: 500;
     font-size: 40px;
@@ -715,17 +715,17 @@ main .subscriber .section {
     margin: 16px auto;
 }
 
-.subscriber #tabSlide .slide > div > div:first-of-type strong, .subscriber #tabSlide .slide > div > div.active strong {
+.subscriber #tabslide .slide > div > div:first-of-type strong, .subscriber #tabslide .slide > div > div.active strong {
     border-radius: 8px;
     background-color: #1A7DFF;
     color: #FFF;
 }
 
-.subscriber #tabSlide .slide > div > div:last-of-type img, .subscriber #tabSlide .slide > div > div.inactive img {
+.subscriber #tabslide .slide > div > div:last-of-type img, .subscriber #tabslide .slide > div > div.inactive img {
     display: none;
 }
 
-.subscriber #tabSlide .slide > div > div.inactive strong {
+.subscriber #tabslide .slide > div > div.inactive strong {
     height: 46px;
     width: 180px;
     background-color: transparent;
@@ -739,21 +739,21 @@ main .subscriber .section {
     margin-right: 15px;
 }
 
-.subscriber #tabSlide .slide > div > div.inactive img {
+.subscriber #tabslide .slide > div > div.inactive img {
     display: none;
 }
 
-.subscriber #tabSlide .slide > div > div.active img {
+.subscriber #tabslide .slide > div > div.active img {
     display: block;
 }
 
-.subscriber #tabSlide .content > div > div picture {
+.subscriber #tabslide .content > div > div picture {
     position: relative;
     padding-top: 5px;
     display: block;
 }
 
-.subscriber #tabSlide .content > div > div picture::before {
+.subscriber #tabslide .content > div > div picture::before {
     content: '';
     background: url('../../icons/checkmark-green-circle.svg') 0 0 no-repeat transparent;
     width: 20px;
@@ -764,23 +764,23 @@ main .subscriber .section {
     top: 0;
 }
 
-.subscriber #tabSlide .content > div > div p {
+.subscriber #tabslide .content > div > div p {
     margin: 0;
 }
 
-.subscriber #tabSlide > div:nth-of-type(3), .subscriber #tabSlide .columns-wrapper.active {
+.subscriber #tabslide > div:nth-of-type(3), .subscriber #tabslide .columns-wrapper.active {
     display: block;
 }
 
-.subscriber #tabSlide > div:nth-of-type(4), .subscriber #tabSlide .columns-wrapper.inactive {
+.subscriber #tabslide > div:nth-of-type(4), .subscriber #tabslide .columns-wrapper.inactive {
     display: none;
 }
 
-.subscriber #tabSlide > div:nth-of-type(2) {
+.subscriber #tabslide > div:nth-of-type(2) {
     display: block!important;
 }
 
-.subscriber #blueBox {
+.subscriber #bluebox {
     background-color: #003385;
     padding: 5em 0;
     display: flex;
@@ -788,22 +788,22 @@ main .subscriber .section {
     gap: 10px;
 }
 
-.subscriber #blueBox * {
+.subscriber #bluebox * {
     color: white;
 }
 
-.subscriber #blueBox > div {
+.subscriber #bluebox > div {
     width: auto;
     flex: 0 1 auto;
     margin: 0 auto;
 }
 
-.subscriber #blueBox .default-content-wrapper {
+.subscriber #bluebox .default-content-wrapper {
     flex-basis: 100%;
     padding: 0;
 }
 
-.subscriber #blueBox .default-content-wrapper p {
+.subscriber #bluebox .default-content-wrapper p {
     margin: 0;
     font-weight: 400;
     font-size: 18px;
@@ -811,12 +811,12 @@ main .subscriber .section {
     letter-spacing: 0;
 }
 
-.subscriber #blueBox .default-content-wrapper p:nth-of-type(2) {
+.subscriber #bluebox .default-content-wrapper p:nth-of-type(2) {
     width: 636px;
     margin: 0 auto 64px;
 }
 
-.subscriber #blueBox .default-content-wrapper h3 {
+.subscriber #bluebox .default-content-wrapper h3 {
     width: 584px;
     font-weight: 500;
     font-size: 40px;
@@ -824,25 +824,25 @@ main .subscriber .section {
     margin: 16px auto;
 }
 
-.subscriber #blueBox .default-content-wrapper h3 u {
+.subscriber #bluebox .default-content-wrapper h3 u {
     text-decoration: none;
     color: #6BABFF !important;
 }
 
-.subscriber #blueBox .block {
+.subscriber #bluebox .block {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
     gap: 10px;
 }
 
-.subscriber #blueBox .block > div {
+.subscriber #bluebox .block > div {
     display: block;
     flex-direction: column;
     margin: 7px;
 }
 
-.subscriber #blueBox .block > div p {
+.subscriber #bluebox .block > div p {
     margin-top: 0;
     font-weight: 500;
     font-size: 14px;
@@ -851,7 +851,7 @@ main .subscriber .section {
     text-align: center;
 }
 
-.subscriber #blueBox .block > div > div {
+.subscriber #bluebox .block > div > div {
     background-color: #0045AD;
     border: 1px solid #338BFF;
     border-radius: 12px;
@@ -861,21 +861,21 @@ main .subscriber .section {
     margin-bottom: 24px;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(1), .subscriber #blueBox .block > div:nth-of-type(3) div {
+.subscriber #bluebox .block > div:nth-of-type(1), .subscriber #bluebox .block > div:nth-of-type(3) div {
     width: 192px;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(1) > div:not(:first-of-type) picture, .subscriber #blueBox .block > div:nth-of-type(3)  > div:not(:last-of-type) picture {
+.subscriber #bluebox .block > div:nth-of-type(1) > div:not(:first-of-type) picture, .subscriber #bluebox .block > div:nth-of-type(3)  > div:not(:last-of-type) picture {
     width: 64px;
     margin: 10px auto 0;
     display: block;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(3) > div:last-of-type picture {
+.subscriber #bluebox .block > div:nth-of-type(3) > div:last-of-type picture {
     width: 100%;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(1) > div:not(:first-of-type), .subscriber #blueBox .block > div:nth-of-type(3) > div:not(:last-of-type) {
+.subscriber #bluebox .block > div:nth-of-type(1) > div:not(:first-of-type), .subscriber #bluebox .block > div:nth-of-type(3) > div:not(:last-of-type) {
     display: flex;
     align-items: center;
     height: 84px!important;
@@ -883,96 +883,96 @@ main .subscriber .section {
     gap: 10px
 }
 
-.subscriber #blueBox .block > div:nth-of-type(1) > div:not(:first-of-type) picture, .subscriber #blueBox .block > div:nth-of-type(3) > div:not(:last-of-type) picture {
+.subscriber #bluebox .block > div:nth-of-type(1) > div:not(:first-of-type) picture, .subscriber #bluebox .block > div:nth-of-type(3) > div:not(:last-of-type) picture {
     margin: 0 0 0 10px;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(1) > div:not(:first-of-type) p:first-of-type, .subscriber #blueBox .block > div:nth-of-type(3) > div:not(:last-of-type) p:first-of-type {
+.subscriber #bluebox .block > div:nth-of-type(1) > div:not(:first-of-type) p:first-of-type, .subscriber #bluebox .block > div:nth-of-type(3) > div:not(:last-of-type) p:first-of-type {
     height: 64px;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(1) > div:not(:first-of-type) p, .subscriber #blueBox .block > div:nth-of-type(3) > div:not(:last-of-type) p {
+.subscriber #bluebox .block > div:nth-of-type(1) > div:not(:first-of-type) p, .subscriber #bluebox .block > div:nth-of-type(3) > div:not(:last-of-type) p {
     margin: 0;
     text-align: left;
     margin-left: 0;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(1) > div:not(:first-of-type) p:last-of-type {
+.subscriber #bluebox .block > div:nth-of-type(1) > div:not(:first-of-type) p:last-of-type {
     margin-right: 10px;
 }
 
-.subscriber #blueBox .block > div > div:first-of-type, .subscriber #blueBox .block > div:nth-of-type(3) > div:last-of-type {
+.subscriber #bluebox .block > div > div:first-of-type, .subscriber #bluebox .block > div:nth-of-type(3) > div:last-of-type {
     height: 232px;
     display: flex;
     flex-direction: column;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) > div {
+.subscriber #bluebox .block > div:nth-of-type(2) > div {
     width: 407px;
     display: block;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) > div:first-of-type picture {
+.subscriber #bluebox .block > div:nth-of-type(2) > div:first-of-type picture {
     margin-top: 3.5em;
     display: block;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) > div:not(:first-of-type) {
+.subscriber #bluebox .block > div:nth-of-type(2) > div:not(:first-of-type) {
     width: 192px;
     height: 192px;
     float: left;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) > div:nth-of-type(2) {
+.subscriber #bluebox .block > div:nth-of-type(2) > div:nth-of-type(2) {
     margin-right: 23px;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) div > div:first-of-type {
+.subscriber #bluebox .block > div:nth-of-type(2) div > div:first-of-type {
     height: 232px;
     margin-bottom: 20px;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) div > div:first-of-type p:first-of-type {
+.subscriber #bluebox .block > div:nth-of-type(2) div > div:first-of-type p:first-of-type {
     margin-top: 4em;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) div:first-of-type p:last-of-type {
+.subscriber #bluebox .block > div:nth-of-type(2) div:first-of-type p:last-of-type {
     width: 255px;
     margin: 0 auto;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) div > div:not(:first-of-type) {
+.subscriber #bluebox .block > div:nth-of-type(2) div > div:not(:first-of-type) {
     width: 192px;
     height: 192px;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) div > div:not(:first-of-type) p:last-of-type {
+.subscriber #bluebox .block > div:nth-of-type(2) div > div:not(:first-of-type) p:last-of-type {
     width: 110px;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) div > div:nth-of-type(2) {
+.subscriber #bluebox .block > div:nth-of-type(2) div > div:nth-of-type(2) {
     float: left;
 }
 
-.subscriber #blueBox .block > div:nth-of-type(2) div > div:nth-of-type(3) {
+.subscriber #bluebox .block > div:nth-of-type(2) div > div:nth-of-type(3) {
     float: right;
 }
 
-.subscriber #customQuoteCarousel {
+.subscriber #customquotecarousel {
     margin-bottom: 6em;
 }
 
-.subscriber #customQuoteCarousel .full-width {
+.subscriber #customquotecarousel .full-width {
     background-color: transparent;
     padding: 0;
     margin: 0;
 }
 
-.subscriber #customQuoteCarousel .slides-controls .slides-action {
+.subscriber #customquotecarousel .slides-controls .slides-action {
     display: none;
 }
 
-.subscriber #customQuoteCarousel .columns {
+.subscriber #customquotecarousel .columns {
     height: 656px;
     background-color: #F1F5F8;
     border-radius: 16px;
@@ -980,33 +980,33 @@ main .subscriber .section {
     overflow: hidden;
 }
 
-.subscriber #customQuoteCarousel .columns > div {
+.subscriber #customquotecarousel .columns > div {
     align-items: flex-start;
     height: 656px;
     padding-top: 0;
 }
 
-.subscriber #customQuoteCarousel .columns .block {
+.subscriber #customquotecarousel .columns .block {
     margin: 0;
 }
 
-.subscriber #customQuoteCarousel .columns .block .slides-container {
+.subscriber #customquotecarousel .columns .block .slides-container {
     box-shadow: unset;
     background-color: transparent;
     margin: 0;
     height: 100%;
 }
 
-.subscriber #customQuoteCarousel .columns .block .slide {
+.subscriber #customquotecarousel .columns .block .slide {
     padding-left: 3em;
     padding-top: 48px;
 }
 
-.subscriber #customQuoteCarousel .slides-controls {
+.subscriber #customquotecarousel .slides-controls {
     margin-left: 3em !important;
 }
 
-.subscriber #customQuoteCarousel .columns p {
+.subscriber #customquotecarousel .columns p {
     margin: 0;
     padding: 0;
     font-size: 18px;
@@ -1016,11 +1016,11 @@ main .subscriber .section {
     color: #525252;
 }
 
-.subscriber #customQuoteCarousel .columns p strong {
+.subscriber #customquotecarousel .columns p strong {
     color: black;
 }
 
-.subscriber #customQuoteCarousel .columns h4 {
+.subscriber #customquotecarousel .columns h4 {
     min-height: auto !important;
     font-weight: 600;
     font-size: 40px;
@@ -1028,11 +1028,11 @@ main .subscriber .section {
     margin: 16px 0;
 }
 
-.subscriber #customQuoteCarousel .columns p.button-container {
+.subscriber #customquotecarousel .columns p.button-container {
     margin-top: 3em;
 }
 
-.subscriber #customQuoteCarousel .columns p.button-container a {
+.subscriber #customquotecarousel .columns p.button-container a {
     background-color: transparent;
     color: #006EFF;
     font-weight: 500;
@@ -1043,24 +1043,24 @@ main .subscriber .section {
     margin: 0;
 }
 
-.subscriber #customQuoteCarousel .columns p.button-container a:hover span.button-text {
+.subscriber #customquotecarousel .columns p.button-container a:hover span.button-text {
     transform: unset;
 }
 
-.subscriber #customQuoteCarousel .columns p.button-container a::after {
+.subscriber #customquotecarousel .columns p.button-container a::after {
     background-color: #006EFF;
     margin-left: 0;
     opacity: 1;
 }
 
-.subscriber #customQuoteCarousel .slides-controls {
+.subscriber #customquotecarousel .slides-controls {
     position: absolute;
     bottom: 0;
     padding: 0;
     margin: 0 0 48px 24px;
 }
 
-.subscriber #customQuoteCarousel .slides-controls ul {
+.subscriber #customquotecarousel .slides-controls ul {
     background-color: #DEE1E4;
     display: flex;
     justify-content: center;
@@ -1070,12 +1070,12 @@ main .subscriber .section {
     border-radius: 35px;
 }
 
-.subscriber #customQuoteCarousel .slides-controls ul li {
+.subscriber #customquotecarousel .slides-controls ul li {
     line-height: normal;
     padding: 0;
 }
 
-.subscriber #customQuoteCarousel .slides-controls ul li button {
+.subscriber #customquotecarousel .slides-controls ul li button {
     height: 29px;
     width: 36px;
     padding: 6px 0;
@@ -1090,11 +1090,11 @@ main .subscriber .section {
     border-radius: 30px !important;
 }
 
-.subscriber #customQuoteCarousel .slides-controls ul li button::before {
+.subscriber #customquotecarousel .slides-controls ul li button::before {
     content: '0';
 }
 
-.subscriber #customQuoteCarousel .slides-controls ul li.active button, .subscriber #customQuoteCarousel .slides-controls ul li button:hover {
+.subscriber #customquotecarousel .slides-controls ul li.active button, .subscriber #customquotecarousel .slides-controls ul li button:hover {
     color: white;
     background: #1a7dff;
 }
@@ -1238,7 +1238,7 @@ main .subscriber .section {
     margin-bottom: 64px;
 }
 
-.subscriber #carouselLogosText .default-content-wrapper {
+.subscriber #carousellogostext .default-content-wrapper {
     margin-bottom: 32px;
 }
 
@@ -1511,16 +1511,16 @@ main .subscriber .section {
     margin-bottom: 4em;
 }
 
-.subscriber #customQuoteCarousel .block > div > div.slide {
+.subscriber #customquotecarousel .block > div > div.slide {
     height: 656px;
 }
 
-.subscriber #customQuoteCarousel .right-col {
+.subscriber #customquotecarousel .right-col {
     align-self: flex-start;
     height: 656px;
 }
 
-.subscriber #blueSlider .block .carousel-container .carousel-item {
+.subscriber #blueslider .block .carousel-container .carousel-item {
     margin-bottom: 10px;
 }
 
@@ -1537,7 +1537,7 @@ main .subscriber .section {
     padding-left: var(--page-column-inset);
 }
 
-.subscriber .multicontentslider#carouselLogosText .carousel-container {
+.subscriber .multicontentslider#carousellogostext .carousel-container {
     padding-left: 0;
     overflow: visible;
 }
@@ -1562,111 +1562,111 @@ main .subscriber .section {
     max-width: 590px;
 }
 
-.subscriber .title-aligned-left .default-content-wrapper h3, .subscriber .title-aligned-left#multiColumns .default-content-wrapper h3 {
+.subscriber .title-aligned-left .default-content-wrapper h3, .subscriber .title-aligned-left#multicolumns .default-content-wrapper h3 {
     margin-left: 0;
     font-size: 32px;
     font-style: normal;
     font-weight: 600;
 }
 
-.subscriber .bundle-design#multiColumns .columns > div > div {
+.subscriber .bundle-design#multicolumns .columns > div > div {
     padding: 32px 24px;
     display: block;
 }
 
-.subscriber .bundle-design#multiColumns .columns > div > div p {
+.subscriber .bundle-design#multicolumns .columns > div > div p {
     color: black;
 }
 
-.subscriber .bundle-design#multiColumns .columns > div > div .icon {
+.subscriber .bundle-design#multicolumns .columns > div > div .icon {
     width: 100%;
     height: auto;
     border-radius: 10px;
     margin-top: 15px;
 }
 
-.subscriber .bundle-design#multiColumns .columns > div > div table {
+.subscriber .bundle-design#multicolumns .columns > div > div table {
     height: 100%;
 }
 
-.subscriber .bundle-design#multiColumns .columns > div > div table .tbody {
+.subscriber .bundle-design#multicolumns .columns > div > div table .tbody {
     display: flex;
     flex-direction: column;
     justify-content: center;
     height: 100%;
 }
 
-.subscriber .bundle-design#multiColumns .columns > div > div table tr {
+.subscriber .bundle-design#multicolumns .columns > div > div table tr {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
 
-.subscriber .bundle-design#multiColumns .columns > div > div table tr td {
+.subscriber .bundle-design#multicolumns .columns > div > div table tr td {
     padding: 1em 10px;
 }
 
-.subscriber .bundle-design#multiColumns .columns > div > div table tr td:first-of-type {
+.subscriber .bundle-design#multicolumns .columns > div > div table tr td:first-of-type {
     border-right: 1px solid #E0E8EF;
 }
 
 
-.subscriber .bundle-design#multiColumns .columns > div > div table tr .icon {
+.subscriber .bundle-design#multicolumns .columns > div > div table tr .icon {
     width: 32px;
     height: 45px;
 }
 
-.subscriber .bundle-design#multiColumns .columns > div > div table tr h5 {
+.subscriber .bundle-design#multicolumns .columns > div > div table tr h5 {
     font-size: 32px;
     line-height: 40px;
 }
 
-.subscriber .bundle-design#multiColumns .columns > div > div table tr p {
+.subscriber .bundle-design#multicolumns .columns > div > div table tr p {
     font-size: 14px;
     line-height: 20px;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div {
+.subscriber .bundle-design2#multicolumns .columns > div > div {
     background-color: transparent;
     display: block;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(1) table tbody {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(1) table tbody {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(1) table {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(1) table {
     max-width: 365px;
     margin-top: 2em;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(1) table .icon {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(1) table .icon {
     width: auto;
     height: 36px;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(1) table h5 {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(1) table h5 {
     font-size: var(--body-font-size-l);
     list-style: var(--body-font-size-l);
     margin: 10px 0 5px;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(1) table tbody tr:first-of-type {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(1) table tbody tr:first-of-type {
     border-bottom: 1px solid #E0E8EF;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(1) table tbody tr:first-of-type td {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(1) table tbody tr:first-of-type td {
     padding-bottom: 15px;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(2) table {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(2) table {
     height: 100%;
     width: 100%;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(2) table tbody {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(2) table tbody {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1674,7 +1674,7 @@ main .subscriber .section {
     gap: 16px;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(2) table tr {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(2) table tr {
     display: flex;
     justify-content: space-between;
     background-color: #F1F5F8;
@@ -1683,13 +1683,13 @@ main .subscriber .section {
     text-align: left;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(2) table td h6 {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(2) table td h6 {
     font-size: 40px;
     line-height: 46px;
     margin-bottom: 10px;
 }
 
-.subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(2) table tr td img {
+.subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(2) table tr td img {
     max-height: 96px;
     height: auto;
 }
@@ -1873,13 +1873,13 @@ main .subscriber .section {
 }
 
 @media (width >= 1300px) {
-    .subscriber #heroColumn .image-columns-wrapper {
+    .subscriber #herocolumn .image-columns-wrapper {
         padding-block: 0;
     }
 }
 
 @media (max-width: 1299px) {
-    .subscriber main .section#heroColumn {
+    .subscriber main .section#herocolumn {
         padding: 60px 0;
     }
 
@@ -1903,12 +1903,12 @@ main .subscriber .section {
         padding: 1em 0;
     }
 
-    .subscriber #multiColumns.no-space-top {
+    .subscriber #multicolumns.no-space-top {
         margin-top: 0;
         padding-top: 3em;
     }
 
-    .subscriber #tabSlide {
+    .subscriber #tabslide {
         padding: 5em 0 3em;
     }
 
@@ -1916,7 +1916,7 @@ main .subscriber .section {
         font-size: 44px;
     }
 
-    .subscriber #tabSlide .content > div > div {
+    .subscriber #tabslide .content > div > div {
         flex: 0 0 333px;
     }
 
@@ -1932,7 +1932,7 @@ main .subscriber .section {
         margin-bottom: 4em;
     }
 
-    .subscriber .multivideosslider, .subscriber #multiColumns, .subscriber .accordion-container {
+    .subscriber .multivideosslider, .subscriber #multicolumns, .subscriber .accordion-container {
         margin-top: 4em;
         margin-bottom: 3em;
     }
@@ -1962,27 +1962,27 @@ main .subscriber .section {
         margin-right: 15px;
     }
 
-    .subscriber #blueSlider {
+    .subscriber #blueslider {
         padding: 80px 0;
     }
 
-    .subscriber #blueSlider .carousel-track {
+    .subscriber #blueslider .carousel-track {
         display: flex;
     }
 
-    .subscriber #blueSlider .carousel-arrows-container {
+    .subscriber #blueslider .carousel-arrows-container {
         display: none;
     }
 
-    .subscriber #blueSlider .block .carousel-container .carousel-item {
+    .subscriber #blueslider .block .carousel-container .carousel-item {
         flex: 0 0 318px;
     }
 
-    .subscriber #customQuoteCarousel .columns p.button-container a {
+    .subscriber #customquotecarousel .columns p.button-container a {
         font-size: 16px;
     }
 
-    .subscriber #customQuoteCarousel .columns p.button-container {
+    .subscriber #customquotecarousel .columns p.button-container {
         margin-top: 2em;
     }
 
@@ -2014,11 +2014,11 @@ main .subscriber .section {
         margin: 0 auto;
     }
 
-    .subscriber #heroColumn table {
+    .subscriber #herocolumn table {
         width: 100%;
     }
 
-    .subscriber #heroColumn table tr {
+    .subscriber #herocolumn table tr {
         display: flex;
         align-items: center;
         justify-content: left;
@@ -2032,32 +2032,32 @@ main .subscriber .section {
         padding: var(--body-padding) 0;
     }
 
-    .subscriber #customQuoteCarousel .columns, .subscriber #customQuoteCarousel .columns > div {
+    .subscriber #customquotecarousel .columns, .subscriber #customquotecarousel .columns > div {
         height: 100%;
     }
 
-    .subscriber #customQuoteCarousel .quote-carousel, .subscriber .quote-carousel-container .has-multi-imgs .left-col, main .quote-carousel-container .has-multi-imgs .right-col, .subscriber .quote-carousel-container .has-multi-imgs .right-col picture {
+    .subscriber #customquotecarousel .quote-carousel, .subscriber .quote-carousel-container .has-multi-imgs .left-col, main .quote-carousel-container .has-multi-imgs .right-col, .subscriber .quote-carousel-container .has-multi-imgs .right-col picture {
         width: 100%;
     }
 
-    .subscriber #customQuoteCarousel .columns .block .slide {
+    .subscriber #customquotecarousel .columns .block .slide {
         padding-left: 2em;
     }
 
-    .subscriber #customQuoteCarousel .slides-controls {
+    .subscriber #customquotecarousel .slides-controls {
         margin-top: 0 !important;
         margin-left: 2em !important;
     }
 
-    .subscriber #heroColumn *, .affiliate .image-columns > div > .image-columns-txt-col *{
+    .subscriber #herocolumn *, .affiliate .image-columns > div > .image-columns-txt-col *{
         text-align: left;
     }
 
-    .subscriber #heroColumn > div {
+    .subscriber #herocolumn > div {
         row-gap: 64px;
     }
 
-    .subscriber #heroColumn h2 {
+    .subscriber #herocolumn h2 {
         font-weight: 500;
         font-size: 56px;
         line-height: 56px;
@@ -2072,7 +2072,7 @@ main .subscriber .section {
         line-height: 32px;
     }
 
-    .subscriber #heroColumn .image-columns-img-col {
+    .subscriber #herocolumn .image-columns-img-col {
         order: 2;
     }
 
@@ -2095,11 +2095,11 @@ main .subscriber .section {
         row-gap: 64px;
     }
 
-    .subscriber #blueSlider * {
+    .subscriber #blueslider * {
         text-align: left;
     }
 
-    .subscriber #blueSlider .block .carousel-container .carousel-item {
+    .subscriber #blueslider .block .carousel-container .carousel-item {
         flex: 0 0 318px;
     }
 
@@ -2108,7 +2108,7 @@ main .subscriber .section {
         padding: 0 var(--page-column-gutter);
     }
 
-    .subscriber #multiColumns .default-content-wrapper p, .subscriber .subscriber-content p {
+    .subscriber #multicolumns .default-content-wrapper p, .subscriber .subscriber-content p {
         font-weight: 500;
     }
 
@@ -2137,12 +2137,12 @@ main .subscriber .section {
         line-height: 40px;
     }
 
-    .subscriber #blueSlider {
+    .subscriber #blueslider {
         padding: 5em 0;
         margin-top: 0!important;
     }
 
-    .subscriber #blueSlider .carousel-item p strong {
+    .subscriber #blueslider .carousel-item p strong {
         font-weight: 400;
         height: auto;
         margin-bottom: 1em;
@@ -2156,22 +2156,22 @@ main .subscriber .section {
         height: 365px;
     }
 
-    .subscriber #multiColumns .default-content-wrapper {
+    .subscriber #multicolumns .default-content-wrapper {
         width: 100%;
         margin-bottom: 2em;
     }
 
-    .subscriber #multiColumns .columns > div {
+    .subscriber #multicolumns .columns > div {
         display: block;
         margin-bottom: 20px;
     }
 
-    .subscriber #multiColumns .columns > div > div {
+    .subscriber #multicolumns .columns > div > div {
         width: 100%;
         margin: 10px 0;
     }
 
-    .subscriber #multiColumns.bundle-design .columns > div, .subscriber #multiColumns.bundle-design3 .columns > div {
+    .subscriber #multicolumns.bundle-design .columns > div, .subscriber #multicolumns.bundle-design3 .columns > div {
         display: flex;
         height: 100%;
         width: auto;
@@ -2181,26 +2181,26 @@ main .subscriber .section {
         margin: 0;
     }
 
-    .subscriber #multiColumns.bundle-design .columns > div {
+    .subscriber #multicolumns.bundle-design .columns > div {
         flex-direction: column;
     }
 
-    .subscriber #multiColumns.bundle-design .columns > div > div, .subscriber #multiColumns.bundle-design3 .columns > div > div {
+    .subscriber #multicolumns.bundle-design .columns > div > div, .subscriber #multicolumns.bundle-design3 .columns > div > div {
         margin: 0!important;
         height: fill-available;
         width: auto;
         flex: 1;
     }
 
-    .subscriber #multiColumns.bundle-design .columns > div > div, .subscriber #multiColumns.bundle-design .columns > div > div p {
+    .subscriber #multicolumns.bundle-design .columns > div > div, .subscriber #multicolumns.bundle-design .columns > div > div p {
         width: 100%!important;
     }
 
-    .subscriber #multiColumns .columns > div > div h4 {
+    .subscriber #multicolumns .columns > div > div h4 {
         margin: 8px 0;
     }
 
-    .subscriber #multiColumns .columns > div:nth-of-type(1) > div:nth-of-type(2n), .subscriber #multiColumns .columns > div:nth-of-type(2) > div:nth-of-type(1), .subscriber #multiColumns .columns > div:nth-of-type(2) > div:nth-of-type(3) {
+    .subscriber #multicolumns .columns > div:nth-of-type(1) > div:nth-of-type(2n), .subscriber #multicolumns .columns > div:nth-of-type(2) > div:nth-of-type(1), .subscriber #multicolumns .columns > div:nth-of-type(2) > div:nth-of-type(3) {
         margin-left: 0;
         margin-right: 0;
     }
@@ -2233,19 +2233,19 @@ main .subscriber .section {
         margin-right: 7%;
     }
 
-    .subscriber #tabSlide {
+    .subscriber #tabslide {
         padding: 3em 0;
     }
 
-    .subscriber #tabSlide .slide > div {
+    .subscriber #tabslide .slide > div {
         flex-direction: row;
     }
 
-    .subscriber #tabSlide .content > div {
+    .subscriber #tabslide .content > div {
         display: block;
     }
 
-    .subscriber #tabSlide .content > div > div {
+    .subscriber #tabslide .content > div > div {
         width: 46%;
         float: left;
         margin: 2%;
@@ -2259,25 +2259,25 @@ main .subscriber .section {
         padding: 0;
     }
 
-    .subscriber #customQuoteCarousel .columns > div {
+    .subscriber #customquotecarousel .columns > div {
         display: block;
     }
 
-    .subscriber #customQuoteCarousel .columns p.button-container {
+    .subscriber #customquotecarousel .columns p.button-container {
         margin-top: 3em;
     }
 
-    .subscriber #customQuoteCarousel .slides-controls {
+    .subscriber #customquotecarousel .slides-controls {
         position: relative;
         width: fit-content;
         margin-top: 1em;
     }
 
-    .subscriber #customQuoteCarousel .columns-img-col picture {
+    .subscriber #customquotecarousel .columns-img-col picture {
         width: 100%;
     }
 
-    .subscriber #carouselLogosText .carousel-item {
+    .subscriber #carousellogostext .carousel-item {
         margin-right: 1em;
     }
 
@@ -2346,16 +2346,16 @@ main .subscriber .section {
         width: 90%;
     }
 
-    .subscriber #multiColumns.nobackground {
+    .subscriber #multicolumns.nobackground {
         padding: 96px 0;
     }
 
-    .subscriber #customQuoteCarousel {
+    .subscriber #customquotecarousel {
         margin-bottom: 96px;
         padding: 0;
     }
 
-    .subscriber #customQuoteCarousel .columns-wrapper {
+    .subscriber #customquotecarousel .columns-wrapper {
         padding-top: 0!important;
         padding-bottom: 0!important;
     }
@@ -2372,7 +2372,7 @@ main .subscriber .section {
         padding-left: 0;
     }
 
-    .subscriber .title-aligned-left .default-content-wrapper h3, .subscriber #multiColumns.title-aligned-left .default-content-wrapper h3, .subscriber .title-aligned-left#multiColumns .default-content-wrapper h3, .bundle-design2 .columns.benefits h3 {
+    .subscriber .title-aligned-left .default-content-wrapper h3, .subscriber #multicolumns.title-aligned-left .default-content-wrapper h3, .subscriber .title-aligned-left#multicolumns .default-content-wrapper h3, .bundle-design2 .columns.benefits h3 {
         font-size: 28px!important;
         line-height: 33px!important;
         font-weight: 600;
@@ -2384,12 +2384,12 @@ main .subscriber .section {
         margin-top: 0;
     }
 
-    .subscriber #multiColumns.bundle-design .columns-wrapper {
+    .subscriber #multicolumns.bundle-design .columns-wrapper {
         padding-top: 0 !important;
         padding-bottom: 0 !important;
     }
 
-    .subscriber #multiColumns.bundle-design .columns > div > div, .subscriber #multiColumns.bundle-design2 .columns > div > div {
+    .subscriber #multicolumns.bundle-design .columns > div > div, .subscriber #multicolumns.bundle-design2 .columns > div > div {
         width: auto;
         height: fill-available;
         display: flex;
@@ -2401,7 +2401,7 @@ main .subscriber .section {
         order: unset;
     }
 
-    .subscriber #multiColumns.bundle-design2 .columns > div {
+    .subscriber #multicolumns.bundle-design2 .columns > div {
         display: flex;
         flex-direction: row;  
     }
@@ -2415,7 +2415,7 @@ main .subscriber .section {
 }
 
 @media (max-width: 767px) {
-    .subscriber #heroColumn h1, .subscriber .columnvideo > div.image-columns-wrapper strong, .subscriber #has4columns .default-content-wrapper p strong, .subscriber #blueSlider .default-content-wrapper p strong, .subscriber #multiColumns .default-content-wrapper p strong, .subscriber #blueBox .default-content-wrapper strong, .subscriber #multiColumns .default-content-wrapper p strong, .subscriber .subscriber-content p strong, .subscriber #customQuoteCarousel .columns p strong, .subscriber .multicontentslider .default-content-wrapper h4 {
+    .subscriber #herocolumn h1, .subscriber .columnvideo > div.image-columns-wrapper strong, .subscriber #has4columns .default-content-wrapper p strong, .subscriber #blueslider .default-content-wrapper p strong, .subscriber #multicolumns .default-content-wrapper p strong, .subscriber #bluebox .default-content-wrapper strong, .subscriber #multicolumns .default-content-wrapper p strong, .subscriber .subscriber-content p strong, .subscriber #customquotecarousel .columns p strong, .subscriber .multicontentslider .default-content-wrapper h4 {
         display: block;
         margin-bottom: 0;
     }
@@ -2451,30 +2451,30 @@ main .subscriber .section {
         margin-bottom: 1em;
     }
 
-    .subscriber #multiColumns.nobackground {
+    .subscriber #multicolumns.nobackground {
         padding: 80px 0;
         margin-top: 0;
     }
 
-    .subscriber #multiColumns .columns > div > div h4 {
+    .subscriber #multicolumns .columns > div > div h4 {
         line-height: 23px;
     }
 
-    .subscriber #heroColumn table tr td:nth-of-type(1) {
+    .subscriber #herocolumn table tr td:nth-of-type(1) {
         margin-right: 0;
     }
 
-    .subscriber #blueBox .default-content-wrapper h3 {
+    .subscriber #bluebox .default-content-wrapper h3 {
         width: 100%;
     }
 
-    .subscriber #carouselLogosText {
+    .subscriber #carousellogostext {
         position: relative;
         padding-top: 80px;
         padding-bottom: 0;
     }
 
-    .subscriber #carouselLogosText .default-content-wrapper {
+    .subscriber #carousellogostext .default-content-wrapper {
         position: static;
         margin-bottom: 0;
         margin-top: 0;
@@ -2482,7 +2482,7 @@ main .subscriber .section {
         padding-top: 0 !important;
     }
 
-    .subscriber #carouselLogosText .carousel-arrows-container {
+    .subscriber #carousellogostext .carousel-arrows-container {
         position: absolute;
         bottom: 2em;
         left: 50%;
@@ -2503,57 +2503,57 @@ main .subscriber .section {
         padding-bottom: 80px;
     }
 
-    .subscriber #heroColumn h2, .subscriber .columnvideo > div.image-columns-wrapper h3, .subscriber #blueSlider .default-content-wrapper h3, .subscriber #multiColumns .default-content-wrapper h3, .subscriber #tabSlide .default-content-wrapper h3, .subscriber #blueBox .default-content-wrapper h3, .subscriber #customQuoteCarousel .columns h4, .subscriber .accordion-container .default-content-wrapper h3, .subscriber-custom-content-container .default-content-wrapper h3 {
+    .subscriber #herocolumn h2, .subscriber .columnvideo > div.image-columns-wrapper h3, .subscriber #blueslider .default-content-wrapper h3, .subscriber #multicolumns .default-content-wrapper h3, .subscriber #tabslide .default-content-wrapper h3, .subscriber #bluebox .default-content-wrapper h3, .subscriber #customquotecarousel .columns h4, .subscriber .accordion-container .default-content-wrapper h3, .subscriber-custom-content-container .default-content-wrapper h3 {
         font-weight: 600 !important;
         font-size: 32px !important;
         line-height: 38.4px !important;
     }
 
-    .subscriber #blueSlider .default-content-wrapper h3 {
+    .subscriber #blueslider .default-content-wrapper h3 {
         font-size: 40px !important;
         line-height: 42px !important;
     }
 
-    .subscriber #blueBox .block {
+    .subscriber #bluebox .block {
         display: block;
     }
 
-    .subscriber #blueBox > div {
+    .subscriber #bluebox > div {
         width: 100%;
         max-width: var(--section-desktop-max-width) !important;
         padding: 0 var(--section-desktop-padding) !important;
     }
 
-    .subscriber #blueBox .block > div {
+    .subscriber #bluebox .block > div {
         margin: 0;
     }
 
-    .subscriber #blueBox .block > div:nth-of-type(1), .subscriber #blueBox .block > div:nth-of-type(3) div {
+    .subscriber #bluebox .block > div:nth-of-type(1), .subscriber #bluebox .block > div:nth-of-type(3) div {
         width: 100%;
     }
 
-    .subscriber #blueBox .block > div:nth-of-type(1) > div:not(:first-of-type), .subscriber #blueBox .block > div:nth-of-type(3) > div:not(:last-of-type), .subscriber #blueBox .block > div:nth-of-type(2) > div:not(:first-of-type), .subscriber #blueBox .block > div:nth-of-type(3) > div:not(:last-of-type) {
+    .subscriber #bluebox .block > div:nth-of-type(1) > div:not(:first-of-type), .subscriber #bluebox .block > div:nth-of-type(3) > div:not(:last-of-type), .subscriber #bluebox .block > div:nth-of-type(2) > div:not(:first-of-type), .subscriber #bluebox .block > div:nth-of-type(3) > div:not(:last-of-type) {
         width: 47%;
         float: left;
     }
 
-    .subscriber #blueBox .block > div:nth-of-type(2) > div:not(:first-of-type) {
+    .subscriber #bluebox .block > div:nth-of-type(2) > div:not(:first-of-type) {
         height: 245px;
     }
 
-    .subscriber #blueBox .block > div:nth-of-type(1) > div:nth-of-type(1) img {
+    .subscriber #bluebox .block > div:nth-of-type(1) > div:nth-of-type(1) img {
         width: 198px;
     }
 
-    .subscriber #blueBox .block > div:nth-of-type(1) > div:nth-of-type(2), .subscriber #blueBox .block > div:nth-of-type(3) > div:nth-of-type(1) {
+    .subscriber #bluebox .block > div:nth-of-type(1) > div:nth-of-type(2), .subscriber #bluebox .block > div:nth-of-type(3) > div:nth-of-type(1) {
         margin-right: 6%;
     }
 
-    .subscriber #blueBox .block > div:nth-of-type(2) > div {
+    .subscriber #bluebox .block > div:nth-of-type(2) > div {
         width: 100%;
     }
 
-    .subscriber #blueBox .block > div:nth-of-type(3) > div:last-of-type img {
+    .subscriber #bluebox .block > div:nth-of-type(3) > div:last-of-type img {
         width: 200px;
     }
 
@@ -2561,7 +2561,7 @@ main .subscriber .section {
         padding: 45px 30px;
     }
 
-    .subscriber #customQuoteCarousel .right-col {
+    .subscriber #customquotecarousel .right-col {
         height: auto;
         width: 100%;
     }
@@ -2579,35 +2579,35 @@ main .subscriber .section {
         margin-right: 0;
     }
 
-    .subscriber main .section#heroColumn.bundle-design {
+    .subscriber main .section#herocolumn.bundle-design {
         padding: 40px 0;
     }
 
-    .subscriber #heroColumn.bundle-design h1 {
+    .subscriber #herocolumn.bundle-design h1 {
         font-size: 14px;
         line-height: 18px;
         margin-bottom: 16px;
     }
 
-    .subscriber #heroColumn.bundle-design h2 {
+    .subscriber #herocolumn.bundle-design h2 {
         font-size: 40px !important;
         line-height: 45px !important;
         margin-bottom: 16px;
     }
 
-    .subscriber #heroColumn.bundle-design p {
+    .subscriber #herocolumn.bundle-design p {
         font-size: 18px;
         line-height: 25px;
         margin: 0;
     }
 
-    .subscriber #heroColumn.bundle-design p {
+    .subscriber #herocolumn.bundle-design p {
         font-size: 18px;
         line-height: 25px;
         margin: 0 !important;
     }
 
-    .subscriber #heroColumn.bundle-design table {
+    .subscriber #herocolumn.bundle-design table {
         margin-top: 48px;
     }
 
@@ -2623,37 +2623,37 @@ main .subscriber .section {
         margin-top: 64px !important;
     }
 
-    .subscriber #multiColumn.bundle-design2s .columns .columns-left-col table {
+    .subscriber #multicolumn.bundle-design2s .columns .columns-left-col table {
         width: 100%;
         max-width: unset;
     }
 
-    .subscriber #multiColumns.bundle-design .columns > div > div, .subscriber #multiColumns.bundle-design2 .columns > div > div {
+    .subscriber #multicolumns.bundle-design .columns > div > div, .subscriber #multicolumns.bundle-design2 .columns > div > div {
         width: 100%;
         height: auto;
         float: none;
         padding: 0;
     }
 
-    .subscriber #multiColumns.bundle-design .columns > div:nth-of-type(1) > div:nth-of-type(2n), .subscriber #multiColumns.bundle-design2 .columns > div:nth-of-type(1) > div:nth-of-type(2n) {
+    .subscriber #multicolumns.bundle-design .columns > div:nth-of-type(1) > div:nth-of-type(2n), .subscriber #multicolumns.bundle-design2 .columns > div:nth-of-type(1) > div:nth-of-type(2n) {
         margin-left: 0;
     }
 
-    .subscriber #multiColumns.bundle-design .columns > div, .subscriber #multiColumns.bundle-design2 .columns > div, .subscriber #multiColumns.bundle-design3 .columns > div {
+    .subscriber #multicolumns.bundle-design .columns > div, .subscriber #multicolumns.bundle-design2 .columns > div, .subscriber #multicolumns.bundle-design3 .columns > div {
         flex-direction: column;
     }
 
-    .subscriber .bundle-design#multiColumns .columns > div > div {
+    .subscriber .bundle-design#multicolumns .columns > div > div {
         padding: 23px 20px;
         display: block;
     }
 
-    .subscriber .bundle-design#multiColumns .columns > div > div table tr {
+    .subscriber .bundle-design#multicolumns .columns > div > div table tr {
         grid-template-columns: repeat(1, 1fr);
         gap: 24px;
     }
 
-    .subscriber .bundle-design2#multiColumns .columns > div > div:nth-of-type(2) table tr {
+    .subscriber .bundle-design2#multicolumns .columns > div > div:nth-of-type(2) table tr {
         flex-direction: column;
         gap: 16px;
     }
@@ -2662,26 +2662,26 @@ main .subscriber .section {
 }
 
 @media (max-width: 636px) {
-    .subscriber #heroColumn h1 {
+    .subscriber #herocolumn h1 {
         margin: 0;
     }
 
-    .subscriber #heroColumn h2 {
+    .subscriber #herocolumn h2 {
         margin: 16px 0;
     }
 
-    .subscriber #heroColumn table {
+    .subscriber #herocolumn table {
         width: 100%;
     }
 
-    .subscriber #heroColumn table tr {
+    .subscriber #herocolumn table tr {
         display: flex;
         flex-direction: column;
         gap: 16px;
         width: 100%;
     }
 
-    .subscriber #heroColumn table tr td, .subscriber #heroColumn table tr td a, .subscriber .columnvideo2 > div.image-columns-wrapper table tr td, .subscriber .columnvideo2 > div.image-columns-wrapper table tr td a {
+    .subscriber #herocolumn table tr td, .subscriber #herocolumn table tr td a, .subscriber .columnvideo2 > div.image-columns-wrapper table tr td, .subscriber .columnvideo2 > div.image-columns-wrapper table tr td a {
         margin-right: 0;
         height: 49px;
         width: 100%!important;
@@ -2752,39 +2752,39 @@ main .subscriber .section {
         margin-bottom: 0;
     }
 
-    .subscriber #blueSlider {
+    .subscriber #blueslider {
         margin: 2em 0;
     }
 
-    .subscriber #blueSlider .block .carousel-container .carousel-item {
+    .subscriber #blueslider .block .carousel-container .carousel-item {
         flex: 0 0 295px;
     }
 
-    .subscriber .multivideosslider, .subscriber #multiColumns, .subscriber .accordion-container {
+    .subscriber .multivideosslider, .subscriber #multicolumns, .subscriber .accordion-container {
         margin-top: 1em;
         margin-bottom: 3em;
     }
 
-    .subscriber #multiColumns {
+    .subscriber #multicolumns {
         margin-bottom: 0;
     }
 
-    .subscriber #multiColumns .default-content-wrapper {
+    .subscriber #multicolumns .default-content-wrapper {
         margin-bottom: 0;
     }
 
-    .subscriber #multiColumns .columns > div {
+    .subscriber #multicolumns .columns > div {
         margin-bottom: 0;
     }
 
-    .subscriber #multiColumns .columns > div > div {
+    .subscriber #multicolumns .columns > div > div {
         width: 100%;
         height: auto;
         float: unset;
         margin: 2em 0!important;
     }
 
-    .subscriber #multiColumns .columns > div > div:last-of-type {
+    .subscriber #multicolumns .columns > div > div:last-of-type {
         margin-bottom: 0!important;
     }
 
@@ -2798,19 +2798,19 @@ main .subscriber .section {
         padding-left: 0;
     }
 
-    .subscriber #tabSlide .slide > div {
+    .subscriber #tabslide .slide > div {
         width: 100%;
         margin: 0;
     }
 
-    .subscriber #tabSlide .content > div > div {
+    .subscriber #tabslide .content > div > div {
         width: 100%;
         float: unset;
         margin: 1em 0;
         justify-content: flex-start;
     }
 
-    .subscriber #blueBox {
+    .subscriber #bluebox {
         padding: 3em 0;
     }
 
@@ -2819,24 +2819,24 @@ main .subscriber .section {
         transition: transform 0.5s ease !important;
     }
 
-    .subscriber #blueBox .default-content-wrapper p {
+    .subscriber #bluebox .default-content-wrapper p {
         margin: 0!important;
     }
 
-    .subscriber #blueBox .default-content-wrapper p:nth-of-type(2) {
+    .subscriber #bluebox .default-content-wrapper p:nth-of-type(2) {
         width: 100%;
         margin-bottom: 2em!important;
     }
 
-    .subscriber #blueBox .default-content-wrapper p:nth-of-type(3) {
+    .subscriber #bluebox .default-content-wrapper p:nth-of-type(3) {
         display: none;
     }
 
-    .subscriber #blueBox .default-content-wrapper p:last-of-type {
+    .subscriber #bluebox .default-content-wrapper p:last-of-type {
         display: block;
     }
 
-    .subscriber #customQuoteCarousel {
+    .subscriber #customquotecarousel {
         margin-bottom: 0;
     }
 
@@ -2869,11 +2869,11 @@ main .subscriber .section {
         min-width: unset;
     }
 
-    .subscriber #carouselLogosText .carousel-item {
+    .subscriber #carousellogostext .carousel-item {
         width: 636px;
     }
 
-    .subscriber #carouselLogosText .carousel-item:last-of-type {
+    .subscriber #carousellogostext .carousel-item:last-of-type {
         margin-right: 0;
     }
 
@@ -2891,11 +2891,11 @@ main .subscriber .section {
         margin-bottom: 0;
     }
 
-    .subscriber #carouselLogosText .carousel-item .carousel-content > div p:first-of-type {
+    .subscriber #carousellogostext .carousel-item .carousel-content > div p:first-of-type {
         flex: 0 0 115px;
     }
 
-    .subscriber #tabSlide .slide > div > div strong {
+    .subscriber #tabslide .slide > div > div strong {
         height: 46px;
         width: auto!important;
         padding: 0 18px;

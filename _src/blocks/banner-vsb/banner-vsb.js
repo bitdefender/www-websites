@@ -23,7 +23,7 @@ async function decorate(block, options) {
 		document.head.prepend(linkVideoEl);
 	}
 	appendPreloadedVideo();
-	const formattedVideoSettings = videoPlayerSettings.split(",").map((item) => {
+	const formattedVideoSettings = videoPlayerSettings.split(",").map((item) => item.trim()).filter(Boolean).map((item) => {
 		let newStr = item;
 		if (newStr.includes("=")) {
 			newStr = item.replace("=", "=\"");

@@ -6,7 +6,7 @@ export default async function decorate(block) {
   const { product, custompid } = parentSelector.dataset;
 
   if (product) {
-    const [alias, devices, years] = product.split(',');
+    const [alias, devices, years] = product.split(',').map((part) => part.trim());
     // eslint-disable-next-line no-undef
     const exitPopupPromotion = (await target.getOffers({ mboxNames: 'exitPopupPid-mbox' }))?.promotion;
     const products = await Store.getProducts([new ProductInfo(alias, 'consumer', exitPopupPromotion || custompid, true)]);

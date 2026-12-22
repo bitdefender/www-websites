@@ -343,7 +343,7 @@ function decorateOsAvailability(block) {
 function setupDynamicPriceTexts(card, dynamicPriceTexts) {
 	const priceConditionEl = card.querySelector(".price.condition em");
 	if (!priceConditionEl) return;
-	const texts = dynamicPriceTexts.split(",");
+	const texts = dynamicPriceTexts.split(",").map((text) => text.trim());
 	card.querySelectorAll(".variant-selector li").forEach((option, idx) => {
 		option.addEventListener("click", () => {
 			if (option.classList.contains("active")) updatePriceConditionText(priceConditionEl, texts[idx] || "");

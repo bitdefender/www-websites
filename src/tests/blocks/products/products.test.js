@@ -389,7 +389,8 @@ describe('products block - product switching (synthetic)', () => {
     const [individual, family] = card.querySelectorAll('.variant-selector li');
 
     family.click();
-    expect(condition.textContent).toBe(' Family plan billed  yearly');
+    // the space after the comma is not part of the text (it never showed: it began the line)
+    expect(condition.textContent).toBe('Family plan billed  yearly');
     expect(condition.querySelector('em[data-store-price]')).toBe(billed);
 
     individual.click();
@@ -500,6 +501,16 @@ describe('parsePlans', () => {
       plans1: '',
       plans3: '{[10, vpn, unlimited], 10}',
     })).toEqual([]);
+  });
+
+  // en-us identity-theft-protection: SharePoint reads the paragraphs as ",,"-separated, rendering
+  // v2 keeps no empty parts and normalizeServerSectionMetadata adds a space after each comma
+  it('reads plans the same on both rendering versions', () => {
+    const v1 = parsePlans({ plans1: '{[ Yearly,,idthefts, 1u-1y,,Monthly,,idtheftsm, 1u-1y],,Yearly}' });
+    const v2 = parsePlans({ plans1: '{[ Yearly, idthefts, 1u-1y, Monthly, idtheftsm, 1u-1y], Yearly}' });
+
+    expect(v2).toEqual(v1);
+    expect(v2).toEqual([{ productCode: 'idthefts', devices: '1', subscription: '1' }]);
   });
 
   it('leaves the subscription empty when the variant has none', () => {

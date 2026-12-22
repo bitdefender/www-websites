@@ -1,4 +1,4 @@
-import { createBdContext, createBdOption, createBdProduct, createNanoBlock, getDatasetFromSection, renderNanoBlocks } from "../../scripts/utils/utils.js";
+import { createBdContext, createBdOption, createBdProduct, createNanoBlock, getDatasetFromSection, renderNanoBlocks, splitMetadataList } from "../../scripts/utils/utils.js";
 // src/blocks/products-sideview/products-sideview.js
 var state = {
 	firstProduct: null,
@@ -140,7 +140,7 @@ function renderPrice(block) {
 }
 function renderRadioGroup(block, monthlyLabel, yearlyLabel) {
 	const { defaultSelection } = state.blockDataset;
-	const [firstProduct, secondProduct] = state.blockDataset.price.split(",");
+	const [firstProduct, secondProduct] = splitMetadataList(state.blockDataset.price);
 	const el = document.createElement("DIV");
 	el.classList.add("products-sideview-radio");
 	el.innerHTML = `
@@ -180,12 +180,24 @@ function getBlueTagsAndListItems(block) {
 		listItems
 	};
 }
+/**
+* Reads the `Benefits` section metadata: one bracketed list per option of the members selector,
+* `[6,1,6],,[10,2,10]` on SharePoint, `[6,1,6], [10,2,10]` with rendering v2, which keeps
+* no empty parts, so a `,,` separator never reaches the page.
+* @param {string} [value]
+* @returns {string[]|undefined} the lists, brackets included
+*/
+function parseBenefits(value) {
+	return value?.match(/\[[^\]]*]/g) ?? void 0;
+}
 function updateBenefits(block, selectEl, metadata) {
 	if (!metadata) return;
 	const { firstBenefitLabel, secondBenefitLabel, thirdBenefitLabel } = block.closest(".section").dataset;
 	const { blueTags, listItems } = getBlueTagsAndListItems(block);
 	const selectedOption = [...selectEl.options].find((option) => option.hasAttribute("selected"));
-	const cleanedArray = metadata[[...selectEl.options].indexOf(selectedOption)].slice(1, -1).split(",").map((item) => {
+	const rawMetadata = metadata[[...selectEl.options].indexOf(selectedOption)];
+	if (!rawMetadata) return;
+	const cleanedArray = rawMetadata.slice(1, -1).split(",").map((item) => {
 		const cleanedItem = item.trim().replace(/['"]+/g, "");
 		return cleanedItem.includes("-icon") ? `${Number(cleanedItem.split("-icon")[0])}-icon` : Number(cleanedItem);
 	});
@@ -207,7 +219,7 @@ function updateBenefits(block, selectEl, metadata) {
 			const tag = li.querySelector(".tag-blue");
 			if (tag) tag.innerHTML = `${displayValue}x ${iconSVG}`;
 			const placeholder = li.querySelector(".benefits-placeholder");
-			const [benefitsSingular, benefitsPlural] = benefits?.split(",") ?? [];
+			const [benefitsSingular, benefitsPlural] = splitMetadataList(benefits);
 			const textNode = [...li.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
 			if (textNode && benefits) textNode.textContent = Number(displayValue) === 1 ? ` ${benefitsSingular}` : ` ${benefitsPlural}`;
 			if (placeholder) placeholder.textContent = `${displayValue}`;
@@ -216,7 +228,7 @@ function updateBenefits(block, selectEl, metadata) {
 }
 function renderSelector(block, ...options) {
 	const { labelText, membersText } = block.closest(".section").dataset;
-	const [singleMember, multipleMembers] = [...membersText.split(",")];
+	const [singleMember, multipleMembers] = splitMetadataList(membersText);
 	const selectorOptions = options.filter((option) => option && !Number.isNaN(Number(option))).map((opt) => Number(opt));
 	const defaultSelection = Number(state.blockDataset.defaultSelection?.split("-")[1]) || selectorOptions[1];
 	const el = document.createElement("div");
@@ -240,16 +252,16 @@ function renderSelector(block, ...options) {
 	selectEl.addEventListener("change", (e) => {
 		[...selectEl.options].forEach((option) => option.removeAttribute("selected"));
 		[...selectEl.options].find((option) => option.value === e.target.value)?.setAttribute("selected", "");
-		updateBenefits(block, selectEl, metadata.benefits.split(",,"));
+		updateBenefits(block, selectEl, parseBenefits(metadata.benefits));
 	});
-	updateBenefits(block, selectEl, metadata.benefits?.split(",,"));
+	updateBenefits(block, selectEl, parseBenefits(metadata.benefits));
 	return el;
 }
 createNanoBlock("price", renderPrice);
 createNanoBlock("monthlyYearly", renderRadioGroup);
 createNanoBlock("selectMembers", renderSelector);
 function initMembersMap() {
-	state.blockDataset.selectmembers.trim().split(",").forEach((member, index) => MEMBERS_MAP.set(index, Number(member)));
+	splitMetadataList(state.blockDataset.selectmembers).forEach((member, index) => MEMBERS_MAP.set(index, Number(member)));
 }
 function decorate(block) {
 	state.blockDataset = getDatasetFromSection(block);
@@ -264,4 +276,4 @@ function decorate(block) {
 	const col = productsViewWrapper.children[1];
 	col.appendChild(extractFeatures(col));
 }
-export { decorate as default };
+export { decorate as default, parseBenefits };

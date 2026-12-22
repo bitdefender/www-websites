@@ -254,7 +254,7 @@ main .quote-carousel-container .has-multi-imgs .right-col picture:first-of-type 
   }
 
   /* stylelint-disable-next-line selector-id-pattern */
-  #customQuoteCarousel .slides-container .slides-dots li {
+  #customquotecarousel .slides-container .slides-dots li {
     border-radius: 8px;
   }
 }
