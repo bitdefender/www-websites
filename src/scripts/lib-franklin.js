@@ -442,6 +442,53 @@ function restoreCommaSpaces(value) {
 }
 
 /**
+ * The section id as rendering v2 writes it (helix-html-pipeline toSectionId): lowercased, other
+ * characters dashed. The SharePoint path uses it too, so CSS and JS see one id on both sites.
+ * @param {string} text
+ * @returns {string}
+ */
+export function toSectionId(text) {
+  return (text || '')
+    .toLowerCase()
+    .replace(/[^0-9a-z._:-]+/g, '-')
+    .replace(/^[^a-z]+/, '')
+    .replace(/-+$/, '');
+}
+
+// hosts that serve this site's content: {ref}--www-websites--, {ref}--da-www-websites--, and
+// www.bitdefender.com once it is the production host of the pipeline
+const OWN_CONTENT_HOST = /^(?:[a-z0-9-]+--(?:da-)?www-websites--bitdefender\.aem\.(?:page|live)|www\.bitdefender\.com)$/;
+// an image the author put in the document, stored next to it on the content bus
+const MEDIA_FILE = /^media_[0-9a-f]+\.[a-z0-9]+$/;
+
+/**
+ * Rendering v2 resolves an image in Section Metadata against the document's content path, so
+ * on /en-bg/consumer/x, which locale-router serves from the shared /en-global/ folder,
+ * ./media_1.jpg becomes https://{host}/en-global/consumer/media_1.jpg: a folder only the origin
+ * knows, which 404s on the site. On SharePoint it resolves against the page URL. This moves
+ * such an image back into the page's own folder and origin; any other URL is left alone.
+ * @param {string} value
+ * @param {Location|URL} [location] the page
+ * @returns {string}
+ */
+export function toPageRelativeUrl(value, location = window.location) {
+  let url;
+  try {
+    url = new URL(value);
+  } catch (e) {
+    return value;
+  }
+  if (url.origin !== location.origin && !OWN_CONTENT_HOST.test(url.hostname)) return value;
+
+  const [, , ...rest] = url.pathname.split('/');
+  const [, pageFolder, ...pageRest] = location.pathname.split('/');
+  // only an image next to the document, as `./media_1.jpg` is
+  if (!MEDIA_FILE.test(rest.at(-1) ?? '')) return value;
+  if (rest.slice(0, -1).join('/') !== pageRest.slice(0, -1).join('/')) return value;
+  return `${location.origin}/${pageFolder}/${rest.join('/')}${url.search}${url.hash}`;
+}
+
+/**
  * Sites created on or after 2026-05-01 render with aem's rendering version 2, which applies
  * Section Metadata on the server (helix-html-pipeline extract-section-metadata.js): there is no
  * .section-metadata block; style becomes classes, id the section id, and every other row a
@@ -457,7 +504,9 @@ export function normalizeServerSectionMetadata(section) {
     .forEach(({ name, value }) => {
       section.removeAttribute(name);
       const key = toClassName(name.substring('data-'.length));
-      const text = restoreCommaSpaces(value);
+      const text = /^https?:\/\//.test(value)
+        ? value.split(',').map((url) => toPageRelativeUrl(url)).join(',')
+        : restoreCommaSpaces(value);
       if (key === STICKY_NAVIGATION_SECTION_METADATA_KEY) {
         // an Id row wins: links point at it (#products)
         if (!section.id) section.id = `section-${toClassName(text)}`;
@@ -504,7 +553,7 @@ export function decorateSections(main) {
           section.id = `section-${toClassName(meta[key])}`;
           section.dataset[STICKY_NAVIGATION_DATASET_KEY] = meta[key];
         } else if (key === 'id') {
-          section.id = meta[key];
+          section.id = toSectionId(meta[key]);
         } else {
           section.dataset[toCamelCase(key)] = meta[key];
         }

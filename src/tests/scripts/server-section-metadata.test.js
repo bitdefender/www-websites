@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import {
+  afterEach, describe, expect, it,
+} from 'vitest';
 
-import { decorateSections } from '../../scripts/lib-franklin.js';
+import { decorateSections, toPageRelativeUrl, toSectionId } from '../../scripts/lib-franklin.js';
 import { decorateSections as decorateSectionsApi } from '../../scripts/lib-franklin-api.js';
 
 // One section's Section Metadata, as the two aem rendering versions deliver it.
@@ -99,5 +101,82 @@ describe('decorateSections on server-side Section Metadata (rendering version 2)
 
     // that copy has no sticky navigation handling: the item stays a data attribute
     expect({ ...v2.dataset }).toEqual({ ...v1.dataset });
+  });
+});
+
+describe('section ids on both rendering versions', () => {
+  it('writes the id as rendering v2 does (helix-html-pipeline toSectionId)', () => {
+    expect(toSectionId('heroColumn')).toBe('herocolumn');
+    expect(toSectionId('customQuoteCarousel')).toBe('customquotecarousel');
+    expect(toSectionId('products')).toBe('products');
+    expect(toSectionId('Plans & Pricing ')).toBe('plans-pricing');
+    expect(toSectionId('2nd-row')).toBe('nd-row');
+  });
+
+  it('gives a SharePoint Id row the id rendering v2 gives it', () => {
+    const v1 = decorate(`
+      <div>
+        <p>Hero</p>
+        <div class="section-metadata"><div><div>Id</div><div>heroColumn</div></div></div>
+      </div>`);
+    const v2 = decorate('<div id="herocolumn"><p>Hero</p></div>');
+
+    expect(v1.id).toBe('herocolumn');
+    expect(v2.id).toBe(v1.id);
+  });
+});
+
+describe('images in Section Metadata on a page served from a shared locale folder', () => {
+  const MEDIA = 'media_1a22a6e7a4db8c548f2c6bb637333cd63dbb811cf.jpg?width=750&format=jpg&optimize=medium';
+
+  afterEach(() => window.history.replaceState({}, '', '/'));
+
+  // locale-router serves /en-bg/consumer/... from the /en-global/consumer/ documents
+  it('points at the page folder on both versions', () => {
+    window.history.replaceState({}, '', '/en-bg/consumer/virus-scanner-for-mac');
+    const v1 = decorate(`
+      <div>
+        <p>Banner</p>
+        <div class="section-metadata">
+          <div><div>bg-image</div><div><picture><img src="./${MEDIA.replaceAll('&', '&amp;')}"></picture></div></div>
+        </div>
+      </div>`);
+    const v2 = decorate(`
+      <div data-bg-image="https://stage--da-www-websites--bitdefender.aem.page/en-global/consumer/${MEDIA.replaceAll('&', '&amp;')}">
+        <p>Banner</p>
+      </div>`);
+
+    expect(v1.dataset.bgImage).toBe(`${window.location.origin}/en-bg/consumer/${MEDIA}`);
+    expect(v2.dataset.bgImage).toBe(v1.dataset.bgImage);
+  });
+
+  it('maps every image of a row and the production hosts', () => {
+    const page = new URL('https://stage.bitdefender.com/de-at/consumer/thank-you');
+    const live = `https://main--da-www-websites--bitdefender.aem.live/de-de/consumer/${MEDIA}`;
+    const prod = `https://www.bitdefender.com/de-de/consumer/${MEDIA}`;
+
+    expect(toPageRelativeUrl(live, page)).toBe(`https://stage.bitdefender.com/de-at/consumer/${MEDIA}`);
+    expect(toPageRelativeUrl(prod, page)).toBe(`https://stage.bitdefender.com/de-at/consumer/${MEDIA}`);
+
+    window.history.replaceState({}, '', '/de-at/consumer/thank-you');
+    const section = decorate(`<div data-desktop-picture="${live.replaceAll('&', '&amp;')},${live.replaceAll('&', '&amp;')}"><p>x</p></div>`);
+    const local = `${window.location.origin}/de-at/consumer/${MEDIA}`;
+    expect(section.dataset.desktopPicture).toBe(`${local},${local}`);
+  });
+
+  it('leaves links and images that are not next to the document alone', () => {
+    const page = new URL('https://stage.bitdefender.com/en-bg/consumer/free-antivirus');
+    [
+      // authored absolute links
+      'https://www.bitdefender.com/en-us/consumer/mobile-security-ios',
+      'https://www.bitdefender.com/nuxt/api/en-us/rss/hotforsecurity/scam/',
+      'https://www.youtube.com/embed/abc',
+      // a file in another folder
+      'https://main--da-www-websites--bitdefender.aem.live/en-us/partners/resources/files/whitepaper.pdf',
+      'https://main--da-www-websites--bitdefender.aem.live/en-global/media/media_1a2b.png',
+      // another site's media
+      'https://main--other-site--bitdefender.aem.live/en-global/consumer/media_1a2b.png',
+      'not a url',
+    ].forEach((value) => expect(toPageRelativeUrl(value, page)).toBe(value));
   });
 });
