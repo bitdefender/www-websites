@@ -115,7 +115,7 @@
     background-color: var(--red);
 }
 
-.trusted .black_bck {
+.trusted .black-bck {
     background-color: var(--black);
 }
 
@@ -123,7 +123,7 @@
     background-color: var(--dark);
 }
 
-.trusted .dark2_bck {
+.trusted .dark2-bck {
     background-color: var(--dark2);
 }
 
@@ -155,7 +155,7 @@ main .section.link-right a {
     text-align: unset;
 }
 
-.trusted .video_up {
+.trusted .video-up {
     display: none;
     z-index: 999;
     position: relative;
@@ -163,65 +163,65 @@ main .section.link-right a {
     background: linear-gradient(to bottom, transparent 31%, #EFF6FF 31%);
 }
 
-.trusted .section.apartnership_box {
+.trusted .section.apartnership-box {
     background: #EFF6FF;
     color: black;
 }
 
-.trusted .section.apartnership_box.v2 {
+.trusted .section.apartnership-box.v2 {
     background: white;
 }
 
-.trusted .section.apartnership_box.v2 img {
+.trusted .section.apartnership-box.v2 img {
     max-height: 101px;
 }
 
-.trusted .section.apartnership_box p.button-container {
+.trusted .section.apartnership-box p.button-container {
     margin-top: 30px;
 }
 
-.trusted .apartnership_box .default-content-wrapper p {
+.trusted .apartnership-box .default-content-wrapper p {
     color: #5E5E5E;
 }
 
-.trusted .apartnership_box .d-flex > div:nth-of-type(2) {
+.trusted .apartnership-box .d-flex > div:nth-of-type(2) {
     flex: 0;
     margin-left: 0;
 }
 
-.trusted .has_quotes .d-flex > div:nth-of-type(2) {
+.trusted .has-quotes .d-flex > div:nth-of-type(2) {
     margin-left: 0;
 }
 
-.trusted .has_quotes p {
+.trusted .has-quotes p {
     margin: 0;
 }
 
-.trusted .has_quotes em {
+.trusted .has-quotes em {
     font-style: normal;
 }
 
-.trusted .has_quotes blockquote p::before, .trusted .has_quotes blockquote p::after {
+.trusted .has-quotes blockquote p::before, .trusted .has-quotes blockquote p::after {
     display: none;
 }
 
-.trusted .has_quotes blockquote {
+.trusted .has-quotes blockquote {
     margin: 0;
     text-indent: 0;
 }
 
-.trusted .has_quotes blockquote em {
+.trusted .has-quotes blockquote em {
     font-style: italic;
 }
 
-.trusted .has_quotes blockquote::before, .trusted .has_quotes blockquote::after {
+.trusted .has-quotes blockquote::before, .trusted .has-quotes blockquote::after {
     content: "";
     height: 28px;
     width: 100%;
     display: block;
 }
 
-.trusted .has_quotes blockquote::before {
+.trusted .has-quotes blockquote::before {
     margin-bottom: 1em;
     background: url('../../icons/quot.png') no-repeat 0 0 transparent;
     background-size: auto 100%;
@@ -711,19 +711,19 @@ main .section.link-right a {
         display: block;
     }
 
-    .trusted .apartnership_box .default-content-wrapper > * {
+    .trusted .apartnership-box .default-content-wrapper > * {
         text-align: center;
     }
 
-    .trusted .apartnership_box .d-flex > div:nth-of-type(2) {
+    .trusted .apartnership-box .d-flex > div:nth-of-type(2) {
         margin-left: 14em;
     }
 
-    .trusted .has_quotes .d-flex > div:nth-of-type(2) {
+    .trusted .has-quotes .d-flex > div:nth-of-type(2) {
         margin-left: 6em;
     }
 
-    .trusted .has_quotes blockquote::before, .trusted .has_quotes blockquote::after {
+    .trusted .has-quotes blockquote::before, .trusted .has-quotes blockquote::after {
         height: 50px;
     }
 
@@ -741,11 +741,11 @@ main .section.link-right a {
         font: normal normal 600 18px/23px var(--font-ibm);
     }
 
-    .trusted .has_quotes blockquote {
+    .trusted .has-quotes blockquote {
         width: 410px;
     }
 
-    .trusted .video_up {
+    .trusted .video-up {
         display: none;
         margin-top: -240px;
     }
@@ -833,7 +833,7 @@ main .section.link-right a {
 
     /* end columns with logos */
 
-    .trusted .section.apartnership_box .default-content-wrapper > * {
+    .trusted .section.apartnership-box .default-content-wrapper > * {
         text-align: center;
     }
 

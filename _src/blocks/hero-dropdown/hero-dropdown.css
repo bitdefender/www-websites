@@ -576,7 +576,7 @@ main .v2 .hero-dropdown .hero-dropdown-content>div table tr td:last-of-type {
 }
 
 /* stylelint-disable-next-line selector-class-pattern */
-main .smaller_icon .hero-dropdown .hero-dropdown-content>div table tr td:last-of-type {
+main .smaller-icon .hero-dropdown .hero-dropdown-content>div table tr td:last-of-type {
   width: fit-content;
 }
 
@@ -586,7 +586,7 @@ main .v2 .hero-dropdown .hero-dropdown-content>div table tr td img {
 }
 
 /* stylelint-disable-next-line selector-class-pattern */
-main .smaller_icon .hero-dropdown .hero-dropdown-content>div table tr td:first-of-type {
+main .smaller-icon .hero-dropdown .hero-dropdown-content>div table tr td:first-of-type {
   width: 70px;
 }
 
@@ -1035,12 +1035,12 @@ main .hero-dropdown .selected-option.open .dropdown-arrow {
   }
 
   /* stylelint-disable-next-line selector-class-pattern */
-  main .smaller_icon .hero-dropdown .hero-dropdown-content>div:last-of-type img {
+  main .smaller-icon .hero-dropdown .hero-dropdown-content>div:last-of-type img {
     width: 40% !important;
   }
 
   /* stylelint-disable-next-line selector-class-pattern */
-  main .new_v2 .hero-dropdown .hero-dropdown-content>div:last-of-type img {
+  main .new-v2 .hero-dropdown .hero-dropdown-content>div:last-of-type img {
     width: 60% !important;
     right: 0;
   }

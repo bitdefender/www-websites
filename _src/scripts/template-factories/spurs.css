@@ -5,7 +5,7 @@
     margin: unset;
 }
 
-.spurs.sferrari .red_logo_svg p {
+.spurs.sferrari .red-logo-svg p {
     color: transparent;
     background: url('../../icons/b-logo-red.svg') no-repeat center transparent;
     font-size: 120px;

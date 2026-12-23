@@ -57,18 +57,18 @@
     margin: 0;
 }
 
-.ab-downloads main .hero_mobile {
+.ab-downloads main .hero-mobile {
     background-color: #F6F6F6;
     padding-top: 0;
     padding-bottom: 0;
     display: none;
 }
 
-.ab-downloads main .hero .hero-content ul, .ab-downloads main .hero_mobile ul {
+.ab-downloads main .hero .hero-content ul, .ab-downloads main .hero-mobile ul {
     padding-left: 0;
 }
 
-.ab-downloads main .hero .hero-content ul li, .ab-downloads main .hero_mobile ul li {
+.ab-downloads main .hero .hero-content ul li, .ab-downloads main .hero-mobile ul li {
     font-size: 14px;
     font-weight: 400;
     line-height: 16.1px;
@@ -76,7 +76,7 @@
     position: relative;
 }
 
-.ab-downloads main .hero ul li::before,  .ab-downloads main .hero_mobile ul li::before {
+.ab-downloads main .hero ul li::before,  .ab-downloads main .hero-mobile ul li::before {
     content: "";
     position: absolute;
     left: 0;
@@ -88,7 +88,7 @@
     background-color: #1C7928;
 }
 
-.ab-downloads main .hero ul li::after, .ab-downloads main .hero_mobile ul li::after {
+.ab-downloads main .hero ul li::after, .ab-downloads main .hero-mobile ul li::after {
     content: "";
     position: absolute;
     top: 3px;
@@ -101,7 +101,7 @@
     z-index: 2;
 }
 
-.ab-downloads main .hero a.button.modal, .ab-downloads main .hero a.button.central, .ab-downloads main .hero_mobile a.button.modal {
+.ab-downloads main .hero a.button.modal, .ab-downloads main .hero a.button.central, .ab-downloads main .hero-mobile a.button.modal {
     height: 45px;
     display: flex;
     align-items: center;
@@ -116,7 +116,7 @@
     padding: 0 1.5em;
 }
 
-.ab-downloads main .hero a.button.modal::after, .ab-downloads main .hero a.button.central::after, .ab-downloads main .section.wide.awards a::after, .ab-downloads main .hero_mobile a.button.modal::after {
+.ab-downloads main .hero a.button.modal::after, .ab-downloads main .hero a.button.central::after, .ab-downloads main .section.wide.awards a::after, .ab-downloads main .hero-mobile a.button.modal::after {
     display: none;
 }
 
@@ -770,7 +770,7 @@
     }
 }
 
-.ab-downloads main .hero_mobile {
+.ab-downloads main .hero-mobile {
     display: none;
 }
 
@@ -821,11 +821,11 @@
         display: grid;
     }
 
-    .ab-downloads main .hero_mobile {
+    .ab-downloads main .hero-mobile {
         display: block;
     }
 
-    .ab-downloads main .hero_mobile h2 {
+    .ab-downloads main .hero-mobile h2 {
         color: #006DFF;
         font-size: 23px;
         font-weight: 600;
@@ -833,7 +833,7 @@
         text-align: left;
     }
 
-    .ab-downloads main .hero_mobile ul li {
+    .ab-downloads main .hero-mobile ul li {
         font-size: 11px;
         font-weight: 400;
         line-height: 14.3px;
@@ -870,7 +870,7 @@
         font-size: 17px;
     }
 
-    .ab-downloads main .hero_mobile {
+    .ab-downloads main .hero-mobile {
         margin-bottom: 2em;
     }
 
@@ -1126,21 +1126,21 @@
         display: block;
     }
 
-    .ab-downloads main .trial_period_works.columns-container h2 {
+    .ab-downloads main .trial-period-works.columns-container h2 {
         font-size: 17px;
         font-weight: 700;
         line-height: 22.1px;
         text-align: left;
     }
 
-    .ab-downloads main .trial_period_works.columns-container .block > div > div {
+    .ab-downloads main .trial-period-works.columns-container .block > div > div {
         width: 100%;
         border-radius: 8px;
         padding: 0;
         background-color: transparent;
     }
 
-    .ab-downloads main .trial_period_works.columns-container h5 {
+    .ab-downloads main .trial-period-works.columns-container h5 {
         font-size: 13px;
         font-weight: 600;
         line-height: 16.9px;

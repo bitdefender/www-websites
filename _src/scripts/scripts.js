@@ -720,7 +720,7 @@ async function loadPage() {
 	storeRoot.store = store_default;
 	registerContextNodes();
 	await loadEager(document);
-	const newsBarSectionSelector = [".news-bar-container", ".section.top_blue"].find((selector) => document.querySelector(selector));
+	const newsBarSectionSelector = [".news-bar-container", ".section.top-blue"].find((selector) => document.querySelector(selector));
 	const newsBarSection = document.querySelector(newsBarSectionSelector);
 	if (newsBarSection) {
 		const { manualIcid } = newsBarSection.dataset || {};
