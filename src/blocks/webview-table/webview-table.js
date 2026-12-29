@@ -356,7 +356,7 @@ function renderPrices(block, metadata) {
         }
         savingsTag.innerHTML = `
           <span class="saving-tag-text" data-store-render data-store-hide="!it.option.price.discounted">
-            <span data-store-render data-store-discount="percentage"></span> ${saveText || ''}
+            ${block.classList.contains('text-tag') ? '' : '<span data-store-render data-store-discount="percentage"></span>'} ${saveText || ''}
           </span>
         `;
         savingsTag.style.visibility = 'visible';

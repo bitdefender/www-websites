@@ -660,6 +660,16 @@
   align-items: center;
 }
 
+/* "IDR 999,896.47" is wider than a box in a row of four and has no space to wrap at,
+   so in these markets the price shrinks with its box instead of stretching it */
+.new-prod-boxes-container:is(:lang(en-ID), :lang(es-CO)) .newprice-container {
+  container-type: inline-size;
+}
+
+.new-prod-boxes-container:is(:lang(en-ID), :lang(es-CO)) .prod-newprice {
+  font-size: min(35px, 13cqi);
+}
+
 .creators .new-prod-boxes-container .prod-newprice {
   align-items: unset;
 }
