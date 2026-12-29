@@ -201,6 +201,10 @@ async function internalDecorateIcons(element) {
 		}
 		parent.innerHTML = ICONS_CACHE[iconName].html;
 	});
+	element.querySelectorAll("span.icon:empty").forEach((span) => {
+		const html = ICONS_CACHE[Array.from(span.classList).find((c) => c.startsWith("icon-"))?.substring(5)]?.html;
+		if (html) span.innerHTML = html;
+	});
 }
 var previousDecoration = Promise.resolve();
 /**
